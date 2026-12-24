@@ -322,13 +322,16 @@ extern char const gText_Cooking_Recipe_Rewrite[];
 extern char const gText_Cooking_Recipe_LeaveAsIs_2[];
 extern char const gText_Cooking_Recipe_ViewNew[];
 extern char const gText_Cooking_Recipe_UseIngredients[];
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 extern char const gText_Cooking_Recipe_StorageItems[];
 extern char const gText_Cooking_Recipe_StorageFridge[];
 #else
 extern char const gText_Cooking_Recipe_StorageHeader[];
 #endif
-extern char const gText_Cooking_Recipe_SelectionNames[13][11];
+
+#define COOKING_SELECTION_NAME_WIDTH 11
+
+extern char const gText_Cooking_Recipe_SelectionNames[13][COOKING_SELECTION_NAME_WIDTH];
 extern char const gText_Cooking_ResultFailure[];
 extern char const gText_Cooking_ResultSuccessNewRecipe[];
 extern char const gText_Cooking_ResultSuccess[];

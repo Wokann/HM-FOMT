@@ -71,7 +71,7 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_NonPlayerSpouseLikedGif
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_NeutralGiftThanks[] =
     "Vielen Dank.{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_NeutralGiftThanks_2[] =
     "Danke!{Press}";
 #endif
@@ -240,7 +240,7 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_StarryNightInvitationDe
 
 // Use noon as a deadline.
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseStarryNightEveReminder[] =
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "Morgen ist das Sternen- \r\n"
     "nachtfestival, also komm bis\r\n"
     "12 Uhr nach Hause?{Press}";
@@ -544,7 +544,7 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_RivalSpousePlayerSingle
 
 // Ask about the player's wife in both locations.
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_RivalSpousePlayerMarriedOtherSunnyRepeatConversation[] =
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "Kommst du gut mit\r\n"
     "deiner Frau aus?{Press}";
 #else
@@ -557,7 +557,7 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_RivalSpouseRainyRepeatC
     "Sorgen um die Hühner,\r\n"
     "wenn es regnet...{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerMarriedOtherLowFriendshipFirstConversation[] =
     "Hi, {PlayerName}.{Press}";
 #else
@@ -568,7 +568,7 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerMarriedOtherLowOr
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerMarriedOtherLowFriendshipRepeatConversation[] =
     "Brauchst du etwas?{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerMarriedOtherMediumFriendshipFirstConversation[] =
     "Hey, {PlayerName}.{Press}";
 #endif
@@ -602,7 +602,7 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedSupermarketBla
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedSupermarketBlackHeartRepeatConversation[] =
     "Was kann ich für dich tun?{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedSupermarketPurpleHeartFirstConversation[] =
     "Oh. Hey.{Press}";
 #else
@@ -668,7 +668,7 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedSupermarketRed
     "Ha ha! Nur Spaß!\r\n"
     "Reingefallen, oder?{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_RivalSpousePlayerMarriedOtherSunnyRepeatConversation_2[] =
     "Kommst du gut mit\r\n"
     "deiner Frau aus?{Press}";
@@ -679,7 +679,7 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_RivalSpouseRainyRepeatC
     " wenn es regnet...{Press}";
 #endif
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedNorthSideTownMorningConversation[] =
     "Hallo.{Press}";
 
@@ -731,7 +731,7 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedInnRepeatConve
     "auflösen und runter- {Press}\r\n"
     "schlucken könnten?{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedNorthSideTownRainyAfternoonOrForestConversation[] =
     "Sieht aus, als hätte es\r\n"
     "angefangen zu regnen.{Press}";

@@ -184,9 +184,9 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                     {
                         SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
                         ShowTalkHeartIndicator(ENTITY_KAREN);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                         ShowTalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_Karen30000To39999_FirstConversation);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                         ShowTalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_Shared_Karen30000To39999_Ann40000To49999_PopuriAtLeast60000_FirstConversation);
 #endif
                     }
@@ -205,9 +205,9 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                         {
                             SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
                             ShowTalkHeartIndicator(ENTITY_KAREN);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                             ShowTalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_Shared_Karen40000To49999_Mary30000To39999_FirstConversation);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                             ShowTalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_Shared_KarenAndElli40000To49999_FirstConversation);
 #endif
                         }
@@ -343,9 +343,9 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_BLUSHING);
                                         ShowTalkHeartIndicator(ENTITY_POPURI);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                         ShowTalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_PopuriAtLeast60000_FirstConversation);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                         ShowTalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_Shared_Karen30000To39999_Ann40000To49999_PopuriAtLeast60000_FirstConversation);
 #endif
                                     }
@@ -413,9 +413,9 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_ANN_NORMAL);
                                     ShowTalkHeartIndicator(ENTITY_ANN);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                     ShowTalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_Ann40000To49999_FirstConversation);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                     ShowTalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_Shared_Karen30000To39999_Ann40000To49999_PopuriAtLeast60000_FirstConversation);
 #endif
                                 }
@@ -500,9 +500,9 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_MARY_SURPRISED);
                                     ShowTalkHeartIndicator(ENTITY_MARY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                     ShowTalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_Shared_Karen40000To49999_Mary30000To39999_FirstConversation);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                     ShowTalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_Mary30000To49999_FirstConversation);
 #endif
                                 }
@@ -521,9 +521,9 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
                                         ShowTalkHeartIndicator(ENTITY_MARY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                         ShowTalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_Shared_MaryAndElli40000To49999_FirstConversation);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                         ShowTalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_Mary30000To49999_FirstConversation);
 #endif
                                     }
@@ -625,9 +625,9 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
                                             ShowTalkHeartIndicator(ENTITY_ELLI);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                             ShowTalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_Shared_MaryAndElli40000To49999_FirstConversation);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                             ShowTalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_Shared_KarenAndElli40000To49999_FirstConversation);
 #endif
                                         }

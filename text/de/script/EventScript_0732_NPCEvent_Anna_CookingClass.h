@@ -49,7 +49,7 @@ const char gText_NPCEvent_Anna_CookingClass_AnnaTeachesPudding[] =
     "oder Cornflakes. {Press}\r\n"
     "Probier es mal aus!{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_Anna_CookingClass_AnnaClosesLessonUntilNextTime_2[] =
     "Keine Ursache. \r\n"
     "Bis zum nächsten Mal. {Press}";

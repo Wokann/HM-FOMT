@@ -109,7 +109,7 @@ make
 ```
 
 默认生成日版 `fomt_jp.gba`。用 `make jp`、`make us`、`make eu` 或 `make de`
-指定版本。也可以继续使用 `REGION` 参数，例如 `make REGION=us`。
+指定版本。也可以用 `make ROM_REGION=us` 选择美版基底。
 
 # 编译说明
 
@@ -126,17 +126,28 @@ make
 `make compare_eu` 或 `make compare_de`。若需并行编译再校验，可用
 `make -j8 compare_us` 这样的命令。
 
+## 编译模式与显示语言
+
+在仓库根目录执行以下命令。[include/config.h](include/config.h) 中的两个可选开关保持默认注释状态。
+
+| 命令 | 输出文件 | 用途 |
+| --- | --- | --- |
+| `make -j4` | `fomt_jp.gba` | 默认日版 |
+| `make -j4 us` | `fomt_us.gba` | 美版原版 |
+| `make -j4 us BUGFIX=1` | `fomt_us_bugfix.gba` | 美版只开启[错误修复](BUGFIX.md) |
+| `make -j4 us I18N=1` | `fomt_us_i18n.gba` | 美版开启[地区统一](REGIONAL_DIFFERENCES.md#unify-regions-scripts)和修复，显示美版英语 |
+| `make -j4 us_jp` | `fomt_us_jp.gba` | 美版基底，日语显示 |
+
+单个目标同时选择卡带基底和默认语言。组合目标写成 `<基底>_<语言>`，即使两者相同（例如 `us_us`）也会开启 `I18N`。
+基底可选 `jp`、`us`、`eu`、`de`。
+译文和图片的组织方式见[文本指南](text/README.md)。
+
+`I18N=1` 自动启用 `BUGFIX`。变量名使用大写，`make us I18N=1` 和 `make I18N=1 us` 等效。
+例如 `make us BUGFIX=1 I18N=1` 与 `make us I18N=1` 生成同一版本。
+命令行开关会区分输出目录和文件名。只修改配置头会沿用原版文件名。仅原版构建使用 `compare` 校验。
+
 ## 清理构建产物
 
-`make clean` 清理当前版本的 ROM 和构建产物。用 `make clean_jp`、
-`make clean_us`、`make clean_eu` 或 `make clean_de` 清理指定版本，
-用 `make clean_all` 清理四版产物和共享的生成图形、音频。要先清理再编译，可用
-`make clean_us && make -j8 us`。
-
-## 可选修复与地区统一
-
-可选修复见 [BUGFIX.md](BUGFIX.md)。切换设置后先清理待重新编译的版本，
-例如运行 `make clean_jp`。启用 `BUGFIX` 或 `UNIFY_REGIONS` 时使用不带 `compare` 的普通编译命令。
-若需可选[脚本地区统一](REGIONAL_DIFFERENCES.md#unify-regions-scripts)，只取消
-[include/config.h](include/config.h) 中 `UNIFY_REGIONS` 的注释，它会自动启用 `BUGFIX`。
-两个用户开关都保持注释时，编译原版匹配模式。
+`make clean` 默认清理日版。美版原版用 `make clean_us`，仅修复版用 `make clean_us BUGFIX=1`，
+统一版用 `make clean_us I18N=1`，组合目标 `us_jp` 用 `make clean_us DISPLAY_LANGUAGE=jp`。
+不带参数的 `make clean_all` 清理四个原版构建及共享的图形、音频生成文件，其他组合需要单独清理。

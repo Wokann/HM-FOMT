@@ -344,9 +344,9 @@ void EventScript_1128_FestivalEvent_CookingFestival_Judging(void)
         case FESTIVAL_COOKING_DISH_CATEGORY_BREAD:
         case FESTIVAL_COOKING_DISH_CATEGORY_NOODLES:
             ShowEntityEmote(ENTITY_GOURMET, ENTITY_EMOTE_BAD, FALSE);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
             WaitFrames(60 * 4);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
             WaitFrames(60 * 4 * 2);
 #endif
             break;

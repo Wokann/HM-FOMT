@@ -310,7 +310,7 @@ struct FarmStatusEarningsPage : ScrollMenuPage {
     UiTextTileBuffer<2> plus_sign;
     UiTextTileBuffer<2> minus_sign;
     UiTextTileBuffer<2> day_unit;
-#if defined(REGION_JP) && !defined(UNIFY_REGIONS)
+#if defined(LANGUAGE_JP) && !defined(I18N)
     enum { SEASON_LABEL_WIDTH = 2, INCOME_LABEL_WIDTH = 4, EXPENSE_LABEL_WIDTH = 4 };
 #else
     enum { SEASON_LABEL_WIDTH = 6, INCOME_LABEL_WIDTH = 6, EXPENSE_LABEL_WIDTH = 8 };
@@ -325,7 +325,7 @@ struct FarmStatusEarningsPage : ScrollMenuPage {
 #endif
     enum {
         SEASON_TILE = 0x48,
-#if defined(REGION_JP) && !defined(UNIFY_REGIONS)
+#if defined(LANGUAGE_JP) && !defined(I18N)
         MONTH_TILE = SEASON_TILE + 8 * SEASON_LABEL_WIDTH,
         YEAR_TILE = MONTH_TILE + 8,
 #else
@@ -333,13 +333,13 @@ struct FarmStatusEarningsPage : ScrollMenuPage {
 #endif
         INCOME_TILE = YEAR_TILE + 8,
         EXPENSE_TILE = INCOME_TILE + 2 * INCOME_LABEL_WIDTH,
-#if defined(REGION_JP) && !defined(UNIFY_REGIONS)
+#if defined(LANGUAGE_JP) && !defined(I18N)
         INCOME_BAR_TILE = 0x80,
-#elif defined(UNIFY_REGIONS) || defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(I18N) || defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
         INCOME_BAR_TILE = 0x9C,
 #endif
         EXPENSE_BAR_TILE = INCOME_BAR_TILE + FARM_STATUS_BAR_TILE_COUNT,
-#ifdef UNIFY_REGIONS
+#ifdef I18N
         MONTH_TILE = EXPENSE_BAR_TILE + FARM_STATUS_BAR_TILE_COUNT,
 #endif
     };
@@ -347,9 +347,9 @@ struct FarmStatusEarningsPage : ScrollMenuPage {
     UiTextTileBuffer<SEASON_LABEL_WIDTH> summer;
     UiTextTileBuffer<SEASON_LABEL_WIDTH> autumn;
     UiTextTileBuffer<SEASON_LABEL_WIDTH> winter;
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     UiTextTileBuffer<4> month;
-#elif defined(REGION_JP)
+#elif defined(LANGUAGE_JP)
     UiTextTileBuffer<4> month;
     UiTextTileBuffer<4> year;
 #endif
@@ -402,18 +402,18 @@ extern char const gText_FarmStatus_Expenses[];
 extern char const gText_FarmStatus_ToolLevelList[];
 extern char const gText_FarmStatus_PercentSign[];
 extern char const gText_FarmStatus_DayUnit[];
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
 extern char const gText_FarmStatus_CounterBirds[];
 extern char const gText_FarmStatus_CounterHeads[];
 extern char const gText_FarmStatus_CounterAnimals[];
 extern char const gText_FarmStatus_CounterSheets[];
 extern char const gText_FarmStatus_CounterPieces[];
 extern char const gText_FarmStatus_CounterLongObjects[];
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 extern char const gText_FarmStatus_CounterDays[];
 #endif
 extern char const gText_FarmStatus_MonthSuffix[];
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
 extern char const gText_FarmStatus_CountFieldPadding[];
 #endif
 extern char const gText_FarmStatus_ToolUpgradeInProgress[];

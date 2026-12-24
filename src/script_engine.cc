@@ -3177,7 +3177,7 @@ extern "C" void UpdateScriptRomanceEvent(ScriptEngine * engine, u16 event_id,
             events->ClearActiveRomanceEvent(event_id);
         if (!rival && candidate->GetPlayerEventCount() == PLAYER_ROMANCE_PROPOSAL) {
             GameCalendar const & calendar = engine->save->clock.calendar;
-#if defined(BUGFIX) || defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#if defined(BUGFIX) || defined(ROM_REGION_US) || defined(ROM_REGION_EU) || defined(ROM_REGION_DE)
             EncodedGameYear year = calendar.year;
             GameDate date = calendar.date + 7;
             if (date.GetSeason() == SEASON_SPRING && date.GetDay() + 1 <= 7)
@@ -3189,7 +3189,7 @@ extern "C" void UpdateScriptRomanceEvent(ScriptEngine * engine, u16 event_id,
                 if (++date == first_day)
                     AdvanceWeddingYear(year);
             }
-#elif defined(REGION_JP)
+#elif defined(ROM_REGION_JP)
             GameDate date = calendar.date + 7;
             EncodedGameYear year = calendar.year;
             if (calendar.date.GetSeason() == SEASON_WINTER && date.GetSeason() == SEASON_SPRING)
@@ -6707,4 +6707,12 @@ EC Animal * GetScriptAnimal(ScriptEngine * engine, i32 kind, i32 index)
     return animal;
 }
 
-#include FOMT_TEXT_INCLUDE(script_engine.cc)
+char const gText_ScriptEngineUi_Error[] ALIGN(4) =
+    "Error";
+
+char const gText_ScriptEngineUi_FallbackNone[] ALIGN(4) =
+#if defined(LANGUAGE_JP)
+    "\x82\xC8\x82\xB5"; // "なし"
+#else
+    "N/A ";
+#endif

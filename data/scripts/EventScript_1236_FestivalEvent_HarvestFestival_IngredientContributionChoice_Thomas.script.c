@@ -22,11 +22,7 @@ void EventScript_1236_FestivalEvent_HarvestFestival_IngredientContributionChoice
     if (IsPlayerHoldingNothing())
     {
         SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
-#if defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
         ShowTalkMessage(gText_FestivalEvent_HarvestFestival_IngredientContributionChoice_Thomas_NoHeldItemOrDeclinedResponse);
-#elif defined(REGION_DE)
-        ShowTalkMessage(gText_FestivalEvent_HarvestFestival_IngredientContributionChoice_Thomas_NoHeldItemOrDeclinedResponse);
-#endif
         CloseTalkWindow();
     }
     else
@@ -248,9 +244,9 @@ void EventScript_1236_FestivalEvent_HarvestFestival_IngredientContributionChoice
                 OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
                 SetTalkNameplateCharacter(ENTITY_THOMAS);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                 ShowTalkMessage(gText_FestivalEvent_HarvestFestival_IngredientContributionChoice_Thomas_NoHeldItemOrDeclinedResponse);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                 ShowTalkMessage(gText_FestivalEvent_HarvestFestival_IngredientContributionChoice_Thomas_NoHeldItemOrDeclinedResponse_2);
 #endif
                 CloseTalkWindow();

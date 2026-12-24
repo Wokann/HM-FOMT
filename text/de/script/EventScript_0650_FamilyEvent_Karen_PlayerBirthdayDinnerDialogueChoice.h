@@ -59,7 +59,7 @@ const char gText_FamilyEvent_Karen_PlayerBirthdayDinnerDialogueChoice_TeasesPlay
 const char gText_FamilyEvent_Karen_PlayerBirthdayDinnerDialogueChoice_BabySBirthday[] =
     "{ChildName}s Geburtstag";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FamilyEvent_Karen_PlayerBirthdayDinnerDialogueChoice_HappyBirthdayLetsHaveAGlass_2[] =
     "Richtig! Lass \r\n"
     "uns die Nacht \r\n"
@@ -71,7 +71,7 @@ const char gText_FamilyEvent_Karen_PlayerBirthdayDinnerDialogueChoice_WellWeWill
     "Familienjahrestage jetzt  \r\n"
     "immer so feiern... IMMER!{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FamilyEvent_Karen_PlayerBirthdayDinnerDialogueChoice_TeasesPlayerForConfusingSpousesBirthdays_2[] =
     "Ha ha ha! Unglaublich, dass \r\n"
     "du unsere Geburtstage \r\n"

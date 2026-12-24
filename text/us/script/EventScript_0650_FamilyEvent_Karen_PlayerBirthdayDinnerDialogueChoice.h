@@ -54,7 +54,7 @@ const char gText_FamilyEvent_Karen_PlayerBirthdayDinnerDialogueChoice_TeasesPlay
 const char gText_FamilyEvent_Karen_PlayerBirthdayDinnerDialogueChoice_BabySBirthday[] =
     "{ChildName}'s birthday";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FamilyEvent_Karen_PlayerBirthdayDinnerDialogueChoice_HappyBirthdayLetsHaveAGlass_2[] =
     "That's right! Let's \r\n"
     "spend the night \r\n"

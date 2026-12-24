@@ -60,7 +60,7 @@ const char gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_IHadSoMuchF
 const char gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_BabySBirthday[] =
     "{ChildName}'s birthday";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_CorrectsMistakenBirthdayAnswer_2[] =
 #if defined(BUGFIX)
 // JP praises a novel hero and asks to celebrate, without an insult.

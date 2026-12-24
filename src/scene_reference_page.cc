@@ -458,7 +458,7 @@ void InitializeReferenceBookList(ReferencePageSceneCore * core)
             BG_VRAM_TILES[0xC00 / TILE_SIZE_4BPP + slot * (sizeof(core->title.tiles) / TILE_SIZE_4BPP)],
             sizeof(core->title.tiles));
     }
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     DrawUiSpriteText(core->title_sprite_tiles.GetTileIndex(), core->title.TileWidth,
         gText_ReferencePage_Menu[core->letter_list & 1]);
 #else
@@ -466,29 +466,29 @@ void InitializeReferenceBookList(ReferencePageSceneCore * core)
     UiSpriteGlyphBuffer glyph;
     for (i32 index = 0; index < static_cast<i32>(sizeof(gText_ReferencePage_Menu[0])); ++index)
     {
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
         u32 byte_index = index * 2;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
         u32 byte_index = index;
 #endif
         u32 menu = static_cast<u32>(core->letter_list) & 1;
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
         u8 character[2];
         character[0] = gText_ReferencePage_Menu[menu][byte_index];
         if (character[0])
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
         u8 character = gText_ReferencePage_Menu[menu][byte_index];
         if (character)
 #endif
         {
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
             character[1] = gText_ReferencePage_Menu[menu][byte_index + 1];
 #endif
             glyph.Clear();
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
             u32 lead = character[0] << 8;
             glyph.DrawCharacterExt(0, 0, character[1] | lead, 0, 1);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
             glyph.DrawCharacterExt(0, 0, character, 0, 1);
 #endif
             CopyHardwareDma3(glyph.tiles, OBJ_VRAM_TILES[core->title_sprite_tiles.GetTileIndex() + index * UiSpriteGlyphBuffer::TileCount], sizeof(glyph.tiles));
@@ -622,7 +622,7 @@ void InitializeReferenceArticle(ReferencePageSceneCore * core)
             BG_VRAM_TILES[0x1A00 / TILE_SIZE_4BPP + row * (sizeof(core->title.tiles) / TILE_SIZE_4BPP)],
             sizeof(core->title.tiles));
     }
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     char title[32] = "";
     if (core->lines[0])
         ExpandReferencePageText(core, core->lines[0], title);
@@ -636,23 +636,23 @@ void InitializeReferenceArticle(ReferencePageSceneCore * core)
         UiSpriteGlyphBuffer glyph;
         for (i32 index = 0; index < ReferencePageTitleBuffer::GlyphCount; ++index)
         {
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
             u8 character[2];
             character[0] = text[index * 2];
             if (character[0])
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
             u8 character = text[index];
             if (character)
 #endif
             {
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
                 character[1] = text[index * 2 + 1];
 #endif
                 glyph.Clear();
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
                 u32 lead = character[0] << 8;
                 glyph.DrawCharacterExt(0, 0, character[1] | lead, 0, 1);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                 glyph.DrawCharacterExt(0, 0, character, 0, 1);
 #endif
                 CopyHardwareDma3(glyph.tiles, OBJ_VRAM_TILES[core->title_sprite_tiles.GetTileIndex() + index * UiSpriteGlyphBuffer::TileCount], sizeof(glyph.tiles));
@@ -861,7 +861,7 @@ void ExpandReferencePageText(ReferencePageSceneCore * core, char const * text, c
         else
         {
             output[0] = bytes[0];
-#if defined(UNIFY_REGIONS) || (defined(BUGFIX) && (defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)))
+#if defined(I18N) || (defined(BUGFIX) && (defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)))
             // Neither NUL nor '<' can be a Shift-JIS trailing byte.
             if (bytes[1] == 0)
             {

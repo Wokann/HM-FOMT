@@ -4,7 +4,7 @@ extern char const gText_NewGameIdentity_PlayerName[] ALIGN(4) =
 extern char const gText_NewGameIdentity_PlayerBirthday[] ALIGN(4) =
     "Dein Geburtst.";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 extern char const gText_NewGameIdentity_BirthMonthSuffix[] ALIGN(4) =
     "";
 

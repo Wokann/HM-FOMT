@@ -19,7 +19,7 @@ const char gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_PredawnSleepA
     "Ich sollte wenigstens\r\n"
     "etwas schlafen.{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_LateNightBedtimeAdvice_2[] =
     "Es wird spät.\r\n"
     "Warum gehst du \r\n"

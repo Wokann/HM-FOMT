@@ -9,14 +9,14 @@ import zipfile
 ROOT = Path(__file__).resolve().parent
 BASES = ('jp', 'us', 'eu', 'de')
 HEADER = ('来源文件', '变量名', *BASES)
-BASE_FILES = ('sram_image.cc', 'gamecube_link_save.cc', 'name_keyboard.h')
+KEYBOARD = 'name_keyboard.h'
 STRING = re.compile(r'"((?:\\.|[^"\\])*)"')
 DEFINITION = re.compile(r'\b(g\w+)\s*(?:\[[^\]]*\]\s*)*(?:ALIGN\(\d+\)\s*)?=\s*')
 COMMENT = re.compile(r'(?m)^[ \t]*(?://|#)[^\n]*|/\*.*?\*/', re.S)
 
 
 def system_entry(path, name):
-    return (path in BASE_FILES or name.startswith('gCppRuntimeError_')
+    return (path == KEYBOARD or name.startswith('gCppRuntimeError_')
             or name.endswith('FallbackNone') or name in (
                 'gText_Fallback_None', 'gText_Fallback_Error', 'gText_ScriptEngineUi_Error',
                 'gText_NotAvailable', 'gText_Fishing_NoCatch'))
@@ -29,9 +29,12 @@ def unified(source):
     for line in source.splitlines(True):
         directive = line.strip()
         if directive.startswith('#if'):
-            if directive == '#if defined(REGION_JP)':
+            if directive == '#if defined(BUGFIX) && !defined(I18N)':
+                stack.append(False)
+                continue
+            if directive in ('#if defined(ROM_REGION_JP)', '#if defined(LANGUAGE_JP)'):
                 stack.append(None)
-            elif re.fullmatch(r'#(?:ifn?def (?:BUGFIX|UNIFY_REGIONS)|if defined\((?:BUGFIX|UNIFY_REGIONS)\))', directive):
+            elif re.fullmatch(r'#(?:ifn?def (?:BUGFIX|I18N)|if defined\((?:BUGFIX|I18N)\))', directive):
                 stack.append(not directive.startswith('#ifndef'))
                 continue
             else:
@@ -68,7 +71,7 @@ def entries(path, source):
         if name in seen:
             if not name.startswith('gText_NewGameNameEntry_Page'):
                 raise ValueError(f'Duplicate {path} {name}')
-            name += ' [US/EU/DE]'
+            name += ' [' + '/'.join(BASES[1:]).upper() + ']'
         seen.add(name)
         book = path.startswith('reference_guide/') or path == 'staff_credits.cc'
         groups = []
@@ -89,7 +92,7 @@ def sources(directory):
         if file.suffix not in ('.cc', '.h'):
             continue
         path = file.relative_to(directory).as_posix()
-        if directory.name not in BASES and path in BASE_FILES:
+        if directory.name not in BASES and path == KEYBOARD:
             continue
         yield path, unified(file.read_text(encoding='utf-8'))
 
@@ -118,11 +121,11 @@ def export_rows(tags):
     languages(tags)
     tables = [catalog(ROOT / lang) for lang in (*BASES, *tags)]
     yield (*HEADER, *tags)
-    for key in dict.fromkeys(key for table in tables[:4] for key in table):
+    for key in dict.fromkeys(key for table in tables[:len(BASES)] for key in table):
         row = [t.get(key, '') for t in tables]
         if system_entry(*key):
-            row[4:] = ['随基底，不翻译'] * len(tags)
-        elif not all(key in t for t in tables[:4]):
+            row[len(BASES):] = ['随基底，不翻译'] * len(tags)
+        elif not all(key in t for t in tables[:len(BASES)]):
             raise ValueError(f'Inconsistent unified key {key}')
         yield (*key, *row)
 
@@ -186,15 +189,18 @@ def export_workbook(path, tags):
                 continue
             root = ET.fromstring(book.read(sheet))
             columns = root.find('{*}cols')
-            for col in columns:
-                if col.get('min') == '7':
-                    col.set('max', str(len(header)))
+            for col in list(columns):
+                if int(col.get('min')) > len(HEADER):
+                    columns.remove(col)
+            if tags:
+                ET.SubElement(columns, namespace + 'col', min=str(len(HEADER) + 1),
+                              max=str(len(header)), width='23', customWidth='1')
             for row in root.find('{*}sheetData'):
                 old = next(layout)
                 key = tuple(old[:2])
                 if not any(old):
                     data = ('',) * len(header)
-                elif tuple(old[:6]) == HEADER:
+                elif tuple(old[:len(HEADER)]) == HEADER:
                     data = header
                 elif key in values:
                     data = values.pop(key)
@@ -207,12 +213,14 @@ def export_workbook(path, tags):
                         row.remove(cell)
                 for i, value in enumerate(data[2:], 3):
                     ref = column_name(i) + number
-                    model = cells.get(ref, cells.get('G' + number))
+                    model = cells.get(ref, cells.get(column_name(len(HEADER)) + number))
                     cell = ET.SubElement(row, namespace + 'c', r=ref, t='inlineStr')
-                    if model is not None and model.get('s'):
+                    if i > len(HEADER) and any(data) and key != HEADER[:2]:
+                        cell.set('s', '11' if system_entry(*key) else '6')
+                    elif model is not None and model.get('s'):
                         cell.set('s', model.get('s'))
                     string = ET.SubElement(cell, namespace + 'is')
-                    ET.SubElement(string, namespace + 't').text = value
+                    ET.SubElement(string, namespace + 't', {'xml:space': 'preserve'}).text = value
             sheets[sheet] = ET.tostring(root, encoding='utf-8', xml_declaration=True)
         if values:
             raise ValueError(f'Missing template row {next(iter(values))}. Update the layout or export CSV.')
@@ -228,7 +236,7 @@ def translations(path, language):
     for row in worksheet_rows(path):
         if not any(row):
             continue
-        if tuple(row[:6]) == HEADER:
+        if tuple(row[:len(HEADER)]) == HEADER:
             if row.count(language) != 1:
                 raise ValueError(f'Expected one column for {language}')
             column = row.index(language)
@@ -256,24 +264,15 @@ def source_literals(key, value, indent):
     return (separator + indent).join(lines)
 
 
-def base_source(path):
-    """Keep protocol data together and only branch where the cartridge differs."""
+def keyboard_source():
+    """Seed new translations with the original keyboard rows for each cartridge."""
     variants = {}
     for region in BASES:
-        file = ROOT / region / path
-        if file.exists():
-            source = file.read_text(encoding='utf-8')
-            variants.setdefault(source, []).append(region)
-    note = '// Cartridge data. Do not translate.\n'
-    if len(variants) == 1:
-        return note + next(iter(variants))
-    parts = [note]
+        source = (ROOT / region / KEYBOARD).read_text(encoding='utf-8')
+        variants.setdefault(source, []).append(region)
+    parts = ['// Keyboard rows use the original character encoding.\n']
     for i, (source, regions) in enumerate(variants.items()):
-        if path == 'gamecube_link_save.cc':
-            include, source = source.split('\n\n', 1)
-            if i == 0:
-                parts.append(include + '\n\n')
-        condition = ' || '.join(f'defined(REGION_{r.upper()})' for r in regions)
+        condition = ' || '.join(f'defined(ROM_REGION_{r.upper()})' for r in regions)
         parts.append(('#elif ' if i else '#if ') + condition + '\n' + source)
     return ''.join(parts) + '#endif\n'
 
@@ -282,18 +281,13 @@ def import_rows(workbook, language, template):
     values = translations(workbook, language)
     target = ROOT / language
     changes = {}
-    config = target / 'localization.mk'
-    if not config.exists():
-        changes[config] = f'LANGUAGE_CODE := {template.upper()}\n'
-    for path in BASE_FILES:
-        file = target / path
-        if file.resolve() != file:
-            raise ValueError(f'Redirected file {file}')
-        original = base_source(path)
-        if not file.exists() or file.read_text(encoding='utf-8') != original:
-            changes[file] = original
+    keyboard = target / KEYBOARD
+    if keyboard.resolve() != keyboard:
+        raise ValueError(f'Redirected file {keyboard}')
+    if not keyboard.exists():
+        changes[keyboard] = keyboard_source()
     for path, original in sources(ROOT / template):
-        if path in BASE_FILES:
+        if path == KEYBOARD:
             continue
         file = target / path
         if file.resolve() != file:
@@ -328,7 +322,7 @@ def main():
     commands = parser.add_subparsers(required=True, dest='cmd')
     export = commands.add_parser('export', help='Export XLSX or UTF-8 CSV for spreadsheet editing')
     export.add_argument('file', type=Path)
-    export.add_argument('languages', nargs='+')
+    export.add_argument('languages', nargs='*')
     load = commands.add_parser('import', help='Read one translation column from XLSX or CSV')
     load.add_argument('file', type=Path)
     load.add_argument('language')

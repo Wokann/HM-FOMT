@@ -66,9 +66,9 @@ void EventScript_0629_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice(void)
                         RemoveEventIcon(EVENT_ICON_SLOT_0);
                         RemoveEventIcon(EVENT_ICON_SLOT_1);
                         OpenTalkWindow();
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                         ShowTalkMessage(gText_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice_IdBetterApologizeLater);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                         ShowTalkMessage(gText_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice_IdBetterApologizeLater_2);
 #endif
                         CloseTalkWindow();
@@ -129,9 +129,9 @@ void EventScript_0629_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice(void)
                         SetTalkNameplateCharacter(ENTITY_ANN);
                         SetTalkPortrait(TALK_PORTRAIT_ANN_SURPRISED);
                         ShowTalkHeartIndicator(ENTITY_ANN);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                         ShowTalkMessage(gText_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice_WorriesAboutOverworkAndRemindsBirthday);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                         ShowTalkMessage(gText_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice_WorriesAboutOverworkAndRemindsBirthday_2);
 #endif
                         CloseTalkWindow();
@@ -155,9 +155,9 @@ void EventScript_0629_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice(void)
                         SetTalkNameplateCharacter(ENTITY_ANN);
                         SetTalkPortrait(TALK_PORTRAIT_ANN_HAPPY);
                         ShowTalkHeartIndicator(ENTITY_ANN);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                         ShowTalkMessage(gText_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice_AwwwYouRememberedYoureSoBusy);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                         ShowTalkMessage(gText_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice_AwwwYouRememberedYoureSoBusy_2);
 #endif
                         CloseTalkWindow();
@@ -176,9 +176,9 @@ void EventScript_0629_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice(void)
                         SetTalkNameplateCharacter(ENTITY_ANN);
                         SetTalkPortrait(TALK_PORTRAIT_ANN_SURPRISED);
                         ShowTalkHeartIndicator(ENTITY_ANN);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                         ShowTalkMessage(gText_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice_ExplainsFoodUsesFathersInnRecipes);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                         ShowTalkMessage(gText_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice_ExplainsFoodUsesFathersInnRecipes_2);
 #endif
                         CloseTalkWindow();

@@ -164,9 +164,9 @@ void EventScript_1299_FestivalEvent_WinterThanksgiving_RucksackFull(void)
             {
                 MarkNpcSpokenTo(ENTITY_ANN);
                 SetTalkNameplateCharacter(ENTITY_ANN);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                 ShowTalkMessage(gText_FestivalEvent_WinterThanksgiving_RucksackFull_AnnSearchesSleepingPlayersRucksack);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                 ShowTalkMessage(gText_FestivalEvent_WinterThanksgiving_RucksackFull_Shared_AnnPopuriAndElliSearchSleepingPlayersRucksack);
 #endif
                 CloseTalkWindow();
@@ -205,9 +205,9 @@ void EventScript_1299_FestivalEvent_WinterThanksgiving_RucksackFull(void)
                 {
                     MarkNpcSpokenTo(ENTITY_POPURI);
                     SetTalkNameplateCharacter(ENTITY_POPURI);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                     ShowTalkMessage(gText_FestivalEvent_WinterThanksgiving_RucksackFull_PopuriSearchesSleepingPlayersRucksack);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                     ShowTalkMessage(gText_FestivalEvent_WinterThanksgiving_RucksackFull_Shared_AnnPopuriAndElliSearchSleepingPlayersRucksack);
 #endif
                     CloseTalkWindow();
@@ -246,9 +246,9 @@ void EventScript_1299_FestivalEvent_WinterThanksgiving_RucksackFull(void)
                     {
                         MarkNpcSpokenTo(ENTITY_ELLI);
                         SetTalkNameplateCharacter(ENTITY_ELLI);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                         ShowTalkMessage(gText_FestivalEvent_WinterThanksgiving_RucksackFull_ElliSearchesSleepingPlayersRucksack);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                         ShowTalkMessage(gText_FestivalEvent_WinterThanksgiving_RucksackFull_Shared_AnnPopuriAndElliSearchSleepingPlayersRucksack);
 #endif
                         CloseTalkWindow();

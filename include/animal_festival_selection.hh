@@ -39,13 +39,13 @@ extern char const gText_AnimalContest_SheepSelectionPrompt[];
 extern char const gText_AnimalContest_ChickenEntryDeclinedResponse[];
 extern char const gText_AnimalContest_LivestockEntryDeclinedResponse[];
 
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
 extern char const gText_AnimalContest_ChickenEntryAccepted[];
 extern char const gText_AnimalContest_CowEntryAccepted[];
 extern char const gText_AnimalContest_SheepEntryAccepted[];
 extern char const gText_AnimalContest_ChickenEntryDeclinedQuestion[];
 extern char const gText_AnimalContest_LivestockEntryDeclinedQuestion[];
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
 extern char const gText_AnimalContest_EntryAccepted[];
 extern char const gText_AnimalContest_EntryDeclinedQuestion[];
 #endif

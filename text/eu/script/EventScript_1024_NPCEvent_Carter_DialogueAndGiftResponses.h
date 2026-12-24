@@ -216,12 +216,12 @@ const char gText_NPCEvent_Carter_DialogueAndGiftResponses_FatherSonStoryConclusi
     "Well then, see you again...{Press}";
 #endif
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_Carter_DialogueAndGiftResponses_ScaryStoryIntroduction[] =
     "Now let me see...{Press}";
 #endif
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_Carter_DialogueAndGiftResponses_SnowWhiteStoryTransition[] =
     "Now let me see....{Press}";
 #endif

@@ -381,7 +381,7 @@ const char gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseLibraryPregn
     "Don't worry. I'm not\r\n"
     "lifting anything heavy.{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseLibraryPregnancyOrAfterChildbirthFirstConversation_2[] =
     "Oh, {PlayerNickname}.\r\n"
     "Nice to see you. {Press}";

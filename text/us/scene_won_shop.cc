@@ -19,7 +19,7 @@ char const gText_WonShop_Delivery[] =
     "I'll send it along, though.\r\n"
     "No worries, no worries!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 char const gText_WonShop_Delivery_2[] =
     "Thanks any time!\r\n"
     "Ach! You can't fit anything\r\n"
@@ -35,7 +35,7 @@ char const gText_WonShop_DeliveryMultiple[] =
     "I'll send it along, though.\r\n"
     "No worries, no worries!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 char const gText_WonShop_DeliveryMultiple_2[] =
     "Thanks any time!\r\n"
     "Ach! Some won't fit into\r\n"

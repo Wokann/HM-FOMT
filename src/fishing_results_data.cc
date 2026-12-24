@@ -101,9 +101,9 @@ char const * const gFishingRecordNames[FISHING_RECORD_COUNT] = {
     gText_FishingRecord_Fluke,
     gText_FishingRecord_Filefish,
     gText_FishingRecord_GoldenCarp,
-#if defined(REGION_JP) || defined(BUGFIX)
+#if defined(LANGUAGE_JP) || defined(BUGFIX)
     gText_FishingRecord_SilverCrucian,
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     // BUG: The original overseas name identifies ginbuna as silver carp.
     gText_FishingRecord_SilverCarp,
 #endif
@@ -131,10 +131,10 @@ char const * const gFishingRecordNames[FISHING_RECORD_COUNT] = {
     gText_FishingRecord_Bluegill,
     gText_FishingRecord_CrucianCarp,
     gText_FishingRecord_Greenling,
-#if defined(REGION_DE) && !defined(BUGFIX)
+#if defined(LANGUAGE_DE) && !defined(BUGFIX)
     // BUG: The DE ROM reuses the Bonito text pointer for tuna.
     gText_FishingRecord_Bonito,
-#elif defined(BUGFIX) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#elif defined(BUGFIX) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
     gText_FishingRecord_Tuna,
 #endif
     gText_FishingRecord_OceanSunfish,

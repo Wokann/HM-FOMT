@@ -51,7 +51,7 @@ const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_Reject
     "aber verlegen! Ich denke\r\n"
     "{PlayerName} ist besser.{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_ConfirmsDefaultNickname_2[] =
     "Also, ab jetzt nenne ich \r\n"
     "dich {PlayerName}.{Press}";

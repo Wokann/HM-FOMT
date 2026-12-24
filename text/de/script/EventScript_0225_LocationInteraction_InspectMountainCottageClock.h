@@ -35,7 +35,7 @@ const char gText_LocationInteraction_InspectMountainCottageClock_CurrentDate[] =
     "Jahr {Var1}\r\n"
     "{Var2} Tag {Var3} ({Var4}){Press}";
 
-#if defined(UNIFY_REGIONS)
+#if defined(I18N)
 const char gText_LocationInteraction_InspectMountainCottageClock_MorningTimeSpacedZeroPaddedMinutes[] =
     "{Var1}:0{Var2} Uhr{Press}";
 

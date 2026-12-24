@@ -142,7 +142,7 @@ const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMarriedToMaryFirstCo
     "Ich habe viele Geschich-\r\n"
     "ten von Marys Vater gehört.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Gray_DialogueAndGiftResponses_MarriedToMaryTownRepeatBlacksmithCommitment[] =
 #else
 const char gText_NPCEvent_Gray_DialogueAndGiftResponses_SharedMarriedToMaryTownOrLibraryRepeatBlacksmithCommitment[] =
@@ -195,7 +195,7 @@ const char gText_NPCEvent_Gray_DialogueAndGiftResponses_LibraryMarriedToMaryFirs
     "sante Geschichten von \r\n"
     "Marys Vater.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Gray_DialogueAndGiftResponses_MarriedToMaryLibraryRepeatBlacksmithCommitment[] =
     "Ich mag auch Bücher,\r\n"
     "aber ich gebe nie das \r\n"

@@ -38,7 +38,7 @@ const char gText_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice_WhatItsMy
     "du Trottel!{Press}";
 
 const char gText_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice_ThanksPlayerForRememberingBirthday[] =
-#if defined(UNIFY_REGIONS)
+#if defined(I18N)
     "Du hast daran gedacht!\r\n"
     "Ich dachte irgendwie, \r\n"
     "du vergisst es... Sorry!{Press}";
@@ -71,14 +71,14 @@ const char gText_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice_IHadSoMuc
 const char gText_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice_BabySBirthday[] =
     "{ChildName}s Geburtstag";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice_ThanksPlayerForRememberingBirthday_2[] =
     "Du hast daran gedacht!\r\n"
     "Ich dachte irgendwie, \r\n"
     "du vergisst es... Sorry!{Press}";
 #endif
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice_ILookMoreMatureToYou_2[] =
 #if defined(BUGFIX)
 // A birthday does not make her mature overnight.

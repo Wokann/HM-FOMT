@@ -2,9 +2,11 @@
 
 ## Build a translation
 
-Run `make jp LOCALIZATION=de` to use German text on the Japanese cartridge.
-An explicit localization enables `UNIFY_REGIONS` and `BUGFIX`. The result is
-`fomt_jp_de.gba`. Omit `LOCALIZATION` for the cartridge's own build.
+Use `make jp_de` for German on the Japanese cartridge. A pair selects the cartridge
+first and the display language second, enabling both `I18N` and `BUGFIX`.
+The output keeps both labels, for example `fomt_jp_de.gba`.
+A single target such as `make us` uses the cartridge language.
+See [build modes](../INSTALL.md#build-modes-and-display-languages).
 
 ## Edit the translation table
 
@@ -14,9 +16,9 @@ is only needed to exchange text with a spreadsheet. From the repository root run
 ```sh
 python3 text/localize.py export translations.xlsx fr
 python3 text/localize.py import translations.xlsx fr --template eu
-make jp LOCALIZATION=fr
 ```
 
+Omit the language arguments to export only the original I18N columns.
 XLSX export reads the sheet layout, row order and formatting from `text/texts.xlsx`.
 It writes a new file with the requested translation columns populated from
 their source directories. Import any edits first. If the source keys change,
@@ -42,17 +44,19 @@ Rows marked 随基底，不翻译
 follow the cartridge and are ignored during import.
 
 Import writes only the selected translation directory. A new language starts
-from the unified text of the requested template (default `jp`). Its
-`localization.mk` selects the existing display layout with `LANGUAGE_CODE`.
-Set `LOCALIZATION_FLAGS += -DCLOCK_24_HOUR=1` for a 24-hour clock or use
-`0` for a 12-hour clock. The defaults are 24 hours for DE and 12 for JP, US
-and EU. A translation can supply its own `charmap.txt` and font sheets.
+from the unified text of the requested template (default `jp`). Once
+`text/fr/script/` exists, Make recognizes targets such as `jp_fr`.
+Before building, add `LANGUAGE_FR` to the relevant layout branches and
+provide any missing glyphs. A template supplies text, not a display layout.
 
-Place artwork beside its original with the language tag before the extension,
-for example `calendar_interface_tiles.fr.bmp`. The build uses authored BMP,
-PAL and MAP files to select overrides. Missing graphics follow the cartridge
-except where tile indices, sprite sizes or background layers require the
-selected display layout. Keep replacement assets compatible with that layout.
+Number formatting belongs in [decimal_text.hh](../include/decimal_text.hh).
+[clock_font_layout.h](../include/graphics/clock_font_layout.h) sets a 24-hour
+clock for DE and a 12-hour clock for JP, US and EU.
+
+Place artwork beside the original with a language suffix, for example
+`calendar_interface_tiles.fr.bmp`. The [graphics rules](../graphics_file_rules.mk)
+prefer the requested language. Other tagged alternatives are tried in US, JP order.
+Keep the tile indices, sprite sizes and layers compatible with the layout.
 
 The title menu and the copyright strip are separate resources. The cartridge
 selects the strip and its palette. Keep new logo colors in OBJ palette banks
@@ -65,25 +69,22 @@ Regional text belongs under this directory by its owning data structure:
 
     text/jp/, text/us/, text/eu/, and text/de/
         item_1.cc through item_3.cc
-        help_menu.cc
-        animal_data_1.cc through animal_data_3.cc, script_engine.cc
-        common_ui_1.cc, common_ui_2.cc
+        name_keyboard.h
         fishing_results_data.cc
-        scene_watering_minigame_1.cc, scene_watering_minigame_2.cc
         reference_guide/
-            harvest_sprite_minigames.h
-            festival_hints.h
+            000_harvest_sprite_minigames.h
+            001_festival_hints.h
         script/
             EventScript_1048_TV_MineralTownFriends_CharacterProfiles.h
 
 Historical layout and audit records refer to this tree by its former path
-`data/text/<region>/`. For files still present, use `text/<region>/` in those paths.
+`data/text/<language>/`. For files still present, use `text/<language>/` in those paths.
 
 Group native text by its owning functional module and actual ROM continuity.
 Each native text source corresponds to the C/C++ module that owns its text pointers.
 A source-owned text fragment is included at its exact physical point
 inside the owning `src/<module>.cc`; it remains under `text` and is listed
-in `REGION_TEXT_FRAGMENTS` so it does not produce a second object.
+in `LANGUAGE_TEXT_FRAGMENTS` so it does not produce a second object.
 
 There is no `text/common/` source directory.  Even byte-identical text is
 stored in each of `jp`, `us`, `eu`, and `de`, because each regional source is
@@ -101,10 +102,10 @@ tables and declarations are centralized in `src/reference_guide.cc` and
 
 The four original languages use the project-root `charmap.txt`. Ordinary
 C/C++ text, guides and the script bundle use the selected language's table
-when present. Override it with `TEXT_CHARMAP=path/to/table.txt`. The original
-keyboard, link character table and save signature stay with the cartridge.
-Their source files are included in custom language directories and retain
-the original encoding.
+when present. Override it with `TEXT_CHARMAP=path/to/table.txt`.
+
+The four native languages select their own keyboard. The link character table and
+save signature follow the cartridge.
 
 Each native text source includes its owning declaration header and uses ordinary C++
 `char const` definitions. The host-side text preprocessor converts their UTF-8
@@ -137,9 +138,7 @@ terminator, express that boundary as `\x00` followed by ordinary mapped text
 or raw `\xNN` bytes. `textproc` retains the explicit terminator while C++ still
 zero-initializes any remaining field capacity.
 
-`<region>/common_ui_1.cc`, `<region>/common_ui_2.cc`, and
-`<region>/script_engine.cc` are included at their owning modules' physical ROM
-positions. `bad_alloc` is supplied by the actual C++ `<new>` header; do not
+`bad_alloc` is supplied by the actual C++ `<new>` header; do not
 maintain manual copies in game source or regional text. Restore its ordinary
 compilation-unit ownership and emission order instead of adding replacement
 strings or compiler rules based on their contents. Other suspected runtime
@@ -147,11 +146,11 @@ strings, including `Error` and `N/A `, require their actual callers and source
 definitions to be checked: some are regional game fallback text. Identical
 spelling or physical adjacency alone does not establish a shared origin.
 The non-display fixed SRAM signature is
-stored as raw bytes in `sram_image.cc` and checked by `src/sram_image.cc`.
+defined in [src/sram_image.cc](../src/sram_image.cc).
 
 Each script in `data/scripts/` selects its text header with `#include`.
 fomtscript resolves the quoted path relative to the including file, then searches
-the `-I` directories in order. Make passes `text/<region>/script/` as a search
+the `-I` directories in order. Make passes `text/<language>/script/` as a search
 directory and tracks the resolved headers as bundle dependencies. A script
 and its text header may have different names. Each header preserves the
 original STR order through its file-level `const char` declarations.

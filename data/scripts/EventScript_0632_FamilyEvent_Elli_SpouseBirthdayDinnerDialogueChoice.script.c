@@ -114,9 +114,9 @@ void EventScript_0632_FamilyEvent_Elli_SpouseBirthdayDinnerDialogueChoice(void)
             }
             else
             {
-#if defined(BUGFIX) || defined(REGION_JP)
+#if defined(BUGFIX) || defined(LANGUAGE_JP)
                 var_0 = Show3TalkChoices(gText_FamilyEvent_Elli_SpouseBirthdayDinnerDialogueChoice_MyBirthday, gText_FamilyEvent_Elli_SpouseBirthdayDinnerDialogueChoice_ElliAsksForHerBirthday, gText_FamilyEvent_Elli_SpouseBirthdayDinnerDialogueChoice_ChoiceBabyBirthday);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                 var_0 = Show3TalkChoices(gText_FamilyEvent_Elli_SpouseBirthdayDinnerDialogueChoice_OurAnniversary, gText_FamilyEvent_Elli_SpouseBirthdayDinnerDialogueChoice_MyBirthday, gText_FamilyEvent_Elli_SpouseBirthdayDinnerDialogueChoice_ElliAsksForHerBirthday);
 #endif
                 switch (var_0)
@@ -129,9 +129,9 @@ void EventScript_0632_FamilyEvent_Elli_SpouseBirthdayDinnerDialogueChoice(void)
                         SetTalkNameplateCharacter(ENTITY_ELLI);
                         SetTalkPortrait(TALK_PORTRAIT_ELLI_SURPRISED);
                         ShowTalkHeartIndicator(ENTITY_ELLI);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                         ShowTalkMessage(gText_FamilyEvent_Elli_SpouseBirthdayDinnerDialogueChoice_AreYouAlreadyBecomingSenileAt);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                         ShowTalkMessage(gText_FamilyEvent_Elli_SpouseBirthdayDinnerDialogueChoice_AreYouAlreadyBecomingSenileAt_2);
 #endif
                         CloseTalkWindow();
@@ -155,9 +155,9 @@ void EventScript_0632_FamilyEvent_Elli_SpouseBirthdayDinnerDialogueChoice(void)
                         SetTalkNameplateCharacter(ENTITY_ELLI);
                         SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
                         ShowTalkHeartIndicator(ENTITY_ELLI);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                         ShowTalkMessage(gText_FamilyEvent_Elli_SpouseBirthdayDinnerDialogueChoice_YouReallyDidRememberYouWerent);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                         ShowTalkMessage(gText_FamilyEvent_Elli_SpouseBirthdayDinnerDialogueChoice_YouReallyDidRememberYouWerent_2);
 #endif
                         CloseTalkWindow();

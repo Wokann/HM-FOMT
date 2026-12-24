@@ -28,7 +28,7 @@ TERRAIN_REGION := $(REGION_DIR)
 ifeq ($(REGION_DIR),jp)
 # Only the two barrels, not the column between them, respond to inspection.
 BARN_TERRAIN := $(MAP_BUILD)/generated/maps/barn/layouts/upgrade_1/terrain.inc
-$(BARN_TERRAIN): include/config.h include/localization.h
+$(BARN_TERRAIN): include/config.h
 $(BARN_TERRAIN): private TERRAIN_REGION = $(if $(filter BUGFIX,$(CONFIG_DEFINES)),us,jp)
 endif
 

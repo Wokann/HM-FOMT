@@ -529,11 +529,7 @@ void EventScript_1013_NPCEvent_Basil_DialogueAndGiftResponses(void)
                                     SetTalkPortrait(TALK_PORTRAIT_BASIL_HAPPY);
                                     ShowTalkMessage(gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse2FSunnyFirstConversation);
                                     SetTalkPortrait(TALK_PORTRAIT_BASIL_NORMAL);
-#if defined(REGION_JP)
                                     ShowTalkMessage(gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse2FSunnyRepeatConversation);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                                    ShowTalkMessage(gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse2FSunnyRepeatConversation);
-#endif
                                 }
                                 else
                                 {
@@ -548,14 +544,10 @@ void EventScript_1013_NPCEvent_Basil_DialogueAndGiftResponses(void)
                                     SetTalkPortrait(TALK_PORTRAIT_BASIL_HAPPY);
                                     ShowTalkMessage(gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse2FRainyFirstConversation);
                                     SetTalkPortrait(TALK_PORTRAIT_BASIL_NORMAL);
-#if defined(REGION_JP)
+#if defined(BUGFIX) || defined(LANGUAGE_JP)
                                     ShowTalkMessage(gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse2FRainyRepeatConversation);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-#ifdef BUGFIX
-                                    ShowTalkMessage(gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse2FRainyRepeatConversation);
-#else
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                     ShowTalkMessage(gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse2FSunnyRepeatConversation);
-#endif
 #endif
                                 }
                                 else

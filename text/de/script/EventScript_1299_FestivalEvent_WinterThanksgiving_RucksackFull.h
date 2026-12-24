@@ -27,7 +27,7 @@ const char gText_FestivalEvent_WinterThanksgiving_RucksackFull_MaryLeavesWithout
     "Ich kann nicht erwarten, \r\n"
     "sein Gesicht zu sehen!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_FestivalEvent_WinterThanksgiving_RucksackFull_AnnSearchesSleepingPlayersRucksack[] =
 #else
 const char gText_FestivalEvent_WinterThanksgiving_RucksackFull_Shared_AnnPopuriAndElliSearchSleepingPlayersRucksack[] =
@@ -46,7 +46,7 @@ const char gText_FestivalEvent_WinterThanksgiving_RucksackFull_AnnLeavesWithoutG
     "Zum Glück ist er nicht \r\n"
     "aufgewacht!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_FestivalEvent_WinterThanksgiving_RucksackFull_PopuriSearchesSleepingPlayersRucksack[] =
     "Schlurf...schlurf....{Press}";
 #endif
@@ -63,7 +63,7 @@ const char gText_FestivalEvent_WinterThanksgiving_RucksackFull_PopuriLeavesWitho
     "Ich kann nicht erwarten, \r\n"
     "sein Gesicht zu sehen!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_FestivalEvent_WinterThanksgiving_RucksackFull_ElliSearchesSleepingPlayersRucksack[] =
     "Schlurf...schlurf....{Press}";
 #endif

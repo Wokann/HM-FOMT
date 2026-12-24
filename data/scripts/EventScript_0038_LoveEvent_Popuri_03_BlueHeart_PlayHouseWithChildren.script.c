@@ -92,9 +92,9 @@ void EventScript_0038_LoveEvent_Popuri_03_BlueHeart_PlayHouseWithChildren(void)
     OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_MAY_ANGRY);
     SetTalkNameplateCharacter(ENTITY_MAY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
     ShowTalkMessage(gText_LoveEvent_Popuri_03_BlueHeart_ReluctantResponse);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
     ShowTalkMessage(gText_LoveEvent_Popuri_03_BlueHeart_ReluctantResponse_2);
 #endif
     CloseTalkWindow();

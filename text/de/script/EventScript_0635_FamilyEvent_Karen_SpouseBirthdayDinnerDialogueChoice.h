@@ -69,7 +69,7 @@ const char gText_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice_KarenLaugh
     "Du bist wirklich \r\n"
     "süß , {PlayerNickname}.{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice_ThatsRightYoullCelebrateWithMe_2[] =
     "Richtig! Lass \r\n"
     "uns die Nacht \r\n"

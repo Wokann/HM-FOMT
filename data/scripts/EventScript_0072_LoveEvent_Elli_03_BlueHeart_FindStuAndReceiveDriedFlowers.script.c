@@ -50,9 +50,9 @@ void EventScript_0072_LoveEvent_Elli_03_BlueHeart_FindStuAndReceiveDriedFlowers(
     OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_ELLI_AFRAID);
     SetTalkNameplateCharacter(ENTITY_ELLI);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
     ShowTalkMessage(gText_LoveEvent_Elli_03_BlueHeart_ElliWorriesInSilence);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
     ShowTalkMessage(gText_LoveEvent_Elli_03_BlueHeart_ElliWorriesBeforeAndAfterSearch);
 #endif
     CloseTalkWindow();
@@ -85,9 +85,9 @@ void EventScript_0072_LoveEvent_Elli_03_BlueHeart_FindStuAndReceiveDriedFlowers(
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_ELLI_AFRAID);
             SetTalkNameplateCharacter(ENTITY_ELLI);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
             ShowTalkMessage(gText_LoveEvent_Elli_03_BlueHeart_ElliRemainsWorried);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
             ShowTalkMessage(gText_LoveEvent_Elli_03_BlueHeart_ElliWorriesBeforeAndAfterSearch);
 #endif
             CloseTalkWindow();
@@ -213,9 +213,9 @@ void EventScript_0072_LoveEvent_Elli_03_BlueHeart_FindStuAndReceiveDriedFlowers(
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
             SetTalkNameplateCharacter(ENTITY_ELLI);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
             ShowTalkMessage(gText_LoveEvent_Elli_03_BlueHeart_ElliForgivesStu);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
             ShowTalkMessage(gText_LoveEvent_Elli_03_BlueHeart_ElliForgivesStu_2);
 #endif
             CloseTalkWindow();

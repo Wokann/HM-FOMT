@@ -7,9 +7,9 @@ struct GameStateSaveImage;
 
 // The wire format stores encoded character indices, not ROM text pointers.
 // The three names and milestone bytes have protocol-defined capacities.
-#if defined(REGION_JP)
+#if defined(ROM_REGION_JP)
 static int const GAMECUBE_LINK_ENCODED_NAME_SIZE = 8;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(ROM_REGION_US) || defined(ROM_REGION_EU) || defined(ROM_REGION_DE)
 static int const GAMECUBE_LINK_ENCODED_NAME_SIZE = 13;
 #endif
 
@@ -85,9 +85,9 @@ extern LinkCommunicationGameCode const gLinkCommunicationGameCodeA4N;
 extern LinkCommunicationGameCode const gLinkCommunicationGameCodeGYW;
 }
 
-#if defined(REGION_JP)
+#if defined(ROM_REGION_JP)
 extern u16 const gLinkCommunicationCharacterCodeTable[];
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(ROM_REGION_US) || defined(ROM_REGION_EU) || defined(ROM_REGION_DE)
 extern u8 const gLinkCommunicationCharacterCodeTable[];
 #endif
 

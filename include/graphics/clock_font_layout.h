@@ -1,7 +1,12 @@
 #ifndef CLOCK_FONT_LAYOUT_H
 #define CLOCK_FONT_LAYOUT_H
 
-#include "localization.h"
+// Shared by WriteCalendarHour and the clock scripts.
+#if defined(LANGUAGE_DE)
+#define CLOCK_24_HOUR 1
+#else
+#define CLOCK_24_HOUR 0
+#endif
 
 // Source tiles in clock_status_glyphs. Each season occupies two tiles.
 enum {

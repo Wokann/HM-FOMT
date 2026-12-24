@@ -21,7 +21,7 @@ char const gText_WonShop_Delivery[] =
     "Ich lasse es dir schicken.\r\n"
     "Kein Problem, kein Problem!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 char const gText_WonShop_Delivery_2[] =
     "Danke!\r\n"
     "Ach! In deinen Rucksack\r\n"
@@ -37,7 +37,7 @@ char const gText_WonShop_DeliveryMultiple[] =
     "Ich lasse es dir schicken.\r\n"
     "Kein Problem, kein Problem!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 char const gText_WonShop_DeliveryMultiple_2[] =
     "Danke!\r\n"
     "Ach! Einiges passt nicht in\r\n"

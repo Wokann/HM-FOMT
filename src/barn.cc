@@ -530,10 +530,10 @@ int Barn::AttemptBirth(u32 pregnancy_stall_idx)
 {
     Vec2 vec;
 
-#if defined(REGION_JP)
+#if defined(ROM_REGION_JP)
     if (IsReadyToGiveBirth(pregnancy_stall_idx))
     {
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(ROM_REGION_US) || defined(ROM_REGION_EU) || defined(ROM_REGION_DE)
     if (!IsReadyToGiveBirth(pregnancy_stall_idx))
         return -1;
 #endif
@@ -552,12 +552,12 @@ int Barn::AttemptBirth(u32 pregnancy_stall_idx)
 
         Cow new_cow(actor_location, 0, 0);
 
-#if defined(REGION_JP) && !defined(BUGFIX)
+#if defined(ROM_REGION_JP) && !defined(BUGFIX)
         // JP can take a remainder with a zero divisor; overseas guards it.
         u32 new_affection = rand();
         u32 max_new_affection = parent_cow->GetAffection() / 2;
         new_cow.AddAffection(new_affection % max_new_affection);
-#elif defined(BUGFIX) || defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(BUGFIX) || defined(ROM_REGION_US) || defined(ROM_REGION_EU) || defined(ROM_REGION_DE)
         u32 max_new_affection = parent_cow->GetAffection() / 2;
         if (max_new_affection > 1)
             new_cow.AddAffection(rand() % max_new_affection);
@@ -574,14 +574,14 @@ int Barn::AttemptBirth(u32 pregnancy_stall_idx)
 
         Sheep new_sheep(actor_location, 0, 0);
 
-#if defined(REGION_JP) && !defined(BUGFIX)
+#if defined(ROM_REGION_JP) && !defined(BUGFIX)
         // The original JP executable calls this accessor with a null receiver.
         // Preserve that verified regional behavior in the regional source path.
         u32 new_affection = rand();
         Animal const * parent = nullptr;
         u32 max_new_affection = parent->GetAffection() / 2;
         new_sheep.AddAffection(new_affection % max_new_affection);
-#elif defined(BUGFIX) || defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(BUGFIX) || defined(ROM_REGION_US) || defined(ROM_REGION_EU) || defined(ROM_REGION_DE)
         u32 max_new_affection = parent_sheep->GetAffection() / 2;
         if (max_new_affection > 1)
             new_sheep.AddAffection(rand() % max_new_affection);
@@ -590,7 +590,7 @@ int Barn::AttemptBirth(u32 pregnancy_stall_idx)
         return InsertSheep(new_sheep);
     }
 
-#if defined(REGION_JP)
+#if defined(ROM_REGION_JP)
     }
 #endif
 

@@ -7,9 +7,9 @@
 void EventScript_0346_LocationInteraction_InspectUpgradedFarmhouseChair(void)
 {
     OpenTalkWindow();
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
     ShowTalkMessage(gText_LocationInteraction_InspectUpgradedFarmhouseChair);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     ShowInstantTalkMessage(gText_LocationInteraction_InspectUpgradedFarmhouseChair);
 #endif
     CloseTalkWindow();

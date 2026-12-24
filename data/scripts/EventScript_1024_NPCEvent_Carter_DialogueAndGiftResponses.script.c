@@ -621,11 +621,11 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
                                                 ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_FatherSonStoryInterpretationPrompt);
                                                 SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
                                                 ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_FatherSonStoryInterpretation);
-#if defined(BUGFIX) || defined(REGION_JP)
+#if defined(BUGFIX) || defined(LANGUAGE_JP)
                                                 ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_FatherSonStoryConclusion);
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                                                 ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ScaryStoryIntroduction);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                                                 ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ScaryStoryIntroduction);
 #endif
                                             }
@@ -634,11 +634,11 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
                                                 if (GetNpcFriendship(ENTITY_CARTER) > 100 && GetNpcFriendship(ENTITY_CARTER) <= 200)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                     ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_StorytellingIntroduction);
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                                                     ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_SnowWhiteStoryTransition);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                                                     ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ScaryStoryIntroduction);
 #endif
                                                     ShowSlowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_SnowWhiteStoryPremise);
@@ -654,11 +654,11 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
                                                 else
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                     ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_StorytellingIntroduction);
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                                                     ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ScaryStoryIntroduction);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                                                     ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ScaryStoryIntroduction);
 #endif
                                                     ShowSlowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ScaryStoryPremise);

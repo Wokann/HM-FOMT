@@ -86,7 +86,7 @@ char const gText_AnimalContest_ShornSheepIneligible[] =
     "Shorn Sheep can't enter.\r\n"
     "Please select another.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 char const gText_AnimalContest_ChickenEntryAccepted[] =
     "It's a deal, then. I'll\r\n"
     "take it with me.{Press}";
@@ -122,7 +122,7 @@ char const gText_AnimalContest_SheepSelectionPrompt[] =
     "In that case, select a \r\n"
     "Sheep to enter.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 char const gText_AnimalContest_ChickenEntryDeclinedQuestion[] =
     "So you don't want to enter?";
 

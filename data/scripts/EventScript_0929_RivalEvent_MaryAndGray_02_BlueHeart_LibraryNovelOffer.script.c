@@ -37,9 +37,9 @@ void EventScript_0929_RivalEvent_MaryAndGray_02_BlueHeart_LibraryNovelOffer(void
     OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
     SetTalkNameplateCharacter(ENTITY_MARY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
     ShowTalkMessage(gText_RivalEvent_MaryAndGray_02_BlueHeart_LibraryNovelOffer_MaryGreetsGrayAtLibrary);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
     ShowTalkMessage(gText_RivalEvent_MaryAndGray_02_BlueHeart_LibraryNovelOffer_Shared_MaryAndGrayExchangeGreetings);
 #endif
     CloseTalkWindow();
@@ -49,9 +49,9 @@ void EventScript_0929_RivalEvent_MaryAndGray_02_BlueHeart_LibraryNovelOffer(void
     OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_GRAY_HAPPY);
     SetTalkNameplateCharacter(ENTITY_GRAY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
     ShowTalkMessage(gText_RivalEvent_MaryAndGray_02_BlueHeart_LibraryNovelOffer_GrayGreetsMary);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
     ShowTalkMessage(gText_RivalEvent_MaryAndGray_02_BlueHeart_LibraryNovelOffer_Shared_MaryAndGrayExchangeGreetings);
 #endif
     CloseTalkWindow();

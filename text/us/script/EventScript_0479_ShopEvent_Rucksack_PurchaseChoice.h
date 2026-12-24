@@ -25,7 +25,7 @@ const char gText_ShopEvent_Rucksack_PurchaseChoice_InsufficientGoldForSmallRucks
 const char gText_ShopEvent_Rucksack_PurchaseChoice_LargeRucksackPrice[] =
     "Large Rucksacks are 5,000G.";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_ShopEvent_Rucksack_PurchaseChoice_PurchaseDeclinedConfirmation_2[] =
     "Really? Are you sure?{Press}";
 #endif

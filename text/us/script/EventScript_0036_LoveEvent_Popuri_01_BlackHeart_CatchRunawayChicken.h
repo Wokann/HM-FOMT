@@ -73,7 +73,7 @@ const char gText_LoveEvent_Popuri_01_BlackHeart_Popuri_QuestionsFarmVisit[] =
     "Sorry to make you touch\r\n"
     "a Chicken!{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_LoveEvent_Popuri_01_BlackHeart_Popuri_InvitesRunawayChickenHome_2[] =
     "Let's go home now, \r\n"
     "Chickies! {Press}";

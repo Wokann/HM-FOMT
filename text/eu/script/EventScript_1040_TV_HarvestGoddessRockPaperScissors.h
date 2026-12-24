@@ -18,7 +18,7 @@ const char gText_TV_HarvestGoddessRockPaperScissors_DrawReplayCountdown[] =
 const char gText_TV_HarvestGoddessRockPaperScissors_ChoiceRock[] =
     "Rock";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_TV_HarvestGoddessRockPaperScissors_ChoicePaper[] =
     "Paper";
 #endif
@@ -26,7 +26,7 @@ const char gText_TV_HarvestGoddessRockPaperScissors_ChoicePaper[] =
 const char gText_TV_HarvestGoddessRockPaperScissors_ChoiceScissors[] =
     "Scissors";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_TV_HarvestGoddessRockPaperScissors_ChoicePaper[] =
     "Paper";
 #endif

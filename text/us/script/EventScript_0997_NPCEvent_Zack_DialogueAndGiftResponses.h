@@ -165,7 +165,7 @@ const char gText_NPCEvent_Zack_DialogueAndGiftResponses_BlacksmithHighFriendship
     "Oh, never mind...\r\n"
     "Forget I mentioned it!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_FarmLowFriendshipShipmentGreeting[] =
     "How are your\r\n"
     "shipments coming?\r\n"
@@ -190,7 +190,7 @@ const char gText_NPCEvent_Zack_DialogueAndGiftResponses_FarmHighFriendshipRepeat
     "これでも、ほめてんだぜ～。{Press}";
 #endif
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_FarmHighFriendshipShipmentGreeting[] =
     "How are your\r\n"
     "shipments coming?\r\n"

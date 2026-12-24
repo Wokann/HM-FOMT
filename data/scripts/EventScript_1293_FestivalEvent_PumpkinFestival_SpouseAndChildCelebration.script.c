@@ -192,11 +192,11 @@ void EventScript_1293_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
                     SetTalkNameplateCharacter(ENTITY_POPURI);
                     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                     ShowTalkHeartIndicator(ENTITY_POPURI);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                     ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_PopuriInvitesFamilyToEatSweets);
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                     ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_PopuriAndAnnInviteFamilyToEatSweets);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                     ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_Shared_PopuriAnnAndMaryInviteFamilyToEatSweets);
 #endif
                     CloseTalkWindow();
@@ -210,11 +210,11 @@ void EventScript_1293_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
                         SetTalkNameplateCharacter(ENTITY_ANN);
                         SetTalkPortrait(TALK_PORTRAIT_ANN_HAPPY);
                         ShowTalkHeartIndicator(ENTITY_ANN);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                         ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_AnnInvitesFamilyToEatSweets);
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                         ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_PopuriAndAnnInviteFamilyToEatSweets);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                         ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_Shared_PopuriAnnAndMaryInviteFamilyToEatSweets);
 #endif
                         CloseTalkWindow();
@@ -228,9 +228,9 @@ void EventScript_1293_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
                             SetTalkNameplateCharacter(ENTITY_MARY);
                             SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
                             ShowTalkHeartIndicator(ENTITY_MARY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                             ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_MaryInvitesFamilyToEatSweets);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                             ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_Shared_PopuriAnnAndMaryInviteFamilyToEatSweets);
 #endif
                             CloseTalkWindow();
@@ -268,11 +268,7 @@ void EventScript_1293_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
             RemoveEventIcon(EVENT_ICON_SLOT_0);
             RemoveEventIcon(EVENT_ICON_SLOT_1);
             OpenTalkWindow();
-#if defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
             ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_PlayerWorriesAboutCavities);
-#elif defined(REGION_DE)
-            ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_PlayerWorriesAboutCavities);
-#endif
             CloseTalkWindow();
             VarSet(VAR_PUMPKIN_FESTIVAL_FARMHOUSE_SPOUSE_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
             JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
@@ -356,9 +352,9 @@ void EventScript_1293_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
             RemoveEventIcon(EVENT_ICON_SLOT_0);
             RemoveEventIcon(EVENT_ICON_SLOT_1);
             OpenTalkWindow();
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
             ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_PlayerWorriesAboutCavities);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
             ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_PlayerOvereatsPumpkinSweets_2);
 #endif
             CloseTalkWindow();
@@ -409,9 +405,9 @@ void EventScript_1293_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
                         SetTalkNameplateCharacter(ENTITY_MARY);
                         SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
                         ShowTalkHeartIndicator(ENTITY_MARY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                         ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_MaryIntroduction);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                         ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_MaryIntroduction_2);
 #endif
                         CloseTalkWindow();
@@ -449,9 +445,9 @@ void EventScript_1293_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
         RemoveEventIcon(EVENT_ICON_SLOT_0);
         RemoveEventIcon(EVENT_ICON_SLOT_1);
         OpenTalkWindow();
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
         ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_PlayerWorriesAboutCavities);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
         ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_PlayerOvereatsPumpkinSweets_3);
 #endif
         CloseTalkWindow();

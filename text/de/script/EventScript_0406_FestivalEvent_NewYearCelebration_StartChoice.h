@@ -7,7 +7,7 @@ const char gText_FestivalEvent_NewYearCelebration_StartChoice_HoldingItemCannotP
     "mitmachen, wenn deine\r\n"
     "Hände voll sind!{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FestivalEvent_NewYearCelebration_StartChoice_ChoiceStartRiceCakeFestival[] =
     "Start";
 
@@ -15,7 +15,7 @@ const char gText_FestivalEvent_NewYearCelebration_StartChoice_ChoiceWaitBeforeRi
     "Warte eine Minute";
 #endif
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_FestivalEvent_NewYearCelebration_StartChoice_Shared_RiceCakeAndNoodleFestivalStartChoice[] =
     "Start";
 
@@ -46,7 +46,7 @@ const char gText_FestivalEvent_NewYearCelebration_StartChoice_HoldingItemCannotE
     "essen mit vollen Händen,\r\n"
     "oder?{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FestivalEvent_NewYearCelebration_StartChoice_ChoiceStartNoodleFestivalMeal[] =
     "Start.";
 

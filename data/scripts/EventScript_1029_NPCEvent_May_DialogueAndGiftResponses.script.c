@@ -523,9 +523,9 @@ void EventScript_1029_NPCEvent_May_DialogueAndGiftResponses(void)
                                     if (WasNpcSpokenToJustNow(ENTITY_MAY) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_MAY_HAPPY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                                         ShowTalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_SunnySouthTownOrYodelHouseLowFriendshipFirstConversationGreeting);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                                         ShowTalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_Shared_SouthTownYodelHouseOrMothersHillGreeting);
 #endif
                                     }
@@ -610,9 +610,9 @@ void EventScript_1029_NPCEvent_May_DialogueAndGiftResponses(void)
                                 if (WasNpcSpokenToJustNow(ENTITY_MAY) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_MAY_HAPPY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                                     ShowTalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_MothersHillMiddleHighFriendshipFirstConversationGreeting);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                                     ShowTalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_Shared_SouthTownYodelHouseOrMothersHillGreeting);
 #endif
                                 }

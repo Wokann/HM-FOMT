@@ -19,10 +19,8 @@
 | 欧版英文 | `fomt_eu.gba` | `7ba1ec1e46ce424e3c6fd72e4e8d5e9eb5ede247` |
 | 德版 | `fomt_de.gba` | `60f2a30b55c0e32754897b4d5df6ce06f8b71a37` |
 
-可选修复由 [include/config.h](include/config.h) 中的 `BUGFIX` 控制。
-[BUGFIX 文档](BUGFIX.md)记录了受影响的版本、原版行为、判断依据和修复方式。
-可选 `UNIFY_REGIONS` 自动启用 `BUGFIX`，再采用所选[脚本地区统一](REGIONAL_DIFFERENCES.md#unify-regions-scripts)。
-两个开关默认关闭；启用任一模式时使用不带 `compare` 的普通编译命令。
+用 `make us BUGFIX=1` 编译美版[可选修复](BUGFIX.md)，用 `make us I18N=1` 同时开启[地区统一](REGIONAL_DIFFERENCES.md#unify-regions-scripts)和修复。
+其他组合见[编译模式与显示语言](INSTALL.zh-cn.md#编译模式与显示语言)。
 
 ## 安装
 
@@ -34,7 +32,7 @@ Linux/WSL、Windows/MSYS2 和 macOS 的环境配置与编译方法，请参阅
 - `src/` 和 `include/` 存放游戏模块及其声明，共享代码通过区域条件区分版本差异。
 - `asm/` 存放汇编宏和常量，独立的启动、平台和声音驱动汇编放在 `src/`。
   待高级化的汇编保留在所属模块的 C/C++ 文件中。
-- `text/<region>/` 存放各版游戏文本，`reference_guide/` 存放图书指南页面，
+- `text/<language>/` 按显示语言存放游戏文本，`reference_guide/` 存放图书指南页面，
   `script/` 存放 fomtscript 脚本文本表。脚本中的 `#include` 指定文本头路径，
   Make 通过 `-I` 提供所选区域的搜索目录。原生代码按需引用[主题常量头](include/constants/)，
   脚本通过[常量总表](include/fomt_constants.h)引用这些定义。
@@ -44,7 +42,7 @@ Linux/WSL、Windows/MSYS2 和 macOS 的环境配置与编译方法，请参阅
   [图形构建规则](graphics_file_rules.mk)在源文件所在目录生成游戏资源。
   `data/maps/` 下的场景目录存放布局 `layout.inc` 和该场景拥有的静态地形 `terrain.inc`，季节变体可引用同一套地形。
 - `tools/` 存放本机工具。内置的 C++17 fomtscript 编译器及其他工程工具由[工具构建规则](make_tools.mk)自动编译。
-- `build/<region>/` 存放目标文件和生成代码。各区域的 LDS 文件显式列出参与链接的目标文件段。
+- `build/<variant>/` 存放目标文件和生成代码。各区域的 LDS 文件显式列出参与链接的目标文件段。
   新增含有游戏代码或数据的源文件时，在受影响区域的 LDS 中登记对应目标文件段。
   ROM、ELF、map 和调试符号文件 `.sym` 输出到工程根目录。
 

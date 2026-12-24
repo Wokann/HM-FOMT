@@ -131,7 +131,7 @@ const char gText_ShopEvent_Blacksmith_OrderCounter_GrayWillDeliverCompletedMaker
     "Gray liefert die Bestellung.\r\n"
     "{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_ShopEvent_Blacksmith_OrderCounter_CompletedToolOrAccessoryCollected_2[] =
     "{Var1}\r\n"
     "ist fertig zum\r\n"

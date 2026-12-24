@@ -1,8 +1,6 @@
 #ifndef NEW_GAME_IDENTITY_HH
 #define NEW_GAME_IDENTITY_HH
 
-#include "localization.h"
-
 enum IdentityInputStep {
     IDENTITY_INPUT_WAIT_OPENING,
     IDENTITY_INPUT_CONFIRM,

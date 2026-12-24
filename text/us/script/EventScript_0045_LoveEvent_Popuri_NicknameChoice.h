@@ -58,7 +58,7 @@ const char gText_LoveEvent_Popuri_Nickname_PopuriAcceptsFarmhouseWork[] =
     "leave the house chores \r\n"
     "to me. {Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_LoveEvent_Popuri_Nickname_AnticipatesNewLife_2[] =
     "Tomorrow is the first day\r\n"
     "of our new life together!{Press}";

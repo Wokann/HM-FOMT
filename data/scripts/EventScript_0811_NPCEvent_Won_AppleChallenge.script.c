@@ -35,9 +35,9 @@ void EventScript_0811_NPCEvent_Won_AppleChallenge(void)
     SetTalkPortrait(TALK_PORTRAIT_WON_NORMAL);
     ShowTalkMessage(gText_NPCEvent_Won_AppleChallenge_WonExpandsHMSGBName);
     SetTalkPortrait(TALK_PORTRAIT_WON_ANGRY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
     ShowTalkMessage(gText_NPCEvent_Won_AppleChallenge_ReactsToLongAppleName);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     ShowTalkMessage(gText_NPCEvent_Won_AppleChallenge_ReactsToLongAppleName_2);
 #endif
     SetTalkPortrait(TALK_PORTRAIT_WON_HAPPY);
@@ -45,9 +45,9 @@ void EventScript_0811_NPCEvent_Won_AppleChallenge(void)
     SetTalkPortrait(TALK_PORTRAIT_WON_NORMAL);
     ShowTalkMessage(gText_NPCEvent_Won_AppleChallenge_WonExpandsAEPFEName);
     SetTalkPortrait(TALK_PORTRAIT_WON_ANGRY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
     ShowTalkMessage(gText_NPCEvent_Won_AppleChallenge_ReactsToLongAppleName);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     ShowTalkMessage(gText_NPCEvent_Won_AppleChallenge_ReactsToLongAppleName_3);
 #endif
     SetTalkPortrait(TALK_PORTRAIT_WON_NORMAL);

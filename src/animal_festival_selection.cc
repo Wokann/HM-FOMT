@@ -177,14 +177,14 @@ static inline void DrawFestivalName(FestivalAnimalSelectionCore * core, Livestoc
     // Add the stride before the field offset and recompute the address after calls.
     uptr const base = reinterpret_cast<uptr>(core);
     reinterpret_cast<NameTiles *>(name_bytes + base + names_offset)->Clear();
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     if (coop)
 #endif
     {
         i32 ink = 1;
         reinterpret_cast<NameTiles *>(name_bytes + base + names_offset)->DrawStringExt(0, 0, animal->GetName(), 0, ink);
     }
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     else {
         reinterpret_cast<NameTiles *>(name_bytes + base + names_offset)->DrawStringExt(
             0, 0, animal->GetName(), 0, 1);
@@ -267,9 +267,9 @@ static inline void DrawFestivalRow(FestivalAnimalSelectionCore * core, Livestock
         new (core->portrait_rows.End()) FestivalSelectionPortraitRow(portrait);
         ++core->portrait_rows.count;
     }
-#if defined(REGION_JP)
+#if defined(ROM_REGION_JP) && !defined(BUGFIX)
     if (kind == FESTIVAL_ANIMAL_CHICKEN && animal->IsFestivalWinner())
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(BUGFIX) || defined(ROM_REGION_US) || defined(ROM_REGION_EU) || defined(ROM_REGION_DE)
     if (animal->IsFestivalWinner())
 #endif
         Fill2DGfxTilemapRect(
@@ -402,7 +402,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
     for (i32 digit = 0; digit <= 9; ++digit) {
         u32 glyph = gAnimalStatusScreenDigitGlyphs[digit];
         UiTextTileDimensions size(FESTIVAL_SELECTION_DIGIT_WIDTH, 2);
-#ifdef UNIFY_REGIONS
+#ifdef I18N
         memset(tiles, 0, sizeof(tiles));
 #endif
         DrawFestivalDigit(reinterpret_cast<u32 const &>(size), tiles, glyph, 0, 1);
@@ -414,7 +414,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
     KeepFestivalTemporaries<53, true>();
     i32 tile_offset = 0;
     condition_tiles[0] = tile_offset + 32;
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     // The original labels rely on trailing spaces to overwrite the whole row.
     core->unhappy_label.Clear();
     core->spring_label.Clear();
@@ -629,14 +629,14 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
         bool busy = (blend_slot.object->previous_slot != nullptr);
         {
             FestivalTransitionSlot handoff;
-#if defined(REGION_JP)
+#if defined(ROM_REGION_JP)
             HardwareBlendObject * finished;
 #endif
             if (leaving && !busy) {
                 static_cast<ReturnToGameScene *>(core->continuation.get())
                     ->request.festival_animal_index = core->result.animal_index;
                 ReleaseFestivalSelection(&out, core, &handoff);
-#if defined(REGION_JP)
+#if defined(ROM_REGION_JP)
                 finished = blend_slot.object;
 #endif
                 // The empty list and completed fade share the same return slot.
@@ -652,14 +652,14 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
                 static_cast<ReturnToGameScene *>(core->continuation.get())
                     ->request.festival_animal_index = -1;
                 ReleaseFestivalSelection(&out, core, &handoff);
-#if defined(REGION_JP)
+#if defined(ROM_REGION_JP)
                 finished = blend_slot.object;
 #endif
             finish_selection:
                 // Keep one cleanup path and the original spill order across both exits.
-#if defined(REGION_JP)
+#if defined(ROM_REGION_JP)
                 delete finished;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(ROM_REGION_US) || defined(ROM_REGION_EU) || defined(ROM_REGION_DE)
                 delete static_cast<SceneTransition *>(handoff.value);
                 delete blend_slot.object;
 #endif
@@ -885,11 +885,11 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
         case FESTIVAL_SELECTION_CONFIRM_ANIMAL: {
             if (response != UI_WINDOW_READY)
                 break;
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
             char const * const chicken_accepted = gText_AnimalContest_ChickenEntryAccepted;
             char const * const cow_accepted = gText_AnimalContest_CowEntryAccepted;
             char const * const sheep_accepted = gText_AnimalContest_SheepEntryAccepted;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
             char const * const chicken_accepted = gText_AnimalContest_EntryAccepted;
             char const * const cow_accepted = gText_AnimalContest_EntryAccepted;
             char const * const sheep_accepted = gText_AnimalContest_EntryAccepted;
@@ -937,10 +937,10 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
         case FESTIVAL_SELECTION_ASK_TO_CANCEL: {
             if (response != UI_WINDOW_READY)
                 break;
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
             char const * const chicken_question = gText_AnimalContest_ChickenEntryDeclinedQuestion;
             char const * const livestock_question = gText_AnimalContest_LivestockEntryDeclinedQuestion;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
             char const * const chicken_question = gText_AnimalContest_EntryDeclinedQuestion;
             char const * const livestock_question = gText_AnimalContest_EntryDeclinedQuestion;
 #endif
@@ -1100,7 +1100,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
         }
 
         {
-#if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#if defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
             // The wider labels change the spill order of the two row iterators.
             KeepFestivalTemporaries<355, false>();
 #endif

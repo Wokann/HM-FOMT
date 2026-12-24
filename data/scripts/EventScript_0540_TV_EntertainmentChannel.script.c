@@ -11,7 +11,7 @@ void EventScript_0540_TV_EntertainmentChannel(void)
     if ((VarGet(VAR_HOUR) == 4 || VarGet(VAR_HOUR) == 16) && VarGet(VAR_MINUTE) == 44)
     {
         SetTelevisionProgram(TELEVISION_PROGRAM_NO_SIGNAL);
-#if defined(BUGFIX) || defined(REGION_JP)
+#if defined(BUGFIX) || defined(ROM_REGION_JP)
         // Transfer to the hidden program, which closes the TV on completion.
         JumpToScript(EventScript_1032_TV_4AMHiddenBroadcast);
 #endif

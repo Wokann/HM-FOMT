@@ -35,7 +35,7 @@ const char gText_SystemMenu_CalendarDateAndTimeDisplay_CurrentDate[] =
     "Jahr {Var1}\r\n"
     "{Var2} Tag {Var3} ({Var4}){Press}";
 
-#if defined(UNIFY_REGIONS)
+#if defined(I18N)
 const char gText_SystemMenu_CalendarDateAndTimeDisplay_MorningTimeSpacedZeroPaddedMinutes[] =
     "{Var1}:0{Var2} Uhr{Press}";
 

@@ -2199,12 +2199,12 @@ extern "C" void UpdateChickenFestivalCheerTimers(ChickenFestivalMinigameCore * s
 
 extern "C" i32 UpdateChickenFestivalDialogue(ChickenFestivalMinigameCore * core, i32 timer)
 {
-#if defined(REGION_DE) && !defined(UNIFY_REGIONS)
+#if defined(LANGUAGE_DE) && !defined(I18N)
     char const * const round_one = gText_HarvestSpriteMiniGame_ChickenFestival_RoundOneStart_2;
     char const * const semifinals = gText_HarvestSpriteMiniGame_ChickenFestival_SemiFinalsStart_2;
     char const * const finals = gText_HarvestSpriteMiniGame_ChickenFestival_FinalsStart_2;
     char const * const start = gText_HarvestSpriteMiniGame_ChickenFestival_Start_2;
-#elif defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#elif defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
     char const * const round_one = gText_HarvestSpriteMiniGame_ChickenFestival_RoundOneStart;
     char const * const semifinals = gText_HarvestSpriteMiniGame_ChickenFestival_SemiFinalsStart;
     char const * const finals = gText_HarvestSpriteMiniGame_ChickenFestival_FinalsStart;
@@ -2251,7 +2251,7 @@ extern "C" i32 UpdateChickenFestivalDialogue(ChickenFestivalMinigameCore * core,
                 SetUiWindowPromptChoices(core->ui_state.Get(),
                     gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandQuestion,
                     gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandYes,
-#if defined(REGION_JP) && !defined(UNIFY_REGIONS)
+#if defined(LANGUAGE_JP) && !defined(I18N)
                     gText_HarvestSpriteMiniGame_ChickenFestival_ExplanationYes,
 #else
                     gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandAgain,

@@ -13,14 +13,14 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_NonPlayerSpouseFavoriteGi
     "Du bist der Einzige,\r\n"
     "der nett zu mir ist.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_NonPlayerSpouseLikedGiftResponse[] =
 #else
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Shared_NonPlayerSpouseLikedOrNeutralGiftResponse[] =
 #endif
     "Vielen Dank.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_NonPlayerSpouseNeutralGiftResponse[] =
     "Vielen Dank.{Press}";
 #endif
@@ -166,7 +166,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachSundayRepeatC
     "Nächstes Mal möchte\r\n"
     "ich das ganze Jahr bleiben!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafeFriendship0To100FirstConversationWelcome[] =
 #else
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafeSharedFriendshipAnyFirstConversationWelcome[] =
@@ -179,7 +179,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafeFriendship0To100
     "Nicht sehr viele.{Press}\p"
     "Aber ist mir auch egal. {Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafeFriendshipAbove100FirstConversationWarmWelcome[] =
     "Hey, {PlayerName}.\r\n"
     "Willkommen.{Press}";

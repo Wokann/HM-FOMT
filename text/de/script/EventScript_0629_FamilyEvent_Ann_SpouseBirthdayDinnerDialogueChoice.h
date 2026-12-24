@@ -47,7 +47,7 @@ const char gText_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice_WorriesAbout
     "Geburtstag vergessen hast!{Press}";
 #endif
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice_IdBetterApologizeLater_2[] =
     "Ich entschuldige mich \r\n"
 #if defined(BUGFIX)
@@ -79,7 +79,7 @@ const char gText_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice_IHadSoMuchFu
 const char gText_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice_BabySBirthday[] =
     "{ChildName}s Geburtstag";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice_WorriesAboutOverworkAndRemindsBirthday_2[] =
 #if defined(BUGFIX)
 // JP offers food and reassurance instead of blaming the player.
@@ -99,7 +99,7 @@ const char gText_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice_WorriesAbout
 #endif
 #endif
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice_AwwwYouRememberedYoureSoBusy_2[] =
     "Ahhhh...Du hast dran gedacht!\r\n"
     "Du bist immer beschäftigt; \r\n"
@@ -109,7 +109,7 @@ const char gText_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice_AwwwYouRemem
     "zweifeln sollen!{Press}";
 #endif
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice_ExplainsFoodUsesFathersInnRecipes_2[] =
     "Sorry, mein Essen ist \r\n"
     "dasselbe wie im Gasthof.{Press}\p"

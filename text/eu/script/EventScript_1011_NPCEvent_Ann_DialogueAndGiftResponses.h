@@ -78,7 +78,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_NonPlayerSpouseHatedGiftR
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_FavorableAnimalResponse[] =
     "Aww...It's so cute!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_FavorableAnimalResponse_2[] =
     "Aww...It's so cute!{Press}";
 #endif
@@ -528,7 +528,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship2
 #endif
     "like being tied down...{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnMothersDeathAnniversaryFirstConversation[] =
     "I can barely cope without\r\n"
     "my dad here!\r\n"
@@ -599,7 +599,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_InnBlackHeartRepeatConver
     "If you want to order \r\n"
     "something, talk to my dad.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_InnFirstConversationGreeting_2[] =
     "Welcome!{Press}";
 #endif
@@ -644,7 +644,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_InnOrangeHeartRepeatConve
     "That's good...but I end up\r\n"
     "breaking lots of dishes!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_InnFirstConversationSilence_2[] =
     "............{Press}";
 #endif
@@ -674,7 +674,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnBackRoom
     "from you and get up \r\n"
     "earlier myself!...{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnMothersDeathAnniversaryFirstConversation_2[] =
     "Welcome.\r\n"
     "We close at 5, remember.{Press}";
@@ -693,7 +693,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInn2FRegularRe
     "Yes, Cliff is still\r\n"
     "staying here at the Inn.{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnMothersDeathAnniversaryFirstConversation[] =
     "I can barely cope without\r\n"
     "my dad here!\r\n"

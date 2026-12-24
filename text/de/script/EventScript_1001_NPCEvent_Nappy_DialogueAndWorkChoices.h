@@ -238,7 +238,7 @@ const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_AcceptHarvestingFor1Day[]
     "für dich, budum.{Press}";
 #endif
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_AcceptHarvestingFor1Week[] =
     "Verstanden.\r\n"
     "Ich ernte eine Woche \r\n"
@@ -250,7 +250,7 @@ const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_AcceptHarvestingFor3Days[
     "Ich ernte 3 Tage \r\n"
     "für dich, budum.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_AcceptHarvestingFor1Week[] =
     "Verstanden.\r\n"
     "Ich ernte eine Woche \r\n"
@@ -298,7 +298,7 @@ const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_WateringMinigameIntroduct
     "Spielen wir das\r\n"
     "Gießen-Spiel, budum!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_WateringMinigameWinImprovement[] =
 #else
 const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_AllMinigamesWinImprovement[] =
@@ -306,7 +306,7 @@ const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_AllMinigamesWinImprovemen
     "Ich glaube, ich habe \r\n"
     "mich verbessert, budum!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_WateringMinigameLossConcern[] =
 #else
 const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_AllMinigamesLossConcern[] =
@@ -317,7 +317,7 @@ const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_AllMinigamesLossConcern[]
 const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_HarvestingMinigameIntroduction[] =
     "Spielen wir das Erntespiel.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_HarvestingMinigameWinImprovement[] =
     "Ich glaube, ich habe \r\n"
     "mich verbessert, budum!{Press}";
@@ -332,7 +332,7 @@ const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_AnimalCareMinigameIntrodu
     "Tierhaltungsspiel,\r\n"
     "budum!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_AnimalCareMinigameWinImprovement[] =
     "Ich glaube, ich habe \r\n"
     "mich verbessert, budum!{Press}";

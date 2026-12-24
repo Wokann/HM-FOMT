@@ -103,7 +103,7 @@ void InitializeShopScreenDisplay(ShopScreenCore * shop)
 #endif
     DmaTransferDescriptor transfer;
     for (i32 i = 0; i < 10; ++i) {
-#ifdef UNIFY_REGIONS
+#ifdef I18N
         digits.Clear();
 #endif
         digits.DrawCharacterExt(0, 0, gShopDigitGlyphs[i], 0, 1);
@@ -685,7 +685,7 @@ extern "C" void UpdateShopInputState(ShopScreenCore * shop, u32 row_count)
     }
 }
 
-#if !defined(REGION_JP)
+#if !defined(ROM_REGION_JP)
 static inline void InitializeShopSlotMap(ShopResourceSlotMap & map)
 {
     // Keep the header and trailing word addresses live across allocation.
@@ -808,7 +808,7 @@ void UpdateShopScreenDisplay(ShopScreenCore * shop)
 
     if (shop->rows.count) {
         u32 i = 0;
-#if defined(REGION_JP)
+#if defined(ROM_REGION_JP)
         do {
             if (shop->rows[i].y + 8 >= shop->scroll_y)
                 break;

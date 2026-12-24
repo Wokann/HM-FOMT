@@ -148,13 +148,13 @@ const char gText_NPCEvent_Harris_DialogueAndGiftResponses_GotzHouseFriendship0To
     "Und samstags kommt \r\n"
     "Gotz zu mir nach Hause.{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_Harris_DialogueAndGiftResponses_SharedOutdoorBefore18SunnyOrGotzHouseFriendshipAbove100FirstConversation_2[] =
     "Gibt es irgendwo Ärger!?\r\n"
     "Ha! Natürlich nicht!{Press}";
 #endif
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorAfter18RepeatConversation_2[] =
     "Geh besser nach Hause, \r\n"
     "{PlayerName}. Nachts\r\n"

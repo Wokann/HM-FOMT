@@ -4,7 +4,7 @@
 #include "new_game_name_entry.hh"
 #include "new_game_menu.hh"
 
-#if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#if defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
 // The overseas factories are followed by two separate fallback strings.
 extern char const gIntroSceneFactoryErrorText[] ALIGN(4) =
     "Error";

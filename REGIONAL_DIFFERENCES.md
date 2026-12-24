@@ -1,6 +1,6 @@
 # 矿石镇四版差异
 
-本页描述默认同时关闭 `BUGFIX` 与 `UNIFY_REGIONS` 的 JP、US、EU、DE 原版。以实际机制、数据读写和玩家可见影响分类；属于缺陷的条目指向 [BUGFIX](BUGFIX.md)，正常本地化与地区规则不自动修正。来源为同一工程的四版代码、脚本、数据及基准 ROM；未独立运行复现的地方只写静态可确认的结果。
+本页描述默认同时关闭 `BUGFIX` 与 `I18N` 的 JP、US、EU、DE 原版。以实际机制、数据读写和玩家可见影响分类；属于缺陷的条目指向 [BUGFIX](BUGFIX.md)，正常本地化与地区规则不自动修正。来源为同一工程的四版代码、脚本、数据及基准 ROM；未独立运行复现的地方只写静态可确认的结果。
 
 本页不将旧候选数量当作当前机制数量或本轮构建结果。原始全仓扫描保留于 [逐项索引](REGIONAL_DIFFERENCES.tsv)，其基线为 `97f83743`，不等同于当前工作区验收。已排除的社区问题、相同规则的大段说明和未确认可达的潜在缺陷不列入正式差异。
 
@@ -186,10 +186,10 @@
 | [03DC](data/scripts/EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay.script.c) | JP / US=EU=DE | JP 先设 06:00 再保存包含时间的次日状态，导致睡眠小时恢复按 24 小时计算；海外版先保存真实时间。[机制影响](BUGFIX.md#jp-sleep-time) |
 | [03E1](data/scripts/EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses.script.c) | JP=US=EU / DE | DE 在珀布利日常对话中多一次 TalkMessage。 |
 | [03E5](data/scripts/EventScript_0997_NPCEvent_Zack_DialogueAndGiftResponses.script.c) | JP=DE / US=EU | US/EU原版先播日文再播对应英文夸奖；BUGFIX仅去掉前置日文对象和调用，不补译、不改已有英文及JP／DE。[重复消息](BUGFIX.md#zack-untranslated)。 |
-| [03F0](data/scripts/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.script.c) | JP / US=EU / DE | 卡莲的婚姻问答错误及US／EU／DE连续普通→快乐头像由BUGFIX修正；前一头像设置被后一设置覆盖，修复时直接设置与台词匹配的头像。合法异文及分槽仅在UNIFY_REGIONS下统一。[对应修复](BUGFIX.md#audit-a09)。 |
+| [03F0](data/scripts/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.script.c) | JP / US=EU / DE | 卡莲的婚姻问答错误及US／EU／DE连续普通→快乐头像由BUGFIX修正；前一头像设置被后一设置覆盖，修复时直接设置与台词匹配的头像。合法异文及分槽仅在I18N下统一。[对应修复](BUGFIX.md#audit-a09)。 |
 | [03FD](data/scripts/EventScript_1021_NPCEvent_Manna_DialogueAndGiftResponses.script.c) | JP=DE / US=EU | US/EU将玛娜饰品答谢末段改用普通语速，保留演出。第三段海外把儿子邀请同住改成格雷反抗，另见[亲属及留镇理由修复](BUGFIX.md#manna-saibara-family)。 |
 | [0414](data/scripts/EventScript_1044_TV_LifeOnTheFarm_Beginner.script.c) | JP=US=EU / DE | 德版春 19 日节目少一个 break，会继续播放 20 日节目。[缺陷记录](BUGFIX.md#de-farm-tv) |
-| [0418](data/scripts/EventScript_1048_TV_MineralTownFriends_CharacterProfiles.script.c) | JP / US=EU / DE | 仅BUGFIX保留正常语速差异；UNIFY_REGIONS另统一三处家属短句速度。海外case 20／21漏播预告及女儿条目，四版部分生日文字错误。[漏播](BUGFIX.md#profile-tv-missing-messages) · [生日及备用日期](BUGFIX.md#profile-tv-birthdays)。DE第36项漏接频道输入见[既有修复](BUGFIX.md#de-profile-tv)。 |
+| [0418](data/scripts/EventScript_1048_TV_MineralTownFriends_CharacterProfiles.script.c) | JP / US=EU / DE | 仅BUGFIX保留正常语速差异；I18N另统一三处家属短句速度。海外case 20／21漏播预告及女儿条目，四版部分生日文字错误。[漏播](BUGFIX.md#profile-tv-missing-messages) · [生日及备用日期](BUGFIX.md#profile-tv-birthdays)。DE第36项漏接频道输入见[既有修复](BUGFIX.md#de-profile-tv)。 |
 | [0432](data/scripts/EventScript_1074_FestivalEvent_NewYearsDayFestivalDialogue_Manna.script.c) | JP / US=EU=DE | 海外版本改变玛娜新年对话中一处文本速度。 |
 | [0445](data/scripts/EventScript_1093_FestivalEvent_SpringHorseRace_SpectatorDialogue_Manna.script.c) | JP / US=EU / DE | 玛娜赛马场对话的慢速台词数不同。 |
 | [0468](data/scripts/EventScript_1128_FestivalEvent_CookingFestival_Judging.script.c) | JP=US=EU / DE | 料理祭评审的一次等待由其他版的 240 帧变为 DE 的 480 帧。 |
@@ -199,9 +199,9 @@
 <a id="unify-regions-scripts"></a>
 ## 可选地区统一：事件脚本
 
-`BUGFIX` 修正已确认的错误；`UNIFY_REGIONS` 自动启用 `BUGFIX`，再采用下表所选的结构、合法异文或呈现统一。默认两个开关均关闭，恢复各版原文及流程。只启用统一开关即可，不需要再手动打开修复开关；沿用 `make jp`、`make us`、`make eu`、`make de`。启用方式见[配置说明](BUGFIX.md#启用方法)。
+`BUGFIX` 修正已确认的错误；`I18N` 自动启用 `BUGFIX`，再采用下表所选的结构、合法异文或呈现统一。默认两个开关均关闭，恢复各版原文及流程。例如 `make jp I18N=1` 会同时启用两个开关。启用方式见[配置说明](BUGFIX.md#启用方法)。
 
-本轮审阅全部1328个脚本及其四语文本，并完整检查134个有地区或功能条件的脚本。常开纯命名按实际台词与完整调用范围处理；仅更名时不改字符串、物理顺序或引用的槽。以下可选结构统一另由 `UNIFY_REGIONS` 控制，不把正常本地化差异重新记为错误。本节只讨论事件脚本。菜单、字库与图形资源见[非脚本地区选择边界](#非脚本地区选择边界)。
+本轮审阅全部1328个脚本及其四语文本，并完整检查134个有地区或功能条件的脚本。常开纯命名按实际台词与完整调用范围处理；仅更名时不改字符串、物理顺序或引用的槽。以下可选结构统一另由 `I18N` 控制，不把正常本地化差异重新记为错误。本节只讨论事件脚本。菜单、字库与图形资源见[非脚本地区选择边界](#非脚本地区选择边界)。
 
 统一接口以JP默认两个开关都关闭时的真实角色、主名与调用为对照；已确认有错的JP调用或正文先由 `BUGFIX` 修正。共同脚本按这些角色调用相同名称，四语声明同序、同条数，各语言在正文中表达本版措辞。海外只因空格、标点、分页或不同改写而分出的物理变体，不作为增加JP同文 `_2`／`_3` 的理由；统一模式为同一角色选择完整合义正文，再归JP主名。实际不同的JP角色仍保留独立对象；同一真实修复可共用时使用一处分支。
 
@@ -226,7 +226,7 @@
 
 下表继续列出最初四个职责拆分脚本的已决内容，供对照已有问题条目。九个已决试点的既定文本与演出方案沿用；其余脚本按JP角色接口复核。时钟因DE小时值不同仍保留数值选择，文本名和条数不因此分开。
 
-| 脚本 | `BUGFIX` 保留的真实修复 | 仅 `UNIFY_REGIONS` 采用的统一 |
+| 脚本 | `BUGFIX` 保留的真实修复 | 仅 `I18N` 采用的统一 |
 | --- | --- | --- |
 | [1008 卡莲](data/scripts/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.script.c) | JP婚姻问答及头像对应、DE错误追加句、US／EU／DE连续普通→快乐头像冗余，以及已批准的错译、漏句和语法修正。 | 中性收礼、低／中好感招呼、紫心和镇北上午分段；雨天及DE合法婚后 `_2` 异文按所选主串共用，统一144槽。DE星夜祭 `geh um`（在某时回去）改为 `komm bis`（最迟某时到家）的措辞调整也仅在此模式采用。 |
 | [1011 琳](data/scripts/EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses.script.c) | 心形守卫、13处文字修正、一楼忌日漏五点打烊提示、DE29格超宽行分行。 | 同文回应按场景补独立槽、合并正确的三组忌日同义异文并移动条目，统一151槽；单开修复仍保留这些合法异文。 |
@@ -235,7 +235,7 @@
 
 0988、1027、1030、1033、1044没有需要迁出的纯地区统一项：0988的实际睡眠时间保存顺序、1027／1030已确认满行覆盖的尾空格、1033卡片数及误译／漏文、1044体力说明及DE遗漏break，均继续由 `BUGFIX` 修复。
 
-| 参与编译的文本槽（JP／US／EU／DE） | 默认 | 仅 `BUGFIX` | `UNIFY_REGIONS`（自动修复） |
+| 参与编译的文本槽（JP／US／EU／DE） | 默认 | 仅 `BUGFIX` | `I18N`（自动修复） |
 | --- | --- | --- | --- |
 | 1008 | 144／144／144／146 | 144／144／144／146 | 144／144／144／144 |
 | 1011 | 151／152／152／150 | 151／152／152／150 | 151／151／151／151 |
@@ -259,13 +259,15 @@
 <a id="non-script-region-selection"></a>
 ## 非脚本地区选择边界
 
-[地区设置](include/region.h)选择卡带基底。省略 `LOCALIZATION` 时，显示语言跟随基底。指定 `make jp LOCALIZATION=de` 会自动启用 `UNIFY_REGIONS` 和 `BUGFIX`，生成 `fomt_jp_de.gba`，中间文件保存在 `build/jp-de/`。`make clean_jp LOCALIZATION=de` 仅清理这一组合。
+[构建配置](config.mk) 按 `<基底>_<语言>` 选择组合。单独执行 `make jp` 时显示语言跟随基底。
+`make jp_de` 自动开启 `I18N` 和 `BUGFIX`，生成 `fomt_jp_de.gba`，中间文件位于 `build/jp_de/`。
+用 `make clean_jp DISPLAY_LANGUAGE=de` 单独清理这一组合。
 
-[本地化配置](include/localization.h)控制数字、时钟和排版。脚本、正文、指南、片尾和带文字的图形使用所选语言。原名键盘的可输入字符、存档签名、NGC 姓名表、通信、音乐及卡带标识跟随基底。原名保持原编码，字形解析同时提供基底键盘及显示文本需要的字符。固定称呼仍使用原存档字段，不分配额外姓名空间。
+- `ROM_REGION_*` 选择卡带标识、链接布局、存档签名和联动协议。标题底部的版权图块、色板和精灵排列跟随基底。
+- `LANGUAGE_*` 选择文本、语序、图片和排版。数字格式见[数字模块](include/decimal_text.hh)，小时制见[时钟布局](include/graphics/clock_font_layout.h)。原生语言使用各自的姓名键盘。
+- 新增译文放在 `text/<语言标签>/`，只保留统一模式的条目。构建时优先查找带语言后缀的图片。图块编号、精灵尺寸和图层要与所选布局匹配。导入、导出和资源选择见[翻译表说明](text/README.md)。
 
-新增译文放在 `text/<语言标签>/`，只保留统一模式的条目。[翻译表说明](text/README.md)介绍导入、导出和字库配置。构建时先找同名带语言后缀的图片，缺图时使用基底资源。标题、日历、表情和部分小游戏等依赖图块编号或精灵尺寸的资源必须与所选语言布局配套。标题画面底部的版权图块、色板和精灵排列始终跟随卡带基底。小时制可以单独设置，不改变字形宽度。
-
-默认和仅启用 `BUGFIX` 时保留各版的资源布局。启用 `UNIFY_REGIONS` 后，共用的界面逻辑按用途引用文本，各语言保留自己的正文、前后缀和语序。没有内容的前缀或后缀可以留空。指南和片尾名单按实际行数排版。
+默认和仅启用 `BUGFIX` 时保留各版的资源布局。启用 `I18N` 后，共用的界面逻辑按用途引用文本，各语言保留自己的正文、前后缀和语序。没有内容的前缀或后缀可以留空。指南和片尾名单按实际行数排版。
 
 | 场景 | 统一模式下的处理 |
 | --- | --- |

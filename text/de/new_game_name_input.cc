@@ -1,7 +1,7 @@
 extern char const gText_NewGameNameEntry_NameLabel[] ALIGN(4) =
     "Name  ";
 
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
 extern char const gText_NewGameNameEntry_Page1Buttons[] ALIGN(4) =
     "Katakana  Zeichen   Ende";
 
@@ -16,7 +16,7 @@ extern char const gText_NewGameNameEntry_Page1Buttons[] ALIGN(4) =
     "          "
     "Ende";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 extern char const gText_NewGameNameEntry_Page2Buttons[] ALIGN(4) =
     "          "
     "          "

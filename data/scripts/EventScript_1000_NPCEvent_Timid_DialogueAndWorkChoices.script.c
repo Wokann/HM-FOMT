@@ -662,9 +662,9 @@ void EventScript_1000_NPCEvent_Timid_DialogueAndWorkChoices(void)
                                 if (GetNpcFriendship(ENTITY_TIMID) <= 50)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_TIMID_SCARED);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                     ShowTalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_LowFriendshipRepeatConversationSilentPause);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                     ShowTalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_LowFriendshipRepeatConversationSilentPause_2);
 #endif
                                 }
@@ -867,18 +867,18 @@ void EventScript_1000_NPCEvent_Timid_DialogueAndWorkChoices(void)
                                             if (var_4)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                 ShowTalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_WateringMinigameWinImprovement);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                                 ShowTalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_AllMinigamesWinImprovement);
 #endif
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_TIMID_SCARED);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                 ShowTalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_WateringMinigameLossConcern);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                                 ShowTalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_AllMinigamesLossConcern);
 #endif
                                             }
@@ -899,18 +899,18 @@ void EventScript_1000_NPCEvent_Timid_DialogueAndWorkChoices(void)
                                             if (var_4)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                 ShowTalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_HarvestingMinigameWinImprovement);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                                 ShowTalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_AllMinigamesWinImprovement);
 #endif
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_TIMID_SCARED);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                 ShowTalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_HarvestingMinigameLossConcern);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                                 ShowTalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_AllMinigamesLossConcern);
 #endif
                                             }
@@ -931,18 +931,18 @@ void EventScript_1000_NPCEvent_Timid_DialogueAndWorkChoices(void)
                                             if (var_4)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                 ShowTalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_AnimalCareMinigameWinImprovement);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                                 ShowTalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_AllMinigamesWinImprovement);
 #endif
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_TIMID_SCARED);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                 ShowTalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_AnimalCareMinigameLossConcern);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                                 ShowTalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_AllMinigamesLossConcern);
 #endif
                                             }

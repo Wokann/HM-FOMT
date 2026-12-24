@@ -42,10 +42,10 @@ extern char const gText_ToolStatus_PedometerLabel[];
 extern char const gText_ToolStatus_PedometerStepsSuffix[];
 
 extern char const gText_ToolStatus_DescriptionQuoteOpen[];
-#if defined(BUGFIX) || defined(REGION_JP)
+#if defined(BUGFIX) || defined(LANGUAGE_JP)
 extern char const gText_ToolStatus_DescriptionQuoteClose[];
 #endif
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
 extern char const gText_ToolStatus_RemainingSquaresPrefix[];
 #endif
 extern char const gText_ToolStatus_RemainingSquaresSuffix[];
@@ -60,11 +60,11 @@ extern char const gText_AnimalStatus_Healthy[];
 
 extern char const gText_ItemStatus_BasketName[];
 extern char const gText_ItemStatus_BasketDescription[];
-#if defined(UNIFY_REGIONS) || defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#if defined(I18N) || defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
 extern char const gText_ItemStatus_BasketHoldingPrefix[];
 #endif
 extern char const gText_ItemStatus_BasketHoldingSuffix[];
-#if defined(UNIFY_REGIONS) || (defined(BUGFIX) && !defined(REGION_JP))
+#if defined(I18N) || (defined(BUGFIX) && !defined(LANGUAGE_JP))
 extern char const gText_ItemStatus_BasketHoldingSingularSuffix[];
 #endif
 extern char const gText_ItemStatus_WrappedAsPresent[];

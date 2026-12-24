@@ -11,7 +11,7 @@ void EventScript_0356_TV_ChannelDispatcher(void)
     if ((VarGet(VAR_HOUR) == 4 || VarGet(VAR_HOUR) == 16) && VarGet(VAR_MINUTE) == 44)
     {
         SetTelevisionProgram(TELEVISION_PROGRAM_NO_SIGNAL);
-#if defined(BUGFIX) || defined(REGION_JP)
+#if defined(BUGFIX) || defined(ROM_REGION_JP)
         // Transfer to the hidden program, which closes the TV on completion.
         JumpToScript(EventScript_1032_TV_4AMHiddenBroadcast);
 #endif
@@ -72,9 +72,9 @@ void EventScript_0356_TV_ChannelDispatcher(void)
                         case 3:
                         case 4:
                         case 5:
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                             var_1 = ShowTelevisionMessage(gText_TV_ChannelDispatcher_LateNightCommonSignalInterferenceA);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                             var_1 = ShowTelevisionMessage(gText_TV_ChannelDispatcher_Shared_LateNightCommonSignalInterferenceAAndB);
 #endif
                             break;
@@ -83,9 +83,9 @@ void EventScript_0356_TV_ChannelDispatcher(void)
                         case 8:
                         case 9:
                         case 10:
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                             var_1 = ShowTelevisionMessage(gText_TV_ChannelDispatcher_LateNightCommonSignalInterferenceB);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                             var_1 = ShowTelevisionMessage(gText_TV_ChannelDispatcher_Shared_LateNightCommonSignalInterferenceAAndB);
 #endif
                             break;

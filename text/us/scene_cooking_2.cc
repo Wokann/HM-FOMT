@@ -92,7 +92,7 @@ char const gText_Cooking_Recipe_MakeThis[] =
 char const gText_Cooking_Recipe_LeaveAsIs[] =
     "Leave recipe as is.";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 char const gText_Cooking_Recipe_LeaveAsIs_2[] =
     "Leave recipe as is.";
 #endif
@@ -125,7 +125,7 @@ char const gText_Cooking_Recipe_UseIngredients[] =
 char const gText_Cooking_Recipe_Empty[] =
     "";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 char const gText_Cooking_Recipe_StorageItems[] =
     "Item";
 
@@ -141,7 +141,7 @@ char const gText_Cooking_Recipe_StorageHeader[] =
 #endif
 #endif
 
-char const gText_Cooking_Recipe_SelectionNames[13][11] = {
+char const gText_Cooking_Recipe_SelectionNames[13][COOKING_SELECTION_NAME_WIDTH] = {
     "　　　　　",
     "Knife     ",
     "Frying pan",

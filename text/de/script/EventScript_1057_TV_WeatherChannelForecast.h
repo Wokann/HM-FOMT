@@ -48,7 +48,7 @@ const char gText_TV_WeatherChannelForecast_SummerToFallRain[] =
     "Morgen wird ein kalter \r\n"
     "und regnerischer Tag.{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_TV_WeatherChannelForecast_SpringToSummerRain_2[] =
     "Schwere Gewitter!\r\n"
     "Heute nacht ziehen Wolken \r\n"
@@ -69,7 +69,7 @@ const char gText_TV_WeatherChannelForecast_FallToWinterClear[] =
 const char gText_TV_WeatherChannelForecast_NoSignalRain[] =
     "Regen!{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_TV_WeatherChannelForecast_NoSignalTyphoon_2[] =
     "Taifun! {Press}";
 #endif

@@ -57,7 +57,7 @@ const char gText_FamilyEvent_Elli_SpouseBirthdayDinnerDialogueChoice_IHadSoMuchF
     "Ich werde schlafen \r\n"
     "wie ein Stein...{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FamilyEvent_Elli_SpouseBirthdayDinnerDialogueChoice_AreYouAlreadyBecomingSenileAt_2[] =
     "Wirst du schon senil in\r\n"
     "deinem Alter?...\r\n"
@@ -65,7 +65,7 @@ const char gText_FamilyEvent_Elli_SpouseBirthdayDinnerDialogueChoice_AreYouAlrea
     "mein Geburtstag, weißt du?{Press}";
 #endif
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FamilyEvent_Elli_SpouseBirthdayDinnerDialogueChoice_YouReallyDidRememberYouWerent_2[] =
     "Du hast echt daran gedacht?!\r\n"
     "Du hast nicht geraten?\r\n"

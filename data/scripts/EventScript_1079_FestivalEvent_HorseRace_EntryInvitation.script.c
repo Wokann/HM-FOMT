@@ -23,9 +23,9 @@ void EventScript_1079_FestivalEvent_HorseRace_EntryInvitation(void)
         OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
         SetTalkNameplateCharacter(ENTITY_THOMAS);
-#if defined(BUGFIX) || defined(REGION_JP)
+#if defined(BUGFIX) || defined(LANGUAGE_JP)
         ShowTalkMessage(gText_FestivalEvent_HorseRace_EntryInvitation_NoHorse);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
         ShowTalkMessage(gText_FestivalEvent_HorseRace_EntryInvitation_SharedNoHorseOrYoungHorse);
 #endif
         CloseTalkWindow();
@@ -38,9 +38,9 @@ void EventScript_1079_FestivalEvent_HorseRace_EntryInvitation(void)
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
             SetTalkNameplateCharacter(ENTITY_THOMAS);
-#if defined(BUGFIX) || defined(REGION_JP)
+#if defined(BUGFIX) || defined(LANGUAGE_JP)
             ShowTalkMessage(gText_FestivalEvent_HorseRace_EntryInvitation_YoungHorse);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
             ShowTalkMessage(gText_FestivalEvent_HorseRace_EntryInvitation_SharedNoHorseOrYoungHorse);
 #endif
             CloseTalkWindow();

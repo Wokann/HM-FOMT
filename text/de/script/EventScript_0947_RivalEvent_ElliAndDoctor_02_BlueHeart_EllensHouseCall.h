@@ -47,7 +47,7 @@ const char gText_RivalEvent_ElliAndDoctor_02_BlueHeart_EllensHouseCall_DoctorAgr
     "Du hast Recht. \r\n"
     "Pass auf dich auf. {Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_RivalEvent_ElliAndDoctor_02_BlueHeart_EllensHouseCall_EllenThanksDoctor_2[] =
     "Danke noch mal, Doktor. {Press}";
 #endif

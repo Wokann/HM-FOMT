@@ -53,7 +53,7 @@ SceneTransitionOwner FarmingTutorialScene::Run()
 
     for (;;) {
         UpdateHardwareInput(&state);
-#if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#if defined(BUGFIX) || defined(ROM_REGION_US) || defined(ROM_REGION_EU) || defined(ROM_REGION_DE)
         if (script_state != TUTORIAL_SKIP_FADE_OUT)
 #endif
         {

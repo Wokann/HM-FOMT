@@ -102,9 +102,9 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                             do
                             {
                                 SetTextVariableToNumber(TEXT_VARIABLE_1, GetMarriageCandidateLove(ENTITY_ELLI));
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                 var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_EllisLoveValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_DecreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToMainMenu);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                 var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_EllisLoveValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseLoveBy1000_2, gText_DebugEvent_CharacterAffectionEditor_DecreaseLoveBy1000_2, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToMainMenu);
 #endif
                                 switch (var_0)
@@ -143,9 +143,9 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                             do
                             {
                                 SetTextVariableToNumber(TEXT_VARIABLE_1, GetMarriageCandidateLove(ENTITY_MARY));
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                 var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_MarysLoveValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_DecreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToMainMenu);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                 var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_MarysLoveValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseLoveBy1000_2, gText_DebugEvent_CharacterAffectionEditor_DecreaseLoveBy1000_2, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToMainMenu);
 #endif
                                 switch (var_0)
@@ -184,9 +184,9 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                             do
                             {
                                 SetTextVariableToNumber(TEXT_VARIABLE_1, GetMarriageCandidateLove(ENTITY_KAREN));
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                 var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_KarensLoveValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_DecreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToMainMenu);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                 var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_KarensLoveValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseLoveBy1000_2, gText_DebugEvent_CharacterAffectionEditor_DecreaseLoveBy1000_2, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToMainMenu);
 #endif
                                 switch (var_0)
@@ -225,9 +225,9 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                             do
                             {
                                 SetTextVariableToNumber(TEXT_VARIABLE_1, GetMarriageCandidateLove(ENTITY_HARVEST_GODDESS));
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                 var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_GoddessLoveValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_DecreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToMainMenu);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                 var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_GoddessLoveValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseLoveBy1000_2, gText_DebugEvent_CharacterAffectionEditor_DecreaseLoveBy1000_2, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToMainMenu);
 #endif
                                 switch (var_0)

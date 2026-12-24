@@ -207,7 +207,7 @@ const char gText_NPCEvent_Carter_DialogueAndGiftResponses_FatherSonStoryConclusi
     "Also dann, bis bald...{Press}";
 #endif
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_Carter_DialogueAndGiftResponses_ScaryStoryIntroduction[] =
     "Lass mich sehen...{Press}";
 #endif

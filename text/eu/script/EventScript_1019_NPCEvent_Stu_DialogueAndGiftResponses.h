@@ -19,14 +19,14 @@ const char gText_NPCEvent_Stu_DialogueAndGiftResponses_FavoriteGiftResponse[] =
     "Wow!\r\n"
     "Thanks!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Stu_DialogueAndGiftResponses_LikedGiftResponse[] =
 #else
 const char gText_NPCEvent_Stu_DialogueAndGiftResponses_LikedOrNeutralGiftResponse[] =
 #endif
     "Thanks!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Stu_DialogueAndGiftResponses_NeutralGiftResponse[] =
     "Thanks!{Press}";
 #endif

@@ -471,9 +471,9 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
                                 ShowTalkHeartIndicator(ENTITY_MARY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                                 ShowTalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseLikedGiftResponse);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                                 ShowTalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_Shared_PlayerSpouseLikedOrNonPlayerSpouseNeutralGiftResponse);
 #endif
                             }
@@ -501,9 +501,9 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                 {
                                     ShowTalkHeartIndicator(ENTITY_MARY);
                                 }
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                                 ShowTalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_NonPlayerSpouseNeutralGiftResponse);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                                 ShowTalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_Shared_PlayerSpouseLikedOrNonPlayerSpouseNeutralGiftResponse);
 #endif
                             }
@@ -1287,11 +1287,7 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
                                             ShowTalkHeartIndicator(ENTITY_MARY);
-#if defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
                                             ShowTalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseLibraryPregnancyOrAfterChildbirthFirstConversation);
-#elif defined(REGION_DE)
-                                            ShowTalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseLibraryPregnancyOrAfterChildbirthFirstConversation);
-#endif
                                         }
                                         else
                                         {
@@ -1311,11 +1307,11 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
                                                 ShowTalkHeartIndicator(ENTITY_MARY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                 ShowTalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseLibraryPregnancyOrAfterChildbirthFirstConversation);
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                                                 ShowTalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseLibraryPregnancyOrAfterChildbirthFirstConversation_2);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                                                 ShowTalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseLibraryPregnancyOrAfterChildbirthFirstConversation);
 #endif
                                             }

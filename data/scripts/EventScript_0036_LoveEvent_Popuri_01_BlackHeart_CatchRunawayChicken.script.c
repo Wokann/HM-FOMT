@@ -230,9 +230,9 @@ void EventScript_0036_LoveEvent_Popuri_01_BlackHeart_CatchRunawayChicken(void)
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
             SetTalkNameplateCharacter(ENTITY_POPURI);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
             ShowTalkMessage(gText_LoveEvent_Popuri_01_BlackHeart_Popuri_InvitesRunawayChickenHome);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
             ShowTalkMessage(gText_LoveEvent_Popuri_01_BlackHeart_Popuri_InvitesRunawayChickenHome_2);
 #endif
             CloseTalkWindow();

@@ -402,9 +402,9 @@ void EventScript_1021_NPCEvent_Manna_DialogueAndGiftResponses(void)
                         SetTalkPortrait(TALK_PORTRAIT_MANNA_ANGRY);
                         ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_AccessoryGiftResponsePart3);
                         SetTalkPortrait(TALK_PORTRAIT_MANNA_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_DE)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_DE)
                         ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_AccessoryGiftResponsePart4);
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                         ShowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_AccessoryGiftResponsePart4);
 #endif
                         break;

@@ -53,7 +53,7 @@ const char gText_FamilyEvent_HarvestGoddess_PlayerBirthdayDateChoice_IncorrectHa
     "Hmm...\r\n"
     "Tschüss dann.{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FamilyEvent_HarvestGoddess_PlayerBirthdayDateChoice_ChoicePlayerBirthday_2[] =
     "Mein Geburtstag";
 #endif

@@ -54,14 +54,14 @@ const char gText_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice_IHadSoMuch
 const char gText_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice_BabySBirthday[] =
     "{ChildName}'s birthday";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice_ThatsRightYoullCelebrateWithMe_2[] =
     "That's right! Let's \r\n"
     "spend the night \r\n"
     "celebrating!{Press}";
 #endif
 
-#if defined(UNIFY_REGIONS)
+#if defined(I18N)
 const char gText_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice_KarenLaughsAtWrongBirthdayAnswer[] =
     "Ha ha ha! I can't \r\n"
     "believe you mixed up our \r\n"

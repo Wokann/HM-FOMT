@@ -1,9 +1,7 @@
 #ifndef INTRO_TITLE_SCREEN_LAYOUT_H
 #define INTRO_TITLE_SCREEN_LAYOUT_H
 
-#include "localization.h"
-
-// Animation indices in the title archive. Only the Japanese logo has a separate subtitle.
+// Animation indices in the title archive. The Japanese logo has a separate subtitle.
 #if defined(LANGUAGE_JP)
 #define TITLE_HAS_SUBTITLE 1
 #define TITLE_LOGO_START_Y (-56)
@@ -39,9 +37,9 @@ enum {
 
 // The publisher line belongs to the cartridge, independently of the menu language.
 enum {
-#if defined(REGION_JP)
+#if defined(ROM_REGION_JP)
     TITLE_COPYRIGHT_SPRITES = 6,
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(ROM_REGION_US) || defined(ROM_REGION_EU) || defined(ROM_REGION_DE)
     TITLE_COPYRIGHT_SPRITES = 8,
 #endif
 };

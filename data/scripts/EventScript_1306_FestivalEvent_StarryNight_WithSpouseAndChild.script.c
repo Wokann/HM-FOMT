@@ -98,9 +98,9 @@ void EventScript_1306_FestivalEvent_StarryNight_WithSpouseAndChild(void)
             SetTalkNameplateCharacter(ENTITY_MARY);
             SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
             ShowTalkHeartIndicator(ENTITY_MARY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
             ShowTalkMessage(gText_FestivalEvent_StarryNight_WithSpouseAndChild_MaryDinnerWithoutChild);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
             ShowTalkMessage(gText_FestivalEvent_StarryNight_WithSpouseAndChild_SharedMaryDinnerWithOrWithoutChild);
 #endif
         }
@@ -109,9 +109,9 @@ void EventScript_1306_FestivalEvent_StarryNight_WithSpouseAndChild(void)
             SetTalkNameplateCharacter(ENTITY_ELLI);
             SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
             ShowTalkHeartIndicator(ENTITY_ELLI);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
             ShowTalkMessage(gText_FestivalEvent_StarryNight_WithSpouseAndChild_ElliDinnerWithoutChild);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
             ShowTalkMessage(gText_FestivalEvent_StarryNight_WithSpouseAndChild_SharedElliDinnerWithOrWithoutChild);
 #endif
         }
@@ -120,9 +120,9 @@ void EventScript_1306_FestivalEvent_StarryNight_WithSpouseAndChild(void)
             SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
             SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
             ShowTalkHeartIndicator(ENTITY_HARVEST_GODDESS);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
             ShowTalkMessage(gText_FestivalEvent_StarryNight_WithSpouseAndChild_HarvestGoddessDinnerWithoutChild);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
             ShowTalkMessage(gText_FestivalEvent_StarryNight_WithSpouseAndChild_SharedHarvestGoddessDinnerWithOrWithoutChild);
 #endif
         }
@@ -137,9 +137,9 @@ void EventScript_1306_FestivalEvent_StarryNight_WithSpouseAndChild(void)
             SetTalkNameplateCharacter(ENTITY_KAREN);
             SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
             ShowTalkHeartIndicator(ENTITY_KAREN);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
             ShowTalkMessage(gText_FestivalEvent_StarryNight_WithSpouseAndChild_KarenDinnerWithChild);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
             ShowTalkMessage(gText_FestivalEvent_StarryNight_WithSpouseAndChild_SharedKarenAndPopuriDinnerWithChild);
 #endif
         }
@@ -148,9 +148,9 @@ void EventScript_1306_FestivalEvent_StarryNight_WithSpouseAndChild(void)
             SetTalkNameplateCharacter(ENTITY_POPURI);
             SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
             ShowTalkHeartIndicator(ENTITY_POPURI);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
             ShowTalkMessage(gText_FestivalEvent_StarryNight_WithSpouseAndChild_PopuriDinnerWithChild);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
             ShowTalkMessage(gText_FestivalEvent_StarryNight_WithSpouseAndChild_SharedKarenAndPopuriDinnerWithChild);
 #endif
         }
@@ -166,9 +166,9 @@ void EventScript_1306_FestivalEvent_StarryNight_WithSpouseAndChild(void)
             SetTalkNameplateCharacter(ENTITY_MARY);
             SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
             ShowTalkHeartIndicator(ENTITY_MARY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
             ShowTalkMessage(gText_FestivalEvent_StarryNight_WithSpouseAndChild_MaryDinnerWithChild);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
             ShowTalkMessage(gText_FestivalEvent_StarryNight_WithSpouseAndChild_SharedMaryDinnerWithOrWithoutChild);
 #endif
         }
@@ -177,9 +177,9 @@ void EventScript_1306_FestivalEvent_StarryNight_WithSpouseAndChild(void)
             SetTalkNameplateCharacter(ENTITY_ELLI);
             SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
             ShowTalkHeartIndicator(ENTITY_ELLI);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
             ShowTalkMessage(gText_FestivalEvent_StarryNight_WithSpouseAndChild_ElliDinnerWithChild);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
             ShowTalkMessage(gText_FestivalEvent_StarryNight_WithSpouseAndChild_SharedElliDinnerWithOrWithoutChild);
 #endif
         }
@@ -188,9 +188,9 @@ void EventScript_1306_FestivalEvent_StarryNight_WithSpouseAndChild(void)
             SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
             SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
             ShowTalkHeartIndicator(ENTITY_HARVEST_GODDESS);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
             ShowTalkMessage(gText_FestivalEvent_StarryNight_WithSpouseAndChild_HarvestGoddessDinnerWithChild);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
             ShowTalkMessage(gText_FestivalEvent_StarryNight_WithSpouseAndChild_SharedHarvestGoddessDinnerWithOrWithoutChild);
 #endif
         }

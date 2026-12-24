@@ -480,13 +480,13 @@ void SupermarketPurchaseSceneCore::Run()
 
 deliver_food:
                     save->farm.farm_house.GetFridge()->AddAmountOf(offer.item_id, unplaced);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                     char const * const full_delivery = gText_Supermarket_FoodDelivery;
                     char const * const partial_delivery = gText_Supermarket_FoodDelivery_2;
 #elif defined(BUGFIX)
                     char const * const full_delivery = gText_Supermarket_FoodDelivery;
                     char const * const partial_delivery = gText_Supermarket_DeliveryPartial;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                     char const * const full_delivery = gText_Supermarket_DeliveryPartial;
                     char const * const partial_delivery = gText_Supermarket_FoodDelivery;
 #endif

@@ -48,7 +48,7 @@ char const gText_HarvestSpriteMiniGame_ChickenFestival_ExplanationYes[] =
     "Lass hören.";
 
 char const gText_HarvestSpriteMiniGame_ChickenFestival_RoundOneStart[] =
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "\p"
     "1. Runde. Auf die Plätze...{Press}";
 #else
@@ -56,7 +56,7 @@ char const gText_HarvestSpriteMiniGame_ChickenFestival_RoundOneStart[] =
 #endif
 
 char const gText_HarvestSpriteMiniGame_ChickenFestival_SemiFinalsStart[] =
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "\p"
     "Halbfinale. Auf die Plätze.{Press}";
 #else
@@ -65,7 +65,7 @@ char const gText_HarvestSpriteMiniGame_ChickenFestival_SemiFinalsStart[] =
 #endif
 
 char const gText_HarvestSpriteMiniGame_ChickenFestival_FinalsStart[] =
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "\p"
     "Finale. Auf die Plätze... {Press}";
 #else
@@ -73,7 +73,7 @@ char const gText_HarvestSpriteMiniGame_ChickenFestival_FinalsStart[] =
 #endif
 
 char const gText_HarvestSpriteMiniGame_ChickenFestival_Start[] =
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "\p"
     "Los!{Press}";
 #else

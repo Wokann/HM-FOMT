@@ -12,20 +12,13 @@ INTRO_STARTUP_TILEMAPS_SOURCE_DIR := graphics/others/intro_startup
 
 # One suffix selection for the dependency scan and the final INCBIN.
 # Only authored files participate, never leftover generated tiles.
-GFX_BASE := $(if $(filter jp us eu de,$(LANGUAGE_DIR)),$(LANGUAGE_DIR),$(REGION_DIR))
-GFX_PROFILE := $(shell echo $(LANGUAGE_CODE) | tr A-Z a-z)
-GFX_TAGS := $(LANGUAGE_DIR) $(GFX_BASE) us jp
-GFX_SOURCES := $(wildcard $(foreach tag,$(sort $(GFX_TAGS) $(GFX_PROFILE)),graphics/*/*/*.$(tag).bmp graphics/*/*/*.$(tag).pal graphics/*/*/*.$(tag).map))
+GFX_PROFILE := $(LANGUAGE_DIR)
+GFX_TAGS := $(LANGUAGE_DIR) $(GFX_PROFILE) us jp
+GFX_SOURCES := $(wildcard $(foreach tag,$(sort $(GFX_TAGS) region_$(REGION_DIR) region_us),graphics/*/*/*.$(tag).bmp graphics/*/*/*.$(tag).pal graphics/*/*/*.$(tag).map))
 GFX_KEYS := $(sort $(foreach f,$(GFX_SOURCES),$(basename $(basename $(f)))$(suffix $(f))))
 
-# Indexed sheets and their OAM layout share one display profile.
 INTRO_INDEXED_ARCHIVE_SOURCE_DIR := graphics/archives/intro_title_screen
-PROFILE_ASSETS := $(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/% graphics/others/clock_font/% \
-    graphics/archives/calendar_interface/% graphics/archives/emotion_bubbles/% \
-    graphics/archives/minigame_clear_banner/% graphics/archives/minigame_miss_banner/% \
-    graphics/archives/minigame_frisbee_interface/% graphics/others/intro_credits_background/%
-gfx_tags = $(if $(filter $(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/title_copyright.%,$1),$(REGION_DIR) us,\
-    $(if $(filter $(PROFILE_ASSETS),$1),$(LANGUAGE_DIR) $(GFX_PROFILE) us jp,$(GFX_TAGS)))
+gfx_tags = $(if $(filter $(basename $1).region_%,$(GFX_SOURCES)),region_$(REGION_DIR) region_us,$(GFX_TAGS))
 gfx_tag = $(firstword $(foreach t,$(call gfx_tags,$1),$(if $(filter $(basename $1).$(t)$(suffix $1),$(GFX_SOURCES)),$(t))))
 gfx_path = $(basename $1)$(addprefix .,$(call gfx_tag,$1)).$2
 

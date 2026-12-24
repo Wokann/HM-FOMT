@@ -55,12 +55,12 @@ const char gText_DebugEvent_CharacterAffectionEditor_AnnsLoveValueDisplay[] =
 const char gText_DebugEvent_CharacterAffectionEditor_EllisLoveValueDisplay[] =
     "Elli's love{Var1}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_DebugEvent_CharacterAffectionEditor_IncreaseLoveBy1000_2[] =
     "RA+1000";
 #endif
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_DebugEvent_CharacterAffectionEditor_DecreaseLoveBy1000_2[] =
     "RA-1000";
 #endif

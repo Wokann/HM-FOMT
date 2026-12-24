@@ -54,7 +54,7 @@ char const gText_BlacksmithUpgrade_WorkOrderPrefix[] =
     "Das Werkzeug ist ";
 
 char const gText_BlacksmithUpgrade_WorkOrderGoldSuffix[] =
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "G, \r\n"
     "und es dauert ";
 #else
@@ -66,7 +66,7 @@ char const gText_BlacksmithUpgrade_WorkOrderDaysPrefix[] =
 
 #ifdef BUGFIX
 char const gText_BlacksmithUpgrade_WorkOrderDaySuffix[] =
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     " Tag.\r\n"
     "Ist das OK?{Press}";
 #else
@@ -75,7 +75,7 @@ char const gText_BlacksmithUpgrade_WorkOrderDaySuffix[] =
 #endif
 
 char const gText_BlacksmithUpgrade_WorkOrderDaysSuffix[] =
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     " Tage.\r\n"
     "Ist das OK?{Press}";
 #else

@@ -16,7 +16,7 @@ const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_AnnDinnerWithoutCh
     "Beginnen wir unser \r\n"
     "Sternennachtfestival.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_MaryDinnerWithoutChild[] =
 #else
 const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_SharedMaryDinnerWithOrWithoutChild[] =
@@ -38,7 +38,7 @@ const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_SharedMaryDinnerWi
     "alles findest!{Press}";
 #endif
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_ElliDinnerWithoutChild[] =
 #else
 const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_SharedElliDinnerWithOrWithoutChild[] =
@@ -49,7 +49,7 @@ const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_SharedElliDinnerWi
     "das Festival machen. {Press}\p"
     "Essen wir!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_HarvestGoddessDinnerWithoutChild[] =
 #else
 const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_SharedHarvestGoddessDinnerWithOrWithoutChild[] =
@@ -60,7 +60,7 @@ const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_SharedHarvestGodde
     "Essen wir zusammen, \r\n"
     "in Ordnung?{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_KarenDinnerWithChild[] =
 #else
 const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_SharedKarenAndPopuriDinnerWithChild[] =
@@ -71,7 +71,7 @@ const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_SharedKarenAndPopu
     "zu machen. {Press}\p"
     "Essen wir 3 alles auf!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_PopuriDinnerWithChild[] =
     "Es hat den ganzen Tag \r\n"
     "gedauert, dieses Essen für\r\n"
@@ -87,7 +87,7 @@ const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_AnnDinnerWithChild
     "zu machen. {Press}\p"
     "Genießen wir 3 es!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_MaryDinnerWithChild[] =
 // Correct the cook and tense: Mary cooked today using her mother's recipes.
     "Früher hat meine Mutter\r\n"

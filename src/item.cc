@@ -670,9 +670,9 @@ FoodInfo const gFoodInfo[] = {
     /* 0x38 */ { gText_Item_Food_QueenOfTheNight_Name       , false , 0   , 0  , ICON_FOOD_QUEEN_OF_THE_NIGHT                  , gText_Item_Food_QueenOfTheNight_Description },
     /* 0x39 */ { gText_Item_Food_Bodigizer_Name             , true  , 50  , -1 , ICON_FOOD_BODIGIZER                           , gText_Item_Food_Bodigizer_Description },
     // BUG: The German XL listing takes the regular medicine name.
-#if defined(REGION_DE) && !defined(BUGFIX)
+#if defined(LANGUAGE_DE) && !defined(BUGFIX)
     /* 0x3A */ { gText_Item_Food_Bodigizer_Name             , true  , 100 , -1 , ICON_FOOD_BODIGIZER_XL                        , gText_Item_Food_BodigizerXl_Description },
-#elif defined(BUGFIX) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#elif defined(BUGFIX) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
     /* 0x3A */ { gText_Item_Food_BodigizerXl_Name           , true  , 100 , -1 , ICON_FOOD_BODIGIZER_XL                        , gText_Item_Food_BodigizerXl_Description },
 #endif
     /* 0x3B */ { gText_Item_Food_Turbojolt_Name             , true  , 0   , -20, ICON_FOOD_TURBOJOLT                           , gText_Item_Food_Turbojolt_Description },
@@ -754,9 +754,9 @@ FoodInfo const gFoodInfo[] = {
     /* 0x87 */ { gText_Item_Food_BuckwheatNoodles_Name      , false , 40  , -3 , ICON_FOOD_BUCKWHEAT_NOODLES                   , gText_Item_Food_BuckwheatNoodles_Description },
     /* 0x88 */ { gText_Item_Food_NoodlesWTempura_Name       , false , 60  , -3 , ICON_FOOD_NOODLES_W_TEMPURA                   , gText_Item_Food_NoodlesWTempura_Description },
     // BUG: The overseas versions reuse the fried udon's text for fried soba.
-#if defined(REGION_JP) || defined(BUGFIX)
+#if defined(LANGUAGE_JP) || defined(BUGFIX)
     /* 0x89 */ { gText_Item_Food_FriedBuckwheatNoodles_Name , false , 60  , -2 , ICON_FOOD_FRIED_BUCKWHEAT_NOODLES             , gText_Item_Food_FriedBuckwheatNoodles_Description },
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     /* 0x89 */ { gText_Item_Food_FriedNoodles_Name          , false , 60  , -2 , ICON_FOOD_FRIED_BUCKWHEAT_NOODLES             , gText_Item_Food_FriedNoodles_Description },
 #endif
     /* 0x8A */ { gText_Item_Food_BuckwheatChips_Name        , false , 15  , -2 , ICON_FOOD_BUCKWHEAT_CHIPS                     , gText_Item_Food_BuckwheatChips_Description },
@@ -777,11 +777,11 @@ FoodInfo const gFoodInfo[] = {
     /* 0x99 */ { gText_Item_Food_ElliLeaves_Name            , false , 100 , -50, ICON_FOOD_ELLI_LEAVES                         , gText_Item_Food_ElliLeaves_Description },
     /* 0x9A */ { gText_Item_Food_FailedDish_Name            , false , -10 , 10 , ICON_FOOD_FAILED_DISH                         , gText_Item_Food_FailedDish_Description },
     // BUG: Three failed dishes display the English description in German.
-#if defined(REGION_DE) && !defined(BUGFIX)
+#if defined(LANGUAGE_DE) && !defined(BUGFIX)
     /* 0x9B */ { gText_Item_Food_FailedDrink_Name           , true  , -10 , 10 , ICON_FOOD_FAILED_DRINK                        , gText_Item_Food_FailedRecipe_Description },
     /* 0x9C */ { gText_Item_Food_FailedPotDish_Name         , false , -10 , 10 , ICON_FOOD_FAILED_POT_DISH                     , gText_Item_Food_FailedRecipe_Description },
     /* 0x9D */ { gText_Item_Food_FailedDessert_Name         , false , -10 , 10 , ICON_FOOD_FAILED_DESSERT                      , gText_Item_Food_FailedRecipe_Description },
-#elif defined(BUGFIX) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#elif defined(BUGFIX) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
     /* 0x9B */ { gText_Item_Food_FailedDrink_Name           , true  , -10 , 10 , ICON_FOOD_FAILED_DRINK                        , gText_Item_Food_FailedDish_Description },
     /* 0x9C */ { gText_Item_Food_FailedPotDish_Name         , false , -10 , 10 , ICON_FOOD_FAILED_POT_DISH                     , gText_Item_Food_FailedDish_Description },
     /* 0x9D */ { gText_Item_Food_FailedDessert_Name         , false , -10 , 10 , ICON_FOOD_FAILED_DESSERT                      , gText_Item_Food_FailedDish_Description },
@@ -815,9 +815,9 @@ ArticleInfo const gArticleInfo[] = {
     /* 0x08 */ { gText_Item_Article_WoolG_Name                 , ICON_ARTICLE_WOOL_G                   , gText_Item_Article_WoolG_Description },
     /* 0x09 */ { gText_Item_Article_WoolP_Name                 , ICON_ARTICLE_WOOL_P                   , gText_Item_Article_WoolP_Description },
     // BUG: Overseas Wool X displays the name and description of Wool P.
-#if defined(REGION_JP) || defined(BUGFIX)
+#if defined(LANGUAGE_JP) || defined(BUGFIX)
     /* 0x0A */ { gText_Item_Article_WoolX_Name                 , ICON_ARTICLE_WOOL_X                   , gText_Item_Article_WoolX_Description },
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     /* 0x0A */ { gText_Item_Article_WoolP_Name                 , ICON_ARTICLE_WOOL_X                   , gText_Item_Article_WoolP_Description },
 #endif
     /* 0x0B */ { gText_Item_Article_YarnS_Name                 , ICON_ARTICLE_YARN_S                   , gText_Item_Article_YarnS_Description },
@@ -848,10 +848,10 @@ ArticleInfo const gArticleInfo[] = {
     /* 0x24 */ { gText_Item_Article_Amethyst_Name              , ICON_ARTICLE_AMETHYST                 , gText_Item_Article_Amethyst_Description },
     /* 0x25 */ { gText_Item_Article_HarvestGoddessJewel_Name   , ICON_ARTICLE_HARVEST_GODDESS_JEWEL    , gText_Item_Article_HarvestGoddessJewel_Description },
     // BUG: The German localization also uses the completed tools' names for the jewels.
-#if defined(REGION_DE) && !defined(BUGFIX)
+#if defined(LANGUAGE_DE) && !defined(BUGFIX)
     /* 0x26 */ { gText_Item_Tool_GemOfTheKappa_Name         , ICON_ARTICLE_KAPPA_JEWEL              , gText_Item_Article_KappaJewel_Description },
     /* 0x27 */ { gText_Item_Tool_GemOfTruth_Name            , ICON_ARTICLE_JEWEL_OF_TRUTH           , gText_Item_Article_JewelOfTruth_Description },
-#elif defined(BUGFIX) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#elif defined(BUGFIX) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
     /* 0x26 */ { gText_Item_Article_KappaJewel_Name            , ICON_ARTICLE_KAPPA_JEWEL              , gText_Item_Article_KappaJewel_Description },
     /* 0x27 */ { gText_Item_Article_JewelOfTruth_Name          , ICON_ARTICLE_JEWEL_OF_TRUTH           , gText_Item_Article_JewelOfTruth_Description },
 #endif
@@ -978,11 +978,11 @@ ProductInfo const gProductInfo[] = {
     // JP v0 baseline swaps the small- and large-fish prices (200/50); documented
     // JP values and the US table use 50/200.  Preserve the erroneous JP values
     // for byte-exact reconstruction.
-#if defined(REGION_JP) && !defined(BUGFIX)
+#if defined(ROM_REGION_JP) && !defined(BUGFIX)
     /* 0x3D */ { 200   , ProductInfo::KIND_FOOD   , ITEM_FOOD_SMALL_FISH },
     /* 0x3E */ { 120   , ProductInfo::KIND_FOOD   , ITEM_FOOD_MEDIUM_FISH },
     /* 0x3F */ { 50    , ProductInfo::KIND_FOOD   , ITEM_FOOD_LARGE_FISH },
-#elif defined(BUGFIX) || defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(BUGFIX) || defined(ROM_REGION_US) || defined(ROM_REGION_EU) || defined(ROM_REGION_DE)
     /* 0x3D */ { 50    , ProductInfo::KIND_FOOD   , ITEM_FOOD_SMALL_FISH },
     /* 0x3E */ { 120   , ProductInfo::KIND_FOOD   , ITEM_FOOD_MEDIUM_FISH },
     /* 0x3F */ { 200   , ProductInfo::KIND_FOOD   , ITEM_FOOD_LARGE_FISH },

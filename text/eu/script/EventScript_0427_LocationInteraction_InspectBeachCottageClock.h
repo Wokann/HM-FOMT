@@ -41,7 +41,7 @@ const char gText_LocationInteraction_InspectBeachCottageClock_MorningTimeSpacedZ
 const char gText_LocationInteraction_InspectBeachCottageClock_MorningTimeSpacedMinutes[] =
     "{Var1}:{Var2} AM{Press}";
 
-#if defined(UNIFY_REGIONS)
+#if defined(I18N)
 const char gText_LocationInteraction_InspectBeachCottageClock_MorningTimeZeroPaddedMinutes[] =
     "{Var1}:0{Var2} AM{Press}";
 

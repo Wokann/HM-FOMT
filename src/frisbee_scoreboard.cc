@@ -162,7 +162,7 @@ void FrisbeeScoreboardCore::InitializeDisplay()
                     u32 character = gFrisbeeScoreboardCharacterCodes[glyph];
                     u32 glyph_foreground = 1;
                     UiTextTileDimensions size(FRISBEE_RANK_GLYPH_WIDTH, 2);
-#ifdef UNIFY_REGIONS
+#ifdef I18N
                     work.rank_glyph.Clear();
 #endif
                     DrawCharacterGlyphTo2DGfxBufferExt(reinterpret_cast<u32 const &>(size),

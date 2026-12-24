@@ -7,7 +7,7 @@ const char gText_SystemMenu_RecipeBook_MenuPage1[] =
 const char gText_SystemMenu_RecipeBook_Exit[] =
     "Schließen";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_SystemMenu_RecipeBook_KitchenAcquisitionOption_2[] =
     "Küche";
 #endif

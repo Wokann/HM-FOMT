@@ -1,8 +1,6 @@
 #ifndef CALENDAR_INTERFACE_LAYOUT_H
 #define CALENDAR_INTERFACE_LAYOUT_H
 
-#include "localization.h"
-
 enum {
 #if defined(LANGUAGE_JP)
     CALENDAR_WEEKDAY_X = 10,

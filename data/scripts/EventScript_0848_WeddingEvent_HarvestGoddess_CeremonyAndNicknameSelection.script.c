@@ -214,9 +214,9 @@ void EventScript_0848_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection(v
             ShowTalkMessage(gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_RejectsDarlingChoice);
             SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
             SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
             ShowTalkMessage(gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_ConfirmsDefaultNickname);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
             ShowTalkMessage(gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_ConfirmsDefaultNickname_2);
 #endif
             CloseTalkWindow();

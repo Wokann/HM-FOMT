@@ -10,19 +10,19 @@ const char gText_TV_HarvestGoddessRockPaperScissors_Instructions[] =
     "Schere-Stein-Papier Show!\r\n"
     "Spielen wir, {PlayerName}!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_TV_HarvestGoddessRockPaperScissors_NewRoundCountdown[] =
 #else
 const char gText_TV_HarvestGoddessRockPaperScissors_Shared_PlayerAndGoddessCountdown[] =
 #endif
     "Eins... Zwei... Drei!...{Press}\r\n";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_TV_HarvestGoddessRockPaperScissors_ChoiceScissors[] =
     "Schere";
 #endif
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_TV_HarvestGoddessRockPaperScissors_DrawReplayCountdown[] =
     "Eins... Zwei... Drei!...{Press}\r\n";
 #endif
@@ -30,7 +30,7 @@ const char gText_TV_HarvestGoddessRockPaperScissors_DrawReplayCountdown[] =
 const char gText_TV_HarvestGoddessRockPaperScissors_ChoiceRock[] =
     "Stein";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_TV_HarvestGoddessRockPaperScissors_ChoiceScissors[] =
     "Schere";
 #endif

@@ -15,13 +15,13 @@
 #include "gbaio.h"
 
 enum {
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     WATERING_TARGET_DIGIT_CAPACITY = 8,
     WATERING_TARGET_PREFIX_BYTES = 10,
     WATERING_TARGET_PREFIX_CAPACITY = 12,
     WATERING_TARGET_SUFFIX_BYTES = 18,
     WATERING_TARGET_SUFFIX_CAPACITY = 20,
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
     WATERING_TARGET_DIGIT_CAPACITY = 4,
     WATERING_TARGET_PREFIX_BYTES = 6,
     WATERING_TARGET_PREFIX_CAPACITY = 8,
@@ -29,7 +29,7 @@ enum {
     WATERING_TARGET_LEAD_CAPACITY = 16,
     WATERING_TARGET_SUFFIX_BYTES = 10,
     WATERING_TARGET_SUFFIX_CAPACITY = 12,
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
     WATERING_TARGET_DIGIT_CAPACITY = 4,
     WATERING_TARGET_PREFIX_BYTES = 8,
     WATERING_TARGET_PREFIX_CAPACITY = 8,
@@ -41,7 +41,7 @@ enum {
 enum {
     WATERING_TARGET_DISPLAY_FLAGS = DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON
         | DISPCNT_BG2_ON | DISPCNT_OBJ_ON,
-#if defined(REGION_US) || defined(REGION_EU)
+#if defined(LANGUAGE_US) || defined(LANGUAGE_EU)
     WATERING_COMMAND_TAIL_INDEX = sizeof(u32) / sizeof(u16),
 #endif
 };
@@ -302,7 +302,7 @@ extern char const gText_HarvestSpriteMiniGame_Watering_UnderstandYes[];
 extern char const gText_HarvestSpriteMiniGame_Watering_UnderstandAgain[];
 extern char const gText_HarvestSpriteMiniGame_Watering_Start[];
 extern char const gText_HarvestSpriteMiniGame_Watering_ScorePrefix[];
-#if (defined(REGION_US) || defined(REGION_EU)) && !defined(UNIFY_REGIONS)
+#if (defined(LANGUAGE_US) || defined(LANGUAGE_EU)) && !defined(I18N)
 extern char const gText_HarvestSpriteMiniGame_Watering_ScoreResultPrefix[];
 #endif
 extern char const gText_HarvestSpriteMiniGame_Watering_ScoreResultSuffix[];

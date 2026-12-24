@@ -40,7 +40,7 @@ const char gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_ElliMoonRef
     "Isn't that lovely? {Press}";
 
 const char gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_KarenClosingReflection[] =
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "Why can we see the moon\r\n"
     "so clearly tonight?{Press}\p"
     "Why is it just\r\n"
@@ -53,7 +53,7 @@ const char gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_KarenClosin
 #endif
 
 const char gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_PopuriClosingReflection[] =
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "Its light makes it feel like\r\n"
     "we're on another planet. {Press}";
 #else
@@ -117,7 +117,7 @@ const char gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_MaryReceive
     "They're delicious! {Press}";
 
 const char gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_ElliReceivesMoonDumplings[] =
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "Moon Dumplings! \r\n"
     "I tried to make some myself\r\n"
     "today, but they didn't \r\n"
@@ -134,21 +134,21 @@ const char gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_ElliReceive
     "Mmmm...They're delicious! {Press}";
 #endif
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_KarenAdditionalReflection[] =
     "The moon looks extra \r\n"
     "beautiful tonight, doesn't\r\n"
     "it? {Press}";
 #endif
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_PopuriAdditionalReflection[] =
     "The moonlight makes \r\n"
     "everything look so pale and\r\n"
     "mysterious!...{Press}";
 #endif
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_MaryAdditionalReflection[] =
     "Dad said he would come with\r\n"
     "Mom, but maybe they found\r\n"
@@ -163,7 +163,7 @@ const char gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_MaryAdditio
     "the mountain at night. {Press}";
 #endif
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_ElliReceivesMoonDumplingsAlternative[] =
     "Moon Dumplings! \r\n"
     "I tried to make some myself\r\n"
@@ -173,7 +173,7 @@ const char gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_ElliReceive
     "Mmmm...They're delicious! {Press}";
 #endif
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_KarenQuestionAboutMoon[] =
     "Why can we see the moon\r\n"
     "so clearly tonight?{Press}\p"
@@ -181,7 +181,7 @@ const char gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_KarenQuesti
     "tonight?{Press}";
 #endif
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_KarenLateNightReflection[] =
     "I love spending all night \r\n"
     "moongazing like this...{Press}";

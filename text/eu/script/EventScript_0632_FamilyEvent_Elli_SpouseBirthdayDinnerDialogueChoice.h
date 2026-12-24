@@ -54,7 +54,7 @@ const char gText_FamilyEvent_Elli_SpouseBirthdayDinnerDialogueChoice_IHadSoMuchF
     "I'll sleep like a log...{Press}";
 
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FamilyEvent_Elli_SpouseBirthdayDinnerDialogueChoice_YouReallyDidRememberYouWerent_2[] =
     "So you really remembered?!\r\n"
     "You weren't just guessing?\r\n"

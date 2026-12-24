@@ -7,7 +7,7 @@ const char gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_Pla
     "{PlayerName},\r\n"
     "Wo willst du denn hin?{Press}?";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_NickNameWhereAreYouGoing_2[] =
     "{PlayerNickname},\r\n"
     "Wo willst du denn hin?{Press}?";

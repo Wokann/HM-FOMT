@@ -93,7 +93,7 @@ GameScene::GameScene(GameStateSaveImage * image, GameSceneResumeRequest const & 
     controller->script_engine.SetScene(this);
 }
 
-#if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#if defined(ROM_REGION_US) || defined(ROM_REGION_EU) || defined(ROM_REGION_DE)
 GameScene::GameScene(GameStateSaveImage * image)
 {
     GameSceneState * core = new GameSceneState(this, image,
@@ -1364,7 +1364,7 @@ extern "C" void ShowLivestockNeglectDeathSummary(GameScene * scene)
     char page_break[sizeof(gText_AnimalMemorial_PageBreak)];
     CopyMemorialControls(line_break, pause, page_break);
 
-#if defined(BUGFIX) || defined(REGION_JP)
+#if defined(BUGFIX) || defined(LANGUAGE_JP)
     FixedStr<899> & prefix = message += gText_AnimalMemorial_Header;
 #else
     FixedStr<899> & prefix = message
@@ -1376,12 +1376,12 @@ extern "C" void ShowLivestockNeglectDeathSummary(GameScene * scene)
     char const * const & farm_name = state->save->farm.GetName();
     FixedStr<899> & text = prefix;
     text.operator+=(farm_name)
-#if defined(BUGFIX) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(BUGFIX) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
         .operator+=(gText_AnimalMemorial_FarmSuffix)
 #endif
         .operator+=(gText_AnimalMemorial_LineBreak)
         .operator+=(gText_AnimalMemorial_PassedAway)
-#if !defined(BUGFIX) && (defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE))
+#if !defined(BUGFIX) && (defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE))
         .operator+=(gText_AnimalMemorial_Continue)
 #endif
         .operator+=(gText_AnimalMemorial_LineBreak)
@@ -1423,14 +1423,14 @@ extern "C" void ShowNaturalLivestockDeathSummary(GameScene * scene)
     char page_break[sizeof(gText_AnimalMemorial_PageBreak)];
     CopyMemorialControls(line_break, pause, page_break);
 
-#if defined(BUGFIX) || defined(REGION_JP)
+#if defined(BUGFIX) || defined(LANGUAGE_JP)
     FixedStr<899> & prefix = message += gText_AnimalMemorial_Header;
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
     FixedStr<899> & prefix = message
         .operator+=(gText_AnimalMemorial_Header_2)
         .operator+=(gText_AnimalMemorial_LineBreak)
         .operator+=(gText_AnimalMemorial_FarmPrefix_2);
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
     FixedStr<899> & prefix = message
         .operator+=(gText_AnimalMemorial_Header)
         .operator+=(gText_AnimalMemorial_LineBreak)
@@ -1440,11 +1440,11 @@ extern "C" void ShowNaturalLivestockDeathSummary(GameScene * scene)
     char const * const & farm_name = state->save->farm.GetName();
     FixedStr<899> & text = prefix;
     text.operator+=(farm_name)
-#if defined(BUGFIX) || defined(REGION_JP)
+#if defined(BUGFIX) || defined(LANGUAGE_JP)
         .operator+=(gText_AnimalMemorial_FarmSuffix)
         .operator+=(gText_AnimalMemorial_LineBreak)
         .operator+=(gText_AnimalMemorial_PassedNaturalLife)
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
         .operator+=(gText_AnimalMemorial_FarmSuffix)
         .operator+=(gText_AnimalMemorial_LineBreak)
         .operator+=(gText_AnimalMemorial_PassedAway)

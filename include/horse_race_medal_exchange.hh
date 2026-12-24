@@ -86,7 +86,7 @@ enum {
     HORSE_RACE_BALANCE_SPRITES = (HORSE_RACE_MEDALS_X - HORSE_RACE_BALANCE_X) / 16,
 };
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 void LoadHorseRaceGlyphs(u32 first_tile);
 #else
 extern u16 const gHorseRacePrizeExchangeCharacterCodes[];

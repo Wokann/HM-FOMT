@@ -24,7 +24,7 @@ const char gText_FestivalEvent_HarvestFestival_IngredientContributionChoice_Thom
     "Das können wir \r\n"
     "nicht hineintun! {Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FestivalEvent_HarvestFestival_IngredientContributionChoice_Thomas_NoHeldItemOrDeclinedResponse_2[] =
     "Wie es scheint, hast du \r\n"
     "nichts. Du solltest \r\n"

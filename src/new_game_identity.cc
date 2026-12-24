@@ -36,11 +36,11 @@ NewGameIdentityCore::NewGameIdentityCore(char const * player_name,
     CalendarSeasonLabel season_name = GetCalendarSeasonLabel(birthday.GetSeason());
     FixedStr<15> & birthday_text = fields[NEW_GAME_IDENTITY_BIRTHDAY];
     birthday_text += season_name;
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
     birthday_text += gText_NewGameIdentity_BirthMonthSuffix;
     birthday_text += day;
     birthday_text += gText_NewGameIdentity_BirthDaySuffix;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     birthday_text += day;
 #endif
     fields[NEW_GAME_IDENTITY_FARM_NAME] = farm_name;
@@ -126,18 +126,18 @@ static inline void GrowIdentityTransfers(HardwareDmaQueue * queue, DmaTransferDe
         ++end;
     } else {
         // The overseas uploads need the STL range overloads to retain their stack layout.
-#if defined(REGION_JP)
+#if defined(ROM_REGION_JP)
         end = uninitialized_fill_n_ptrs(end, count, transfer);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(ROM_REGION_US) || defined(ROM_REGION_EU) || defined(ROM_REGION_DE)
         end = std::uninitialized_fill_n(end, count, transfer);
 #endif
     }
 
-#if defined(REGION_JP)
+#if defined(ROM_REGION_JP)
     DmaTransferDescriptor * old_end = queue->last;
     for (DmaTransferDescriptor * old = queue->first; old != old_end; ++old)
         std::destroy(old);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(ROM_REGION_US) || defined(ROM_REGION_EU) || defined(ROM_REGION_DE)
     std::destroy(queue->first, queue->last);
 #endif
 
@@ -247,13 +247,13 @@ void InitializeNewGameIdentityScreen(NewGameIdentityCore * core)
     }
 #endif
 
-#if defined(UNIFY_REGIONS)
+#if defined(I18N)
     // Keep the background independent of the spaces in translated labels.
     u16 const blank = IDENTITY_FRAME_TILE_BASE - 1;
     FillHardwareDma3(0, BG_VRAM_TILES[blank], TILE_SIZE_4BPP);
-#elif defined(REGION_JP)
+#elif defined(LANGUAGE_JP)
     u16 const blank = IDENTITY_FIRST_LABEL_TILE + NEW_GAME_IDENTITY_DOG_NAME * IDENTITY_LABEL_TILES + 2;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     u16 const blank = IDENTITY_FIRST_LABEL_TILE + 4;
 #endif
 

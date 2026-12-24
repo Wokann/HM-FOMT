@@ -35,7 +35,7 @@ i32 DrawCharacterGlyph(FontGlyphTiles *destination, i32 character)
     i32 glyph_width = FONT_GLYPH_NO_ADVANCE;
     i32 glyph_index = -1;
 
-#if !defined(REGION_JP) || !defined(LANGUAGE_JP)
+#if defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     switch (character) {
     // Entries follow the order of the glyphs in the bitmap.
     case FONT_CHAR_HEART:
@@ -85,7 +85,7 @@ i32 DrawCharacterGlyph(FontGlyphTiles *destination, i32 character)
         return FONT_GLYPH_SINGLE_WIDTH;
     }
 #endif
-#if defined(REGION_JP) || defined(LANGUAGE_JP)
+#if defined(LANGUAGE_JP)
     if (character == FONT_CHAR_DOUBLE_WIDTH_HEART) {
         DrawGlyph2Tile(&gFontDoubleWidthHeart, destination);
         return FONT_GLYPH_DOUBLE_WIDTH;

@@ -1,4 +1,4 @@
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_TV_MineralTownFriends_Shared_Opening[] =
     "Mineral Town Friends!\r\n"
     "\r\n"
@@ -34,14 +34,14 @@ const char gText_TV_MineralTownFriends_Rick_FamilySibling[] =
     "his sister Popuri, \r\n";
 
 const char gText_TV_MineralTownFriends_FamilyMotherLillia[] =
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "the mother Lillia,\r\n";
 #else
     "his mother Lillia,\r\n";
 #endif
 
 const char gText_TV_MineralTownFriends_FamilyFatherRod[] =
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "and the dad Rod.\r\n";
 #else
     "and his dad Rod.\r\n";
@@ -60,7 +60,7 @@ const char gText_TV_MineralTownFriends_Rick_NextEpisodePreview[] =
     "Next time we'll introduce\r\n"
     "Popuri.{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_TV_MineralTownFriends_Shared_Opening[] =
     "Mineral Town Friends!\r\n"
     "\r\n"
@@ -94,7 +94,7 @@ const char gText_TV_MineralTownFriends_Popuri_ProfileHeaderDefaultBirthday[] =
 const char gText_TV_MineralTownFriends_Popuri_FamilySibling[] =
     "her brother Rick, \r\n";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_TV_MineralTownFriends_FamilyMotherLillia_2[] =
     "her mother Lillia,\r\n";
 
@@ -326,7 +326,7 @@ const char gText_TV_MineralTownFriends_Bold_ProfileHeader[] =
     "\r\n"
     "With him live: \r\n";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_TV_MineralTownFriends_Shared_HarvestSpriteFamilyMemberStaid_2[] =
     "Staid　　　　　　\r\n";
 
@@ -382,7 +382,7 @@ const char gText_TV_MineralTownFriends_Aqua_ProfileHeader[] =
     "\r\n"
     "With him live: \r\n";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_TV_MineralTownFriends_Shared_HarvestSpriteFamilyMemberNappy_3[] =
     "Nappy \r\n";
 #endif
@@ -622,7 +622,7 @@ const char gText_TV_MineralTownFriends_Jeff_FamilyWife[] =
     "his wife Sasha and \r\n";
 
 const char gText_TV_MineralTownFriends_FamilyDaughterKaren[] =
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "the daughter Karen. \r\n";
 #else
     "his daughter Karen. \r\n";
@@ -696,7 +696,7 @@ const char gText_TV_MineralTownFriends_Sasha_ProfileHeader[] =
 const char gText_TV_MineralTownFriends_Sasha_FamilyHusband[] =
     "her husband Jeff and \r\n";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_TV_MineralTownFriends_FamilyDaughterKaren_2[] =
     "her daughter Karen.\r\n";
 #endif
@@ -820,7 +820,7 @@ const char gText_TV_MineralTownFriends_Basil_FamilyWife[] =
     "his wife Anna and \r\n";
 
 const char gText_TV_MineralTownFriends_FamilyDaughterMary[] =
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "the daughter Mary.\r\n";
 #else
     "his daughter Mary.\r\n";
@@ -894,7 +894,7 @@ const char gText_TV_MineralTownFriends_Anna_ProfileHeader[] =
 const char gText_TV_MineralTownFriends_Anna_BiographyPart01[] =
     "her husband Basil and \r\n";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_TV_MineralTownFriends_FamilyDaughterMary_2[] =
     "her daughter Mary. \r\n";
 #endif
@@ -1011,14 +1011,14 @@ const char gText_TV_MineralTownFriends_Duke_ProfileHeader[] =
     "His family is:  \r\n";
 
 const char gText_TV_MineralTownFriends_Duke_FamilyWife[] =
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "his wife Manna  \r\n";
 #else
     "his wife Manna and  \r\n";
 #endif
 
 const char gText_TV_MineralTownFriends_FamilyDaughterAja[] =
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "and the daughter Aja. \r\n";
 #else
     "his daughter Aja. \r\n";
@@ -1051,7 +1051,7 @@ const char gText_TV_MineralTownFriends_Manna_ProfileHeader[] =
 const char gText_TV_MineralTownFriends_Manna_BiographyPart01[] =
     "her husband Duke \r\n";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_TV_MineralTownFriends_FamilyDaughterAja_2[] =
     "and her daughter Aja. \r\n";
 #endif

@@ -41,7 +41,7 @@ const char gText_LocationInteraction_InspectMountainCottageClock_MorningTimeSpac
 const char gText_LocationInteraction_InspectMountainCottageClock_MorningTimeSpacedMinutes[] =
     "{Var1}:{Var2} AM{Press}";
 
-#if defined(UNIFY_REGIONS)
+#if defined(I18N)
 const char gText_LocationInteraction_InspectMountainCottageClock_MorningTimeZeroPaddedMinutes[] =
     "{Var1}:0{Var2} AM{Press}";
 

@@ -79,11 +79,11 @@ extern i16 const gFontSingleByteGlyphIndices[FONT_SINGLE_BYTE_INDEX_COUNT];
 extern FontDoubleWidthGlyph const gFontDoubleWidthGlyphData[];
 extern i16 const gFontShiftJisGlyphIndices[FONT_SHIFT_JIS_INDEX_COUNT];
 
-#if !defined(REGION_JP) || !defined(LANGUAGE_JP)
+#if defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
 extern FontSingleWidthGlyph const gFontSpecialGlyphBlocks[FONT_SPECIAL_GLYPH_COUNT];
 extern FontSingleWidthGlyph const gFontUppercaseUWithUmlaut;
 #endif
-#if defined(REGION_JP) || defined(LANGUAGE_JP)
+#if defined(LANGUAGE_JP)
 extern FontDoubleWidthGlyph const gFontDoubleWidthHeart;
 #endif
 

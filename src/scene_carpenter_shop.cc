@@ -252,9 +252,9 @@ static inline void ResetRemodelRange(ShopScreenList<u32, 3> * list, u32 * first,
 
 void CarpenterShopSceneCore::Run()
 {
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_DE)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_DE)
     char const * const cancel_prompt = gText_Carpenter_AreYouSureNow;
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
     char const * const cancel_prompt = gText_Carpenter_AreYouSureNow_2;
 #endif
     EnableHardwareForcedBlank(this);
@@ -817,9 +817,9 @@ CarpenterCatalogEntry const gCarpenterCatalog[CARPENTER_PRODUCT_COUNT] = {
     { gText_Carpenter_SquareWindowWithoutShutters, 25000    , 300, Gotz::CONSTRUCTION_WINDOW_WITHOUT_SHUTTERS, gText_Carpenter_WindowCost },
     { gText_Carpenter_RoundWindow                , 25000    , 300, Gotz::CONSTRUCTION_ROUND_WINDOW           , gText_Carpenter_WindowCost },
     { gText_Carpenter_RedDoghouse                , 20000    , 500, Gotz::CONSTRUCTION_RED_DOGHOUSE           , gText_Carpenter_DoghouseCost },
-#if defined(REGION_DE) && !defined(BUGFIX)
+#if defined(LANGUAGE_DE) && !defined(BUGFIX)
     { gText_Carpenter_BlueDoghouse               , 20000    , 500, Gotz::CONSTRUCTION_BLUE_DOGHOUSE          , gText_Carpenter_BlueDoghouseCost },
-#elif defined(BUGFIX) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#elif defined(BUGFIX) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
     { gText_Carpenter_BlueDoghouse               , 20000    , 500, Gotz::CONSTRUCTION_BLUE_DOGHOUSE          , gText_Carpenter_DoghouseCost },
 #endif
     { gText_Carpenter_StrangeDoghouse            , 20000    , 500, Gotz::CONSTRUCTION_STRANGE_DOGHOUSE       , gText_Carpenter_DoghouseCost },

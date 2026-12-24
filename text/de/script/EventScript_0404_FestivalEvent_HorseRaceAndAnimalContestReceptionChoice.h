@@ -50,7 +50,7 @@ const char gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_Exchange
     "Du kannst es nicht tun,\r\n"
     "solange du etwas hältst. {Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_MedalExchangeInquiry[] =
     "Du willst also deine\r\n"
     "Medaille tauschen, was?{Press}";
@@ -59,7 +59,7 @@ const char gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_MedalExc
 const char gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_MenuExchangeMedalsForPrizes[] =
     "Medaille gegen Preis.";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_MedalExchangeInquiry[] =
     "Du willst deine Medaille \r\n"
     "gegen einen Preis tauschen?{Press}";

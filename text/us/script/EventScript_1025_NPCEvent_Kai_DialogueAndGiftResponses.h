@@ -150,7 +150,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachSundayRepeatC
     "Next time I want to spend\r\n"
     "all year here!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafeFriendship0To100FirstConversationWelcome[] =
 #else
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafeSharedFriendshipAnyFirstConversationWelcome[] =
@@ -163,7 +163,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafeFriendship0To100
     "There aren't many, I guess.{Press}\p"
     "Not that I care, much. {Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafeFriendshipAbove100FirstConversationWarmWelcome[] =
     "Hey there, {PlayerName}.\r\n"
     "Welcome.{Press}";

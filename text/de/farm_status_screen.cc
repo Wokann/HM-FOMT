@@ -3,7 +3,7 @@
 char const gText_FarmStatus_OverviewTitle[] =
     " Eigentum ";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 char const gText_FarmStatus_CounterBirds[] =
     "  ";
 
@@ -53,7 +53,7 @@ char const gText_FarmStatus_Autumn[] =
 char const gText_FarmStatus_Winter[] =
     "Winter";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 char const gText_FarmStatus_MonthSuffix[] =
     "";
 #endif

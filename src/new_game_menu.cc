@@ -9,9 +9,9 @@
 extern NewGameMenuLabelRow const gNewGameMenuLabels[NEW_GAME_ROW_COUNT] = {
     { gText_NewGameMenu_Diary          , gText_NewGameMenu_Save          , gText_NewGameMenu_Load },
     { gText_NewGameMenu_Blank          , gText_NewGameMenu_ChoiceNumber1 , gText_NewGameMenu_ChoiceNumber2 },
-#if defined(REGION_JP) && !defined(UNIFY_REGIONS)
+#if defined(LANGUAGE_JP) && !defined(I18N)
     { gText_NewGameMenu_ControlSettings, gText_NewGameMenu_ChoiceNumber1 , gText_NewGameMenu_ChoiceNumber2 },
-#elif defined(UNIFY_REGIONS) || defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(I18N) || defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     { gText_NewGameMenu_ControlSettings, gText_NewGameMenu_ControlOption1, gText_NewGameMenu_ControlOption2 },
 #endif
     { gText_NewGameMenu_ClockDisplay   , gText_NewGameMenu_Yes           , gText_NewGameMenu_No },
@@ -399,10 +399,10 @@ SceneTransitionOwner RunNewGameMenuCore(NewGameMenuCore * core)
     RunNewGameMenuOpeningBlend(core);
 
     NewGameMenuPhase * phase = &core->phase;
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
     char const * const yes = gText_NewGameMenu_Yes_2;
     char const * const no = gText_NewGameMenu_No_2;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     char const * const yes = gText_NewGameMenu_Yes;
     char const * const no = gText_NewGameMenu_No;
 #endif

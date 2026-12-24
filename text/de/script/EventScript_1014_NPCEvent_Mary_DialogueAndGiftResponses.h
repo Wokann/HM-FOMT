@@ -49,7 +49,7 @@ const char gText_NPCEvent_Mary_DialogueAndGiftResponses_NonPlayerSpouseFavoriteG
     "Uuii, vielen Dank!\r\n"
     "Ein tolles Geschenk!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseLikedGiftResponse[] =
 #else
 const char gText_NPCEvent_Mary_DialogueAndGiftResponses_Shared_PlayerSpouseLikedOrNonPlayerSpouseNeutralGiftResponse[] =
@@ -62,7 +62,7 @@ const char gText_NPCEvent_Mary_DialogueAndGiftResponses_NonPlayerSpouseLikedGift
 const char gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseNeutralGiftResponse[] =
     "D-danke...{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Mary_DialogueAndGiftResponses_NonPlayerSpouseNeutralGiftResponse[] =
     "Vielen Dank.{Press}";
 #endif

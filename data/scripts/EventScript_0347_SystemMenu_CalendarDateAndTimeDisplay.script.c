@@ -57,17 +57,17 @@ void EventScript_0347_SystemMenu_CalendarDateAndTimeDisplay(void)
         {
             if (VarGet(VAR_MINUTE) < 10)
             {
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                 ShowInstantTalkMessage(gText_SystemMenu_CalendarDateAndTimeDisplay_MorningTimeSpacedZeroPaddedMinutes);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                 ShowInstantTalkMessage(gText_SystemMenu_CalendarDateAndTimeDisplay_TimeWithZeroPaddedMinutes);
 #endif
             }
             else
             {
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                 ShowInstantTalkMessage(gText_SystemMenu_CalendarDateAndTimeDisplay_MorningTimeSpacedMinutes);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                 ShowInstantTalkMessage(gText_SystemMenu_CalendarDateAndTimeDisplay_TimeWithMinutes);
 #endif
             }
@@ -76,21 +76,21 @@ void EventScript_0347_SystemMenu_CalendarDateAndTimeDisplay(void)
         {
             if (VarGet(VAR_MINUTE) < 10)
             {
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                 ShowInstantTalkMessage(gText_SystemMenu_CalendarDateAndTimeDisplay_MorningTimeZeroPaddedMinutes);
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                 ShowInstantTalkMessage(gText_SystemMenu_CalendarDateAndTimeDisplay_MorningTimeSpacedZeroPaddedMinutes);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                 ShowInstantTalkMessage(gText_SystemMenu_CalendarDateAndTimeDisplay_TimeWithZeroPaddedMinutes);
 #endif
             }
             else
             {
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                 ShowInstantTalkMessage(gText_SystemMenu_CalendarDateAndTimeDisplay_MorningTimeMinutes);
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                 ShowInstantTalkMessage(gText_SystemMenu_CalendarDateAndTimeDisplay_MorningTimeSpacedMinutes);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                 ShowInstantTalkMessage(gText_SystemMenu_CalendarDateAndTimeDisplay_TimeWithMinutes);
 #endif
             }
@@ -108,21 +108,21 @@ void EventScript_0347_SystemMenu_CalendarDateAndTimeDisplay(void)
         {
             if (VarGet(VAR_MINUTE) < 10)
             {
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                 ShowInstantTalkMessage(gText_SystemMenu_CalendarDateAndTimeDisplay_AfternoonTimeSpacedZeroPaddedMinutes);
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                 ShowInstantTalkMessage(gText_SystemMenu_CalendarDateAndTimeDisplay_AfternoonTimeZeroPaddedMinutes);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                 ShowInstantTalkMessage(gText_SystemMenu_CalendarDateAndTimeDisplay_TimeWithZeroPaddedMinutes);
 #endif
             }
             else
             {
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                 ShowInstantTalkMessage(gText_SystemMenu_CalendarDateAndTimeDisplay_AfternoonTimeSpacedMinutes);
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                 ShowInstantTalkMessage(gText_SystemMenu_CalendarDateAndTimeDisplay_AfternoonTimeMinutes);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                 ShowInstantTalkMessage(gText_SystemMenu_CalendarDateAndTimeDisplay_TimeWithMinutes);
 #endif
             }
@@ -131,17 +131,17 @@ void EventScript_0347_SystemMenu_CalendarDateAndTimeDisplay(void)
         {
             if (VarGet(VAR_MINUTE) < 10)
             {
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                 ShowInstantTalkMessage(gText_SystemMenu_CalendarDateAndTimeDisplay_AfternoonTimeZeroPaddedMinutes);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                 ShowInstantTalkMessage(gText_SystemMenu_CalendarDateAndTimeDisplay_TimeWithZeroPaddedMinutes);
 #endif
             }
             else
             {
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                 ShowInstantTalkMessage(gText_SystemMenu_CalendarDateAndTimeDisplay_AfternoonTimeMinutes);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                 ShowInstantTalkMessage(gText_SystemMenu_CalendarDateAndTimeDisplay_TimeWithMinutes);
 #endif
             }

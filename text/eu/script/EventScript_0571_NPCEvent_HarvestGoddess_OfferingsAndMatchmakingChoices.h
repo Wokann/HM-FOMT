@@ -319,12 +319,12 @@ const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_OhISeeYo
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ComeAgainAnyTime[] =
     "Come again any time.{Press}\p";
 
-#if defined(UNIFY_REGIONS)
+#if defined(I18N)
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ChoiceHasRomanticInterest[] =
     "Yes";
 #endif
 
-#if defined(UNIFY_REGIONS)
+#if defined(I18N)
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ChoiceHasNoRomanticInterest[] =
     "No";
 #endif
@@ -450,7 +450,7 @@ const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LaterTen
     "White Grass as a token\r\n"
     "of my thanks.{Press}";
 
-#if defined(UNIFY_REGIONS)
+#if defined(I18N)
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_WhiteGrassRewardFarewell[] =
     "Come again any time.{Press}\p";
 #endif

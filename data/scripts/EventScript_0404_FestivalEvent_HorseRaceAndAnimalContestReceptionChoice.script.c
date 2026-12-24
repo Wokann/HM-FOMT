@@ -175,9 +175,9 @@ void EventScript_0404_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice(voi
                 OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
                 SetTalkNameplateCharacter(ENTITY_THOMAS);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                 ShowTalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_MedalExchangeInquiry);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                 ShowTalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_MedalExchangeConfirmation);
 #endif
                 CloseTalkWindow();
@@ -192,9 +192,9 @@ void EventScript_0404_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice(voi
                             OpenTalkWindow();
                             SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
                             SetTalkNameplateCharacter(ENTITY_THOMAS);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                             ShowTalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_MedalExchangeConfirmation);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                             ShowTalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_MedalExchangeInquiry);
 #endif
                             CloseTalkWindow();
@@ -208,9 +208,9 @@ void EventScript_0404_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice(voi
                             OpenTalkWindow();
                             SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
                             SetTalkNameplateCharacter(ENTITY_THOMAS);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                             ShowTalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_ExchangeBlockedWhileHoldingItem);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                             ShowTalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_ExchangeBlockedWhileHoldingItem_2);
 #endif
                             CloseTalkWindow();
@@ -313,10 +313,10 @@ void EventScript_0404_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice(voi
                         OpenTalkWindow();
                         SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
                         SetTalkNameplateCharacter(ENTITY_BARLEY);
-#if defined(BUGFIX) || defined(REGION_JP)
+#if defined(BUGFIX) || defined(LANGUAGE_JP)
                         // The shared overseas prompt names cows even at the sheep reception.
                         ShowTalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_SheepContestJudgingStartPrompt);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                         ShowTalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_CowContestJudgingStartPrompt);
 #endif
                         CloseTalkWindow();

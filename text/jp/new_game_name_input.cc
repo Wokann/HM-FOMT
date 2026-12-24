@@ -1,7 +1,7 @@
 char const gText_NewGameNameEntry_NameLabel[] ALIGN(4) =
     "なまえ";
 
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
 char const gText_NewGameNameEntry_Page1Buttons[] ALIGN(4) =
     "カナ　　　記号　　　終了";
 

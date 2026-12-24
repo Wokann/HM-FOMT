@@ -488,9 +488,9 @@ void EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses(void)
                                 {
                                     ShowTalkHeartIndicator(ENTITY_ANN);
                                 }
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                                 ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_NeutralGiftResponse_2);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                                 ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_NeutralGiftResponse);
 #endif
                             }
@@ -543,9 +543,9 @@ void EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses(void)
                                 {
                                     ShowTalkHeartIndicator(ENTITY_ANN);
                                 }
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                 ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_FavorableAnimalResponse_2);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                 ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_FavorableAnimalResponse);
 #endif
                             }
@@ -1548,9 +1548,9 @@ void EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses(void)
                                                 ShowTalkHeartIndicator(ENTITY_ANN);
                                             }
 // Use the complete anniversary line, including the inn's closing time.
-#if defined(BUGFIX) || defined(REGION_JP)
+#if defined(BUGFIX) || defined(LANGUAGE_JP)
                                             ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnMothersDeathAnniversaryFirstConversation);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                             ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnMothersDeathAnniversaryFirstConversation_2);
 #endif
                                         }
@@ -1656,9 +1656,9 @@ void EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses(void)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_ANN_NORMAL);
                                                             ShowTalkHeartIndicator(ENTITY_ANN);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                             ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_InnFirstConversationGreeting_2);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                                             ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_InnFirstConversationGreeting);
 #endif
                                                         }
@@ -1728,9 +1728,9 @@ void EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses(void)
                                                                         {
                                                                             SetTalkPortrait(TALK_PORTRAIT_ANN_SURPRISED);
                                                                             ShowTalkHeartIndicator(ENTITY_ANN);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                                                                             ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_InnFirstConversationGreeting_3);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                                                                             ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_InnFirstConversationGreeting);
 #endif
                                                                         }
@@ -1749,9 +1749,9 @@ void EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses(void)
                                                                             {
                                                                                 SetTalkPortrait(TALK_PORTRAIT_ANN_BLUSHING);
                                                                                 ShowTalkHeartIndicator(ENTITY_ANN);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                                                 ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_InnFirstConversationSilence_2);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                                                                 ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_InnFirstConversationSilence);
 #endif
                                                                             }
@@ -1822,18 +1822,18 @@ void EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses(void)
                                     if (WasNpcSpokenToJustNow(ENTITY_ANN) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_ANN_SURPRISED);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                         ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnMothersDeathAnniversaryFirstConversation);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                         ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnMothersDeathAnniversaryFirstConversation_2);
 #endif
                                     }
                                     else
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_ANN_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                         ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnMothersDeathAnniversaryRepeatConversation);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                         ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnMothersDeathAnniversaryRepeatConversation_2);
 #endif
                                     }
@@ -1872,9 +1872,9 @@ void EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses(void)
                                         {
                                             ShowTalkHeartIndicator(ENTITY_ANN);
                                         }
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                         ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnMothersDeathAnniversaryRepeatConversation);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                         ShowTalkMessage(gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnMothersDeathAnniversaryRepeatConversation_2);
 #endif
                                     }

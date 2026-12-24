@@ -167,7 +167,7 @@ const char gText_NPCEvent_Zack_DialogueAndGiftResponses_BlacksmithHighFriendship
     "Oh, nichts...\r\n"
     "Vergiss es einfach!{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_OutdoorOrFarmEveningHighFriendshipFarewell_2[] =
     "Fertig für heute, \r\n"
     "{PlayerName}? {Press}\p"
@@ -175,7 +175,7 @@ const char gText_NPCEvent_Zack_DialogueAndGiftResponses_OutdoorOrFarmEveningHigh
     "Arbeiter zu sein. Weiter so!{Press}";
 #endif
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_FarmLowFriendshipShipmentGreeting[] =
     "Wie läuft es mit\r\n"
     "dem Versand?\r\n"
@@ -192,7 +192,7 @@ const char gText_NPCEvent_Zack_DialogueAndGiftResponses_FarmLowFriendshipRepeatC
     "{PlayerName},\r\n"
     "Ich arbeite jetzt!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_FarmHighFriendshipShipmentGreeting[] =
     "Wie läuft es mit\r\n"
     "dem Versand?\r\n"

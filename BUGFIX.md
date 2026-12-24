@@ -10,13 +10,13 @@
 | --- | --- | --- |
 | 原版默认 | 无 | 保留各地区原版文字、槽位与流程。 |
 | 仅修复 | `BUGFIX` | 修正已确认的机制、控制、显示和文字错误；保留合法地区异文及呈现。 |
-| 地区统一 | `UNIFY_REGIONS` | 自动启用 `BUGFIX`，再执行所选的文本复用、结构与呈现统一。 |
+| 地区统一 | `I18N` | 自动启用 `BUGFIX`，再执行所选的文本复用、结构与呈现统一。 |
 
-只启用修复时取消 `//#define BUGFIX` 的注释。启用地区统一时只取消 `//#define UNIFY_REGIONS` 的注释，`BUGFIX` 行可以继续注释；配置中的嵌套定义会自动启用它。恢复原版时把两个用户开关都重新注释。
+保留配置头的默认注释，使用 `make us BUGFIX=1` 只启用修复，或用 `make us I18N=1` 同时启用地区统一和修复。
+将 `us` 换成 `jp`、`eu` 或 `de` 可选择其他基底。[Makefile](Makefile) 将相同的开关传给 fomtscript。
+跨语言编译和输出文件名见[编译说明](INSTALL.zh-cn.md#编译模式与显示语言)。
 
-使用原有命令，例如 `make jp`；其他地区使用 `make us`、`make eu`、`make de`。指南随原生代码一起包含配置头，[Makefile](Makefile) 将相同的开关传给 Mary。
-
-全部1328个事件脚本的地区统一，以JP默认两个开关都关闭时的真实文本角色、主名和调用为对照；JP本身已确认的错误仍由 `BUGFIX` 修正。`UNIFY_REGIONS` 采用共同的文本名、声明顺序、条数及对应调用，各语言在这些角色下保留所选完整正文，不以海外变体的槽位并集扩充JP。真实译文、漏文、控制和数值修复继续由 `BUGFIX` 启用；正常措辞、复用及呈现取舍另由 `UNIFY_REGIONS` 启用。四时钟文本统一为JP已有八种时间角色，保留各版小时算术与格式；五处消息入口只在统一模式沿JP速率。其他原生代码、数据和资源仍按各条现有开关实现。采用内容及边界见[地区差异](REGIONAL_DIFFERENCES.md#unify-regions-scripts)。
+全部1328个事件脚本的地区统一，以JP默认两个开关都关闭时的真实文本角色、主名和调用为对照；JP本身已确认的错误仍由 `BUGFIX` 修正。`I18N` 采用共同的文本名、声明顺序、条数及对应调用，各语言在这些角色下保留所选完整正文，不以海外变体的槽位并集扩充JP。真实译文、漏文、控制和数值修复继续由 `BUGFIX` 启用；正常措辞、复用及呈现取舍另由 `I18N` 启用。四时钟文本统一为JP已有八种时间角色，保留各版小时算术与格式；五处消息入口只在统一模式沿JP速率。其他原生代码、数据和资源仍按各条现有开关实现。采用内容及边界见[地区差异](REGIONAL_DIFFERENCES.md#unify-regions-scripts)。
 
 脚本外的地区条件整理只明确JP／US／EU／DE的选择范围，保留原ABI、字宽、布局、协议和按语言目录选源；现有机制、指针和文本纠错仍留在 `BUGFIX`，不为增加统一项而迁移。原生代码与内联汇编的选中内容按三模式四地区核对，独立汇编继续使用原GAS语法。边界见[非脚本地区选择](REGIONAL_DIFFERENCES.md#non-script-region-selection)。
 
@@ -26,20 +26,21 @@
 
 | 分类 | 内容 | 条目数 |
 | --- | --- | ---: |
-| [流程控制、读取边界与联机](#category-control) | 循环终止、表读取边界、频道输入、协议和窗口状态。 | 8 |
+| [流程控制、读取边界与联机](#category-control) | 循环终止、表读取边界、频道输入、协议和窗口状态。 | 9 |
 | [养成、经济与事件条件](#category-mechanics) | 实际恢复、价格、好感度、种植、矿层掉落及事件条件。 | 12 |
-| [菜单选项、记录与显示](#category-interface) | 选项对应、图标、计数标签、帮助与操作提示。 | 34 |
+| [菜单选项、记录与显示](#category-interface) | 选项对应、图标、计数标签、帮助与操作提示。 | 35 |
 | [道具身份、名称与说明](#category-items) | 道具指针复用、物品名称、用途、配料与说明文字。 | 24 |
 | [剧情对话、人物与称呼](#category-dialogue) | 对话调用、人物身份、时间和剧情含义。 | 51 |
 | [指南结构、正文与玩法说明](#category-guides) | 标题、解锁边界、缺失介绍及指南规则。 | 35 |
 | [电视节目内容](#category-television) | 节目错序、成绩、机制提示和故事文字。 | 27 |
-| **合计** | | **191** |
+| **合计** | | **193** |
 
 <a id="category-control"></a>
 ## 流程控制、读取边界与联机
 
 | 问题 | 受影响版本 | 开关支持 |
 | --- | --- | --- |
+| [教程退出时可重复触发淡出](#jp-tutorial-skip) | JP | 已接入 |
 | [脚本加载器多读末尾块头](#riff-end) | 四版 | 已接入 |
 | [矿洞权重复制上限互换与湖矿深层误判](#mine-item-weight-copy-bounds) | 四版 | 已接入 |
 | [指南名称标记漏展开与缓冲区越界](#guide-name-expansion) | 四版（标记漏展开已命中 US／EU／DE 原文） | 已接入 |
@@ -48,6 +49,25 @@
 | [联机失败消息沿用旧窗口状态](#jp-link-retry) | JP | 已接入 |
 | [联机名称拒收最后一个有效字符](#jp-link-last-character) | JP | 已接入 |
 | [春 19 日入门节目贯穿下一日分支](#de-farm-tv) | DE | 已接入 |
+
+<a id="jp-tutorial-skip"></a>
+### 教程退出时可重复触发淡出
+
+**受影响版本：** JP。
+
+**原版内容与差异：**
+
+跳过教程的淡出结束后，JP 先检查 START，再判断能否退出。若这一帧再次收到 START，淡出进度会被重置。
+
+**判断依据：**
+
+男孩版 US、EU、DE 和女孩版 JP、US 进入退出状态后均停止检查跳过按键。
+
+**修复方式：**
+
+进入退出状态后只等待淡出结束。
+
+**相关文件：** [实现](src/farming_tutorial.cc)
 
 <a id="riff-end"></a>
 ### 脚本加载器多读末尾块头
@@ -384,7 +404,7 @@ JP 开启 `BUGFIX` 后采用海外版已有的婚期计算流程：用本次婚�
 
 仅启用 `BUGFIX` 时，DE已婚晴天复谈直接使用基础婚姻生活问句；合法婚后 `_2` 和雨天异文的独立物理槽仍保留。中性收礼、低／中好感招呼、紫心首谈和镇北上午的原有分段也不作统一。默认和仅修复模式均为JP／US／EU各144个文本槽、DE146个。
 
-`UNIFY_REGIONS` 才将这些合法差异按所选复用方式整理为四版144个同名、同序的文本槽；该统一不把异文认定为错误，也不影响上述真实修复。具体措辞与复用范围见[地区统一](REGIONAL_DIFFERENCES.md#unify-regions-pilot)。两个开关均关闭时保留各版原文、头像及调用。
+`I18N` 才将这些合法差异按所选复用方式整理为四版144个同名、同序的文本槽；该统一不把异文认定为错误，也不影响上述真实修复。具体措辞与复用范围见[地区统一](REGIONAL_DIFFERENCES.md#unify-regions-pilot)。两个开关均关闭时保留各版原文、头像及调用。
 
 **相关文件：** [共用脚本](data/scripts/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.script.c) · [日版文本](text/jp/script/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.h) · [美版文本](text/us/script/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.h) · [欧版文本](text/eu/script/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.h) · [德版文本](text/de/script/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.h)
 
@@ -473,6 +493,7 @@ JP 开启修复时复用 US 的扩建牛棚网格，仅改变索引 467、543、
 
 | 问题 | 受影响版本 | 开关支持 |
 | --- | --- | --- |
+| [参赛选择列表漏画牛羊优胜标记](#jp-festival-winner) | JP | 已接入 |
 | [德版女神三处告别遗漏末尾分页](#de-goddess-farewell-page) | DE | 已接入 |
 | [海外女神玩家生日选项误写为纪念日](#goddess-player-birthday-option) | US、EU、DE | 已接入 |
 | [包装画面把升级农具画成基础农具](#wrapping-tool-icons) | JP、US | 已接入 |
@@ -507,6 +528,25 @@ JP 开启修复时复用 US 的扩建牛棚网格，仅改变索引 467、543、
 | [出售鸡时把不高兴显示成不健康](#poultry-unhappy-status) | US、EU、DE | 已接入 |
 | [工具名称的结束引号前多出空格](#tool-description-closing-quote) | US、EU、DE | 已接入 |
 | [锻造报价的连接词后误用大写](#work-order-capitalization) | US、EU | 已接入 |
+
+<a id="jp-festival-winner"></a>
+### 参赛选择列表漏画牛羊优胜标记
+
+**受影响版本：** JP。
+
+**原版内容与差异：**
+
+JP 会保存牛羊的优胜记录，但参赛列表仅为获奖鸡绘制标记。
+
+**判断依据：**
+
+男孩版 US、EU、DE 和女孩版 JP、US 对鸡、牛、羊均检查优胜记录。
+
+**修复方式：**
+
+三类动物均按已有记录决定是否绘制标记，保留原有的参赛条件。
+
+**相关文件：** [实现](src/animal_festival_selection.cc)
 
 <a id="de-goddess-farewell-page"></a>
 ### 德版女神三处告别遗漏末尾分页
@@ -2736,7 +2776,7 @@ JP第三段明确使用 `自分の息子`（自己的儿子）、`いっしょ�
 
 **修复方式：**
 
-开启 `BUGFIX` 时，按表在各版 GBA 台词上局部更正或补句，保留玩家昵称 `{NickName}` 和孩子名字 `{Baby}` 的占位符，按本作对话框的行宽分行。关闭时使用各版原台词。德文星夜祭 `geh um` 改为 `komm bis` 的措辞统一仅由 `UNIFY_REGIONS` 启用，见[地区统一](REGIONAL_DIFFERENCES.md#unify-regions-pilot)，不计入本条13项错误。
+开启 `BUGFIX` 时，按表在各版 GBA 台词上局部更正或补句，保留玩家昵称 `{NickName}` 和孩子名字 `{Baby}` 的占位符，按本作对话框的行宽分行。关闭时使用各版原台词。德文星夜祭 `geh um` 改为 `komm bis` 的措辞统一仅由 `I18N` 启用，见[地区统一](REGIONAL_DIFFERENCES.md#unify-regions-pilot)，不计入本条13项错误。
 
 **相关文件：** [共用脚本](data/scripts/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.script.c) · [日版文本](text/jp/script/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.h) · [美版文本](text/us/script/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.h) · [欧版文本](text/eu/script/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.h) · [德版文本](text/de/script/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.h)
 
@@ -2767,7 +2807,7 @@ JP第三段明确使用 `自分の息子`（自己的儿子）、`いっしょ�
 
 仅启用 `BUGFIX` 时，保留各版原有声明顺序和合法重复槽：JP151、US／EU各152、DE150个文本条目。海外一楼缺五点打烊提示的忌日首谈，直接调用本版二楼已有完整主句；完整句保留在原声明位置，不另拼新译文。其余三组忌日的二楼同义异文和独立槽继续保留。
 
-`UNIFY_REGIONS` 才按JP对应结构补足同文独立槽、合并可共用文本并调整声明位置，四版各151个同名、同序条目。US／EU补可爱动物回应、紫心欢迎、未婚红心沉默三个独立槽；DE另补中性收礼和橙心欢迎。四组忌日两层使用对应完整主句，正确的同义异文仅在这个模式下合并；不为橙心欢迎另加结巴语气。详见[地区统一](REGIONAL_DIFFERENCES.md#unify-regions-pilot)。
+`I18N` 才按JP对应结构补足同文独立槽、合并可共用文本并调整声明位置，四版各151个同名、同序条目。US／EU补可爱动物回应、紫心欢迎、未婚红心沉默三个独立槽；DE另补中性收礼和橙心欢迎。四组忌日两层使用对应完整主句，正确的同义异文仅在这个模式下合并；不为橙心欢迎另加结巴语气。详见[地区统一](REGIONAL_DIFFERENCES.md#unify-regions-pilot)。
 
 另对 DE 嫁给克里夫的忌日首谈复用主句做必要分行调整：原行 `Wir schließen um 17 Uhr, also` 为 29 格，超过 28 格行宽；仅开启 `BUGFIX` 时拆成 `Wir schließen um 17 Uhr,`（24 格）和 `also bis dann.`（14 格），词句、标点与末尾按键标记不变。关闭时保留原行；这处纯分行调整不计入上表 13 处内容改写。
 
@@ -2791,7 +2831,7 @@ JP第三段明确使用 `自分の息子`（自己的儿子）、`いっしょ�
 
 开启 `BUGFIX` 时按表修正13个文字位置，保留各语GBA称呼、控制符和正常分段；一楼忌日首谈补回已有完整主句中的五点打烊信息，DE超宽行按上文分行。心形显示守卫和原文控制记号的真实修复继续由各自条目记录。
 
-这些修复不依赖结构统一。`UNIFY_REGIONS` 才统一151槽及同义文本复用；两个开关均关闭时保留各版原文字、槽位和调用。
+这些修复不依赖结构统一。`I18N` 才统一151槽及同义文本复用；两个开关均关闭时保留各版原文字、槽位和调用。
 
 **相关文件：** [共用脚本](data/scripts/EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses.script.c) · [日版文本](text/jp/script/EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses.h) · [美版文本](text/us/script/EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses.h) · [欧版文本](text/eu/script/EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses.h) · [德版文本](text/de/script/EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses.h)
 
@@ -3821,7 +3861,7 @@ GBA第22集英文仍提到他的翅膀妨碍仰卧，与上述否定矛盾。重
 
 默认分支保留原版文字、物理槽序及原错误。`BUGFIX` 修正上述文字、积分、车型、漏文及日期错序，同时保留合法排版 `_2` 槽与地区调用；四版各120日，活动文本槽依次为JP100、US106、EU106、DE107。正确文本通过调整调用复用，错误跨赛季或跨车型共享则拆开恢复；缺文在对应对象附近补回。
 
-`UNIFY_REGIONS` 才合并纯排版变体、去掉旧未用槽、统一声明顺序，并为JP后两季第二战的同文预告设置与海外对应的独立槽。此模式四版共用101个活动文本名和顺序，120日采用相同的活动名分派，保持先前已核对的完整内容；合法英德额外评价仍保留。人物、车型阶段、场次、相对日期或完整叙事不同的内容各自独立。
+`I18N` 才合并纯排版变体、去掉旧未用槽、统一声明顺序，并为JP后两季第二战的同文预告设置与海外对应的独立槽。此模式四版共用101个活动文本名和顺序，120日采用相同的活动名分派，保持先前已核对的完整内容；合法英德额外评价仍保留。人物、车型阶段、场次、相对日期或完整叙事不同的内容各自独立。
 
 节目结果仍为固定文本，没有新增实时积分机制或改变节目播放方式。只修复不要求各地区采用相同物理结构，结构统一也不再被记为新的原版错误。
 
@@ -4356,7 +4396,7 @@ JP保留完整的文本及两次`TalkMessageSlow`；海外残留的肖像、姓�
 
 重复介绍属于真实问题，`BUGFIX` 即修复；已修正的生日、重复介词、漏播预告及家属句、Gotz频道输入返回值也继续各由原条目控制。仅修复模式四版均250次消息调用，文本槽分别为JP172、US181、EU181、DE180。
 
-原有 `his/her`、`sein/ihr`（他的／她的）亲属分槽是正常本地化；同文空白变体、声明顺序和三处普通字速也不因地区不同自动算错。只有 `UNIFY_REGIONS` 才采用五组中性亲属基串、配合移动Duke句尾的and、合并空白变体并统一排序，以及将Lillia丈夫、Stu祖母、Sasha女儿三处普通消息改为 `TalkMessageSlow`。Stu的 `{Press}` 保留原位，不把等待确认和字速混为一项。具体原文及采用范围见[地区统一](REGIONAL_DIFFERENCES.md#unify-regions-pilot)。
+原有 `his/her`、`sein/ihr`（他的／她的）亲属分槽是正常本地化；同文空白变体、声明顺序和三处普通字速也不因地区不同自动算错。只有 `I18N` 才采用五组中性亲属基串、配合移动Duke句尾的and、合并空白变体并统一排序，以及将Lillia丈夫、Stu祖母、Sasha女儿三处普通消息改为 `TalkMessageSlow`。Stu的 `{Press}` 保留原位，不把等待确认和字速混为一项。具体原文及采用范围见[地区统一](REGIONAL_DIFFERENCES.md#unify-regions-pilot)。
 
 地区统一模式四版均172个同名、同序文本槽和250次消息调用；默认仍为JP172、US／EU178、DE177槽，保留原版错误和地区播放关系。本锚点保留用于循环重复介绍这一真实修复，不把中性用词或字速一致性计为BUG。
 

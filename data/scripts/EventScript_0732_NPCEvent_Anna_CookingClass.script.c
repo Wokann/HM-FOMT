@@ -112,9 +112,9 @@ void EventScript_0732_NPCEvent_Anna_CookingClass(void)
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_ANNA_HAPPY);
             SetTalkNameplateCharacter(ENTITY_ANNA);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
             ShowTalkMessage(gText_NPCEvent_Anna_CookingClass_AnnaClosesLessonUntilNextTime);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
             ShowTalkMessage(gText_NPCEvent_Anna_CookingClass_AnnaClosesLessonUntilNextTime_2);
 #endif
             CloseTalkWindow();
@@ -133,9 +133,9 @@ void EventScript_0732_NPCEvent_Anna_CookingClass(void)
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_ANNA_HAPPY);
             SetTalkNameplateCharacter(ENTITY_ANNA);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
             ShowTalkMessage(gText_NPCEvent_Anna_CookingClass_AnnaClosesLessonUntilNextTime);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
             ShowTalkMessage(gText_NPCEvent_Anna_CookingClass_AnnaClosesLessonUntilNextTime_2);
 #endif
             CloseTalkWindow();

@@ -2,7 +2,6 @@
 #define SCENE_TEXT_VARIABLES_HH
 
 #include "scene_text_variable_lifetimes.hh"
-#include "localization.h"
 
 struct GameStateSaveImage;
 

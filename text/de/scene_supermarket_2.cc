@@ -6,7 +6,7 @@ char const gText_Supermarket_FoodDelivery[] =
     "Dein Rucksack ist voll.\r\n"
     "Ich lasse es liefern.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 char const gText_Supermarket_FoodDelivery_2[] =
     "Vielen Dank.{Press}\p"
     "Warte.\r\n"

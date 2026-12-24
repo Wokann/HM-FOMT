@@ -284,17 +284,17 @@ void EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing(void)
             {
                 case ENTITY_KAREN:
                     SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                     ShowTalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_KarenClosingReflection);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                     ShowTalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_KarenAdditionalReflection);
 #endif
                     break;
                 case ENTITY_POPURI:
                     SetTalkPortrait(TALK_PORTRAIT_POPURI_BLUSHING);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                     ShowTalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_PopuriClosingReflection);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                     ShowTalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_PopuriAdditionalReflection);
 #endif
                     break;
@@ -304,9 +304,9 @@ void EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing(void)
                     break;
                 case ENTITY_MARY:
                     SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                     ShowTalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_MaryClosingReflection);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                     ShowTalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_MaryAdditionalReflection);
 #endif
                     break;
@@ -356,9 +356,9 @@ void EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing(void)
                         break;
                     case ENTITY_POPURI:
                         SetTalkPortrait(TALK_PORTRAIT_POPURI_BLUSHING);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                         ShowTalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_PopuriReceivesMoonDumplings);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                         ShowTalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_PopuriReceivesMoonDumplingsAlternative);
 #endif
                         break;
@@ -372,9 +372,9 @@ void EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing(void)
                         break;
                     case ENTITY_ELLI:
                         SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                         ShowTalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_ElliReceivesMoonDumplings);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                         ShowTalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_ElliReceivesMoonDumplingsAlternative);
 #endif
                         break;
@@ -390,9 +390,9 @@ void EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing(void)
                 {
                     case ENTITY_KAREN:
                         SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                         ShowTalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_KarenClosingReflection);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                         ShowTalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_KarenQuestionAboutMoon);
 #endif
                         break;
@@ -406,11 +406,11 @@ void EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing(void)
                         break;
                     case ENTITY_MARY:
                         SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                         ShowTalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_MaryClosingReflection);
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                         ShowTalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_MaryAdditionalReflection);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                         ShowTalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_MaryParentsReflectionAfterMoonDumplings);
 #endif
                         break;
@@ -445,9 +445,9 @@ void EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing(void)
                 {
                     case ENTITY_KAREN:
                         SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                         ShowTalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_KarenClosingReflection);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                         ShowTalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_KarenClosingReflectionWithoutMoonDumplings);
 #endif
                         break;
@@ -461,19 +461,19 @@ void EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing(void)
                         break;
                     case ENTITY_MARY:
                         SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                         ShowTalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_MaryClosingReflection);
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                         ShowTalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_MaryAdditionalReflection);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                         ShowTalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_MaryParentsReflectionWithoutMoonDumplings);
 #endif
                         break;
                     case ENTITY_ELLI:
                         SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                         ShowTalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_ElliClosingReflection);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                         ShowTalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_ElliClosingReflectionWithoutMoonDumplings);
 #endif
                         break;
@@ -505,9 +505,9 @@ void EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing(void)
             {
                 case ENTITY_KAREN:
                     SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                     ShowTalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_KarenClosingReflection);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                     ShowTalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_KarenLateNightReflection);
 #endif
                     break;
@@ -521,17 +521,17 @@ void EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing(void)
                     break;
                 case ENTITY_MARY:
                     SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                     ShowTalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_MaryClosingReflection);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                     ShowTalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_MaryAdditionalReflection);
 #endif
                     break;
                 case ENTITY_ELLI:
                     SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                     ShowTalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_ElliClosingReflection);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                     ShowTalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_ElliClosingReflectionWithoutMoonDumplings);
 #endif
                     break;

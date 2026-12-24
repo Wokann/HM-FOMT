@@ -162,7 +162,7 @@ const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_NorthTownMayorVisitHours
     "meister besuchen, man \r\n"
     "muss Beziehungen pflegen!{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_ForestSaturdayEveningOrNorthTownOutsideMayorVisitCommentsOnPlayersWork_2[] =
     "Arbeite weiter so gut!{Press}";
 #endif

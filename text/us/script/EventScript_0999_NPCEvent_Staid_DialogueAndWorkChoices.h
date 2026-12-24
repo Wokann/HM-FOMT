@@ -277,7 +277,7 @@ const char gText_NPCEvent_Staid_DialogueAndWorkChoices_WateringMinigameIntroduct
     "Let's play the\r\n"
     "watering game, budum!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Staid_DialogueAndWorkChoices_WateringMinigameWinImprovement[] =
 #else
 const char gText_NPCEvent_Staid_DialogueAndWorkChoices_AllMinigamesWinImprovement[] =
@@ -285,7 +285,7 @@ const char gText_NPCEvent_Staid_DialogueAndWorkChoices_AllMinigamesWinImprovemen
     "I think I've gotten \r\n"
     "better than before, budum!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Staid_DialogueAndWorkChoices_WateringMinigameLossConcern[] =
 #else
 const char gText_NPCEvent_Staid_DialogueAndWorkChoices_AllMinigamesLossConcern[] =
@@ -297,7 +297,7 @@ const char gText_NPCEvent_Staid_DialogueAndWorkChoices_HarvestingMinigameIntrodu
     "Let's play the\r\n"
     "harvest game, budum!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Staid_DialogueAndWorkChoices_HarvestingMinigameWinImprovement[] =
     "I think I've gotten \r\n"
     "better than before, budum!{Press}";
@@ -312,7 +312,7 @@ const char gText_NPCEvent_Staid_DialogueAndWorkChoices_AnimalCareMinigameIntrodu
     "animal husbandry game,\r\n"
     "budum!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Staid_DialogueAndWorkChoices_AnimalCareMinigameWinImprovement[] =
     "I think I've gotten \r\n"
     "better than before, budum!{Press}";

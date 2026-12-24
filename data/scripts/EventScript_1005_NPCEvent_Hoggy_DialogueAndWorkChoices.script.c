@@ -862,18 +862,18 @@ void EventScript_1005_NPCEvent_Hoggy_DialogueAndWorkChoices(void)
                                             if (var_4)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                 ShowTalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_WateringMinigameWinImprovement);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                                 ShowTalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_AllMinigamesWinImprovement);
 #endif
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_HOGGY_SCARED);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                 ShowTalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_WateringMinigameLossConcern);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                                 ShowTalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_AllMinigamesLossConcern);
 #endif
                                             }
@@ -895,18 +895,18 @@ void EventScript_1005_NPCEvent_Hoggy_DialogueAndWorkChoices(void)
                                             if (var_4)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                 ShowTalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_HarvestingMinigameWinImprovement);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                                 ShowTalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_AllMinigamesWinImprovement);
 #endif
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_HOGGY_SCARED);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                 ShowTalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_HarvestingMinigameLossConcern);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                                 ShowTalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_AllMinigamesLossConcern);
 #endif
                                             }
@@ -928,18 +928,18 @@ void EventScript_1005_NPCEvent_Hoggy_DialogueAndWorkChoices(void)
                                             if (var_4)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                 ShowTalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_AnimalCareMinigameWinImprovement);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                                 ShowTalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_AllMinigamesWinImprovement);
 #endif
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_HOGGY_SCARED);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                 ShowTalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_AnimalCareMinigameLossConcern);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                                 ShowTalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_AllMinigamesLossConcern);
 #endif
                                             }

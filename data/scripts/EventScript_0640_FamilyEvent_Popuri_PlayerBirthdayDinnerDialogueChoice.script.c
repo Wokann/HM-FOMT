@@ -77,9 +77,9 @@ void EventScript_0640_FamilyEvent_Popuri_PlayerBirthdayDinnerDialogueChoice(void
                         SetTalkNameplateCharacter(ENTITY_POPURI);
                         SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                         ShowTalkHeartIndicator(ENTITY_POPURI);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                         ShowTalkMessage(gText_FamilyEvent_Popuri_PlayerBirthdayDinnerDialogueChoice_LetsAlwaysBeTogether);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                         ShowTalkMessage(gText_FamilyEvent_Popuri_PlayerBirthdayDinnerDialogueChoice_HappyBirthdayIveBeenPlanningThis);
 #endif
                         CloseTalkWindow();
@@ -168,9 +168,9 @@ void EventScript_0640_FamilyEvent_Popuri_PlayerBirthdayDinnerDialogueChoice(void
                         SetTalkNameplateCharacter(ENTITY_POPURI);
                         SetTalkPortrait(TALK_PORTRAIT_POPURI_ANGRY);
                         ShowTalkHeartIndicator(ENTITY_POPURI);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                         ShowTalkMessage(gText_FamilyEvent_Popuri_PlayerBirthdayDinnerDialogueChoice_HowCanYouConfuseMyBirthday);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                         ShowTalkMessage(gText_FamilyEvent_Popuri_PlayerBirthdayDinnerDialogueChoice_HowCanYouConfuseMyBirthday_2);
 #endif
                         CloseTalkWindow();

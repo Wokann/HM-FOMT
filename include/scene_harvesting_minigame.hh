@@ -14,13 +14,13 @@
 #include "sprite_oam.h"
 
 enum {
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     HARVESTING_TARGET_DIGIT_CAPACITY = 8,
     HARVESTING_TARGET_PREFIX_BYTES = 10,
     HARVESTING_TARGET_PREFIX_CAPACITY = 12,
     HARVESTING_TARGET_SUFFIX_BYTES = 18,
     HARVESTING_TARGET_SUFFIX_CAPACITY = 20,
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
     HARVESTING_TARGET_DIGIT_CAPACITY = 4,
     HARVESTING_TARGET_PREFIX_BYTES = 6,
     HARVESTING_TARGET_PREFIX_CAPACITY = 8,
@@ -28,7 +28,7 @@ enum {
     HARVESTING_TARGET_LEAD_CAPACITY = 16,
     HARVESTING_TARGET_SUFFIX_BYTES = 10,
     HARVESTING_TARGET_SUFFIX_CAPACITY = 12,
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
     HARVESTING_TARGET_DIGIT_CAPACITY = 4,
     HARVESTING_TARGET_PREFIX_BYTES = 5,
     HARVESTING_TARGET_PREFIX_CAPACITY = 8,
@@ -239,7 +239,7 @@ extern char const gText_HarvestSpriteMiniGame_Harvest_UnderstandYes[];
 extern char const gText_HarvestSpriteMiniGame_Harvest_UnderstandAgain[];
 extern char const gText_HarvestSpriteMiniGame_Harvest_Start[];
 extern char const gText_HarvestSpriteMiniGame_Harvest_ScorePrefix[];
-#if (defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)) && !defined(UNIFY_REGIONS)
+#if (defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)) && !defined(I18N)
 extern char const gText_HarvestSpriteMiniGame_Harvest_ScoreResultPrefix[];
 #endif
 extern char const gText_HarvestSpriteMiniGame_Harvest_ScoreResultSuffix[];

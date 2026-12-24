@@ -1,8 +1,6 @@
 #ifndef MINIGAME_FRISBEE_INTERFACE_LAYOUT_H
 #define MINIGAME_FRISBEE_INTERFACE_LAYOUT_H
 
-#include "localization.h"
-
 // Each digit set is followed by its decimal point and meter symbol.
 enum {
     FRISBEE_INTERFACE_FIRST_DIGIT = 0,

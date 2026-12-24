@@ -82,10 +82,10 @@ extern char const gText_BlacksmithUpgrade_EmptyDescription[];
 extern char const gText_BlacksmithUpgrade_WorkOrderPrefix[];
 extern char const gText_BlacksmithUpgrade_WorkOrderGoldSuffix[];
 extern char const gText_BlacksmithUpgrade_WorkOrderDaysSuffix[];
-#if defined(UNIFY_REGIONS) || (defined(BUGFIX) && !defined(REGION_JP))
+#if defined(I18N) || (defined(BUGFIX) && !defined(LANGUAGE_JP))
 extern char const gText_BlacksmithUpgrade_WorkOrderDaySuffix[];
 #endif
-#if !defined(UNIFY_REGIONS) && (defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE))
+#if !defined(I18N) && (defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE))
 extern char const gText_BlacksmithUpgrade_WorkOrderDaysPrefix[];
 extern char const gText_BlacksmithUpgrade_WorkOrderConfirmation[];
 #endif

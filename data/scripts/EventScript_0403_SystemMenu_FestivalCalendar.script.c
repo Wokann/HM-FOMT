@@ -142,9 +142,9 @@ void EventScript_0403_SystemMenu_FestivalCalendar(void)
                     case DAY_28:
                     case DAY_29:
                     case DAY_30:
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_DE)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_DE)
                         ShowInstantTalkMessage(gText_SystemMenu_FestivalCalendar_YearEndEventsFallPreview);
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                         ShowInstantTalkMessage(gText_SystemMenu_FestivalCalendar_YearEndEventsFallOrWinterPreview);
 #endif
                         break;
@@ -178,11 +178,11 @@ void EventScript_0403_SystemMenu_FestivalCalendar(void)
                     case DAY_23:
                     case DAY_24:
                     case DAY_25:
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                         ShowInstantTalkMessage(gText_SystemMenu_FestivalCalendar_YearEndEventsEarlyWinter);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                         ShowTalkMessage(gText_SystemMenu_FestivalCalendar_YearEndEventsEarlyWinter);
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                         ShowInstantTalkMessage(gText_SystemMenu_FestivalCalendar_YearEndEventsFallOrWinterPreview);
 #endif
                         break;

@@ -132,16 +132,36 @@ void CopyGameCubeLinkPayloadBytes(GameCubeLinkSaveData const *, u8 * output, u8 
         output[i] = input[i];
 }
 
-#include FOMT_BASE_TEXT_INCLUDE(gamecube_link_save.cc)
+#if defined(ROM_REGION_JP)
+u16 const gLinkCommunicationCharacterCodeTable[] ALIGN(2) = {
+        "　あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほま"
+        "みむめもやゆよらりるれろわをんぁぃぅぇぉっゃゅょがぎぐげござじず"
+        "ぜぞだぢづでどばびぶべぼぱぴぷぺぽアイウエオカキクケコサシスセソ"
+        "タチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲンァ"
+        "ィゥェォッャュョガギグゲゴザジズゼゾダヂヅデドバビブベボパピプペ"
+        "ポーＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺａｂｃｄ"
+        "ｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ０１２３４５６７８９"
+        "！％＆’（）～「」＜＞．？·＋－×＊／○☆★♪♂♀※",
+    0,
+};
+#else
+u8 const gLinkCommunicationCharacterCodeTable[] = {
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        "abcdefghijklmnopqrstuvwxyz"
+        "0123456789!%&\xBF()~\xA2\xA3<>.?\xA5+-x*/o\xB6\xB7\xB3\xB2\xB1\xC0"
+        "\xBB\xBC\xBD\xBE\xC1\xC2\xC3 \xB4",
+    0,
+};
+#endif
 
 void EncodeGameCubeLinkName(GameCubeLinkSaveData const *, u8 * output, char const * input)
 {
     u32 count = 0;
     for (; count < GAMECUBE_LINK_ENCODED_NAME_SIZE - 1 && *input; ++count) {
-#if defined(REGION_JP)
+#if defined(ROM_REGION_JP)
         unsigned character = static_cast<u8>(input[1]) | (static_cast<u8>(input[0]) << 8);
         input += 2;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(ROM_REGION_US) || defined(ROM_REGION_EU) || defined(ROM_REGION_DE)
         unsigned character = static_cast<u8>(*input++);
 #endif
         u8 index = 0;
@@ -165,7 +185,7 @@ void DecodeGameCubeLinkName(GameCubeLinkSaveData const *, char * output, u8 cons
         u8 value = input[i];
         if (!value)
             break;
-#if defined(REGION_JP)
+#if defined(ROM_REGION_JP)
 #ifdef BUGFIX
         // Wire indexes are one-based, including the final nonzero glyph.
         if (value > ARRAY_COUNT(gLinkCommunicationCharacterCodeTable) - 1)
@@ -177,7 +197,7 @@ void DecodeGameCubeLinkName(GameCubeLinkSaveData const *, char * output, u8 cons
         u16 code = gLinkCommunicationCharacterCodeTable[value - 1];
         *cursor++ = code >> 8;
         *cursor++ = code;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(ROM_REGION_US) || defined(ROM_REGION_EU) || defined(ROM_REGION_DE)
         if (static_cast<u32>(value - 1) >= ARRAY_COUNT(gLinkCommunicationCharacterCodeTable) - 1)
             break;
         *cursor++ = gLinkCommunicationCharacterCodeTable[value - 1];
@@ -192,24 +212,24 @@ extern "C" {
 // These are ASCII protocol identifiers, not display text.  They deliberately
 // use byte-wise constants instead of the regional charmap pipeline.
 LinkCommunicationGameCode const gLinkCommunicationGameCodeA4N = {
-#if defined(REGION_JP)
+#if defined(ROM_REGION_JP)
     (u32)'A' | ((u32)'4' << 8) | ((u32)'N' << 16) | ((u32)'J' << 24),
-#elif defined(REGION_EU)
+#elif defined(ROM_REGION_EU)
     (u32)'A' | ((u32)'4' << 8) | ((u32)'N' << 16) | ((u32)'P' << 24),
-#elif defined(REGION_DE)
+#elif defined(ROM_REGION_DE)
     (u32)'A' | ((u32)'4' << 8) | ((u32)'N' << 16) | ((u32)'D' << 24),
-#elif defined(REGION_US)
+#elif defined(ROM_REGION_US)
     (u32)'A' | ((u32)'4' << 8) | ((u32)'N' << 16) | ((u32)'E' << 24),
 #endif
     0x00000000,
 };
 
 LinkCommunicationGameCode const gLinkCommunicationGameCodeGYW = {
-#if defined(REGION_JP)
+#if defined(ROM_REGION_JP)
     (u32)'G' | ((u32)'Y' << 8) | ((u32)'W' << 16) | ((u32)'J' << 24),
-#elif defined(REGION_EU) || defined(REGION_DE)
+#elif defined(ROM_REGION_EU) || defined(ROM_REGION_DE)
     (u32)'G' | ((u32)'Y' << 8) | ((u32)'W' << 16) | ((u32)'P' << 24),
-#elif defined(REGION_US)
+#elif defined(ROM_REGION_US)
     (u32)'G' | ((u32)'Y' << 8) | ((u32)'W' << 16) | ((u32)'E' << 24),
 #endif
     0x00000000,

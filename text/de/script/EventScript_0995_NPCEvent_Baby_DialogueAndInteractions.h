@@ -4,7 +4,7 @@ const char gText_NPCEvent_Baby_DialogueAndInteractions_InfantFavorableGiftWithCh
 const char gText_NPCEvent_Baby_DialogueAndInteractions_InfantFavoriteGiftOrHighFriendshipRepeatResponse[] =
     "Hii...hii...hii.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Baby_DialogueAndInteractions_InfantMediumFriendshipRepeatOrYoungChildLikedGiftOrFavorableAnimalResponse[] =
 #else
 const char gText_NPCEvent_Baby_DialogueAndInteractions_Shared_InfantMediumFriendshipOrYoungChildFavoriteOrLikedResponse[] =
@@ -32,7 +32,7 @@ const char gText_NPCEvent_Baby_DialogueAndInteractions_InfantAccessoryOrCosmetic
 const char gText_NPCEvent_Baby_DialogueAndInteractions_InfantPerfumeResponse[] =
     "Hust...hust...{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildFavorableGiftWithChildNearbyResponse[] =
     "Daaa...daa....{Press}";
 
@@ -49,14 +49,14 @@ const char gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildNeutralGiftResp
 const char gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildDislikedGiftResponse[] =
     "Taiii---tai!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildHatedGiftResponse[] =
 #else
 const char gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildHatedGiftOrUnfavorableAnimalResponse[] =
 #endif
     "Neeeee...!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildFavorableAnimalResponse[] =
     "Daaa...daa....{Press}";
 
@@ -104,12 +104,12 @@ const char gText_NPCEvent_Baby_DialogueAndInteractions_MatureChildPerfumeRespons
 const char gText_NPCEvent_Baby_DialogueAndInteractions_InfantLowFriendshipFirstConversation[] =
     "Boo...baa....boo...{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_Baby_DialogueAndInteractions_InfantLowFriendshipRepeatConversation[] =
     "Bibaaa!{Press}";
 #endif
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_Baby_DialogueAndInteractions_InfantMediumFriendshipFirstConversation[] =
     "Da?...{Press}";
 #endif

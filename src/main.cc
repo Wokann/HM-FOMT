@@ -25,7 +25,7 @@ void AgbMain(void)
     ExchangeInterruptHandler(IRQ_INDEX_KEYPAD, HandleSoftResetKeyInterrupt);
     REG_KEYCNT = KEY_INTR_ENABLE | KEY_AND_INTR | A_BUTTON | B_BUTTON | SELECT_BUTTON | START_BUTTON;
     AcknowledgeAndEnableInterrupts(INTR_FLAG_KEYPAD);
-#if defined(REGION_EU) || defined(REGION_DE)
+#if defined(ROM_REGION_EU) || defined(ROM_REGION_DE)
     REG_SIOCNT = SIO_MULTI_MODE | SIO_INTR_ENABLE;
     REG_RCNT = 0;
 #endif

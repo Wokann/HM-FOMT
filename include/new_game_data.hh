@@ -5,9 +5,9 @@
 // A cell contains a JP glyph or an overseas character and its spacing byte.
 // Rows and pages are two views of the same serialized character table.
 #define NEW_GAME_NAME_ENTRY_PAGE_COUNT 3
-#if defined(REGION_DE)
+#if defined(LANGUAGE_DE)
 #define NEW_GAME_NAME_ENTRY_ROWS_PER_PAGE 7
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#else
 #define NEW_GAME_NAME_ENTRY_ROWS_PER_PAGE 6
 #endif
 #define NEW_GAME_NAME_ENTRY_ROW_COUNT (NEW_GAME_NAME_ENTRY_PAGE_COUNT * NEW_GAME_NAME_ENTRY_ROWS_PER_PAGE)

@@ -25,7 +25,7 @@ const char gText_TV_HarvestGoddessNumberGuessing_ChoiceHigher[] =
 const char gText_TV_HarvestGoddessNumberGuessing_ChoiceLower[] =
     "Smaller";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_TV_HarvestGoddessNumberGuessing_SubsequentComparisonPrompt[] =
     "Compared to {Var2}, it's";
 #endif
@@ -86,7 +86,7 @@ const char gText_TV_HarvestGoddessNumberGuessing_RewardPostponedInventoryFull[] 
     "your hands are full. {Press}\p"
     "Too bad, but you'll have to \r\n"
     "wait until next time....{Press}\p";
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_TV_HarvestGoddessNumberGuessing_SessionEndedAfterReward[] =
     "Bye now.\r\n"
     "{Press}";

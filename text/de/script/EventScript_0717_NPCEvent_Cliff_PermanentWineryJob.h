@@ -22,7 +22,7 @@ const char gText_NPCEvent_Cliff_PermanentWineryJob_CannotWorkWhileHoldingItem[] 
     "Mit etwas in der Hand \r\n"
     "kannst du nicht arbeiten.{Press}";
 
-#if defined(UNIFY_REGIONS)
+#if defined(I18N)
 const char gText_NPCEvent_Cliff_PermanentWineryJob_GoodLuckWithWineryWork[] =
     "Mach deine Arbeit gut!{Press}";
 #endif

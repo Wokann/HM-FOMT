@@ -19,14 +19,14 @@ const char gText_NPCEvent_Stu_DialogueAndGiftResponses_FavoriteGiftResponse[] =
     "Mensch!\r\n"
     "Danke!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Stu_DialogueAndGiftResponses_LikedGiftResponse[] =
 #else
 const char gText_NPCEvent_Stu_DialogueAndGiftResponses_LikedOrNeutralGiftResponse[] =
 #endif
     "Danke!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Stu_DialogueAndGiftResponses_NeutralGiftResponse[] =
     "Danke!{Press}";
 #endif
@@ -67,7 +67,7 @@ const char gText_NPCEvent_Stu_DialogueAndGiftResponses_CommentsOnBlueFeather[] =
     "in unserem Haus...{Press}\p"
     "Elli sagt, es gehörte Mama.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseMorningFriendship0To100FirstConversation[] =
 #else
 const char gText_NPCEvent_Stu_DialogueAndGiftResponses_Shared_EllenHouseMorningOrOutsideGreeting[] =
@@ -132,7 +132,7 @@ const char gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseAfternoonMonday
     "Ich habe keine Lust, den\r\n"
     "ganzen Tag Mama zu spielen!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseEveningOrNightFirstConversation[] =
     "Hi!{Press}";
 #endif

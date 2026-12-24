@@ -31,7 +31,7 @@ const char gText_FestivalEvent_MoonViewing_Choice_Yes[] =
 const char gText_FestivalEvent_MoonViewing_Choice_No[] =
     "Nein.";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_FestivalEvent_MoonViewing_Choice_KarenAgreesToWatchTogether[] =
 #else
 const char gText_FestivalEvent_MoonViewing_Choice_Shared_KarenAndPopuriAgreeToWatchTogether[] =
@@ -39,7 +39,7 @@ const char gText_FestivalEvent_MoonViewing_Choice_Shared_KarenAndPopuriAgreeToWa
     "Lass uns zusammensitzen,\r\n"
     "ja?{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_FestivalEvent_MoonViewing_Choice_PopuriAgreesToWatchTogether[] =
     "Lass uns zusammensitzen,\r\n"
     "ja?{Press}";
@@ -48,7 +48,7 @@ const char gText_FestivalEvent_MoonViewing_Choice_PopuriAgreesToWatchTogether[] 
 const char gText_FestivalEvent_MoonViewing_Choice_AnnOrMaryAgreesToWatchTogether[] =
     "Ok, schauen wir zusammen.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_FestivalEvent_MoonViewing_Choice_MaryAgreesToWatchTogether[] =
     "Ok, schauen wir zusammen.{Press}";
 #endif

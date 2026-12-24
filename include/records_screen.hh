@@ -243,13 +243,13 @@ struct OtherRecordsPage : RecordsScreenPage {
 #endif
         DAY_UNIT_WIDTH = 2,
         MINE_DEPTH_HEADING_WIDTH = 26,
-#ifdef UNIFY_REGIONS
+#ifdef I18N
         BELOW_GROUND_LABEL_WIDTH = 4,
         FLOOR_UNIT_WIDTH = 20,
-#elif defined(REGION_JP)
+#elif defined(LANGUAGE_JP)
         BELOW_GROUND_LABEL_WIDTH = 4,
         FLOOR_UNIT_WIDTH = 2,
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
         MINE_DEPTH_PADDING_WIDTH = 4,
         BELOW_GROUND_LABEL_WIDTH = 20,
 #endif
@@ -272,11 +272,11 @@ struct OtherRecordsPage : RecordsScreenPage {
         YEAR_UNIT_TILE = SHEEP_TILE + 2 * SHEEP_LABEL_WIDTH,
         MONTH_UNIT_TILE = YEAR_UNIT_TILE + 2 * YEAR_UNIT_WIDTH,
         DAY_UNIT_TILE = MONTH_UNIT_TILE + 2 * MONTH_UNIT_WIDTH,
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
         BELOW_GROUND_TILE = DAY_UNIT_TILE + 2 * DAY_UNIT_WIDTH,
         FLOOR_UNIT_TILE = BELOW_GROUND_TILE + 2 * BELOW_GROUND_LABEL_WIDTH,
         MOLE_COUNT_SUFFIX_TILE = FLOOR_UNIT_TILE + 2 * FLOOR_UNIT_WIDTH,
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
         MINE_DEPTH_PADDING_TILE = DAY_UNIT_TILE + 2 * DAY_UNIT_WIDTH,
         BELOW_GROUND_TILE = MINE_DEPTH_PADDING_TILE + 2 * MINE_DEPTH_PADDING_WIDTH,
         MOLE_COUNT_SUFFIX_TILE = BELOW_GROUND_TILE + 2 * BELOW_GROUND_LABEL_WIDTH,
@@ -336,10 +336,10 @@ struct OtherRecordsPage : RecordsScreenPage {
     UiTextTileBuffer<MONTH_UNIT_WIDTH> month_unit;
     UiTextTileBuffer<DAY_UNIT_WIDTH> day_unit;
     UiTextTileBuffer<MINE_DEPTH_HEADING_WIDTH> mine_depth_heading;
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
     UiTextTileBuffer<BELOW_GROUND_LABEL_WIDTH> below_ground_label;
     UiTextTileBuffer<FLOOR_UNIT_WIDTH> floor_unit;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     UiTextTileBuffer<MINE_DEPTH_PADDING_WIDTH> mine_depth_padding;
     UiTextTileBuffer<BELOW_GROUND_LABEL_WIDTH> below_ground_label;
 #endif
@@ -382,12 +382,12 @@ extern char const gText_Records_Name[];
 extern char const gText_Records_MaximumSize[];
 extern char const gText_Records_Results[];
 extern char const gText_Records_FishUnit[];
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 extern char const gText_Records_MoleCountSuffix[];
 #endif
 extern char const gText_Records_MeterUnit[];
 extern char const gText_Records_CentimeterUnit[];
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 extern char const gText_Records_Separator[];
 #endif
 extern char const gText_Records_Other[];

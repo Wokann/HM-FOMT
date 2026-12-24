@@ -614,9 +614,9 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                 if (VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                     ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpouseCosmeticGiftResponse);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                     ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpouseAccessoryOrCosmeticGiftResponse);
 #endif
                                 }
@@ -1022,7 +1022,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                                 ShowTalkHeartIndicator(ENTITY_POPURI);
-#if defined(REGION_DE)
+#if defined(LANGUAGE_DE)
 #ifndef BUGFIX
                                                 ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseNewbornStageFirstConversationUntranslatedEnglishLeadIn);
 #endif
@@ -1335,9 +1335,9 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_ANGRY);
                                                 ShowTalkHeartIndicator(ENTITY_POPURI);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                 ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseBelowGreenHeartFirstConversationAngrySilence);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                                 ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseBelowGreenHeartFirstConversationAngrySilence_2);
 #endif
                                             }
@@ -1462,11 +1462,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                 if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-#if defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
                                                     ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedGeneralGreetingFirstConversation);
-#elif defined(REGION_DE)
-                                                    ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedGeneralGreetingFirstConversation);
-#endif
                                                 }
                                                 else
                                                 {
@@ -1511,11 +1507,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                             if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-#if defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
                                                                 ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedFarmProgressFirstConversation);
-#elif defined(REGION_DE)
-                                                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedFarmProgressFirstConversation);
-#endif
                                                             }
                                                             else
                                                             {
@@ -1587,9 +1579,9 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                             if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                 ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedGeneralGreetingFirstConversation);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                                 ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedGeneralGreetingFirstConversation_2);
 #endif
                                             }
@@ -1621,9 +1613,9 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                     if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                         ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedFarmProgressFirstConversation);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                                         ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedFarmProgressFirstConversation_2);
 #endif
                                                     }

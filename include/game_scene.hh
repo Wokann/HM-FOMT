@@ -9,7 +9,7 @@ extern char const gText_AnimalMemorial_LineBreak[];
 extern char const gText_AnimalMemorial_Continue[];
 extern char const gText_AnimalMemorial_PageBreak[];
 extern char const gText_AnimalMemorial_Header[];
-#if !defined(BUGFIX) && (defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE))
+#if !defined(BUGFIX) && (defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE))
 extern char const gText_AnimalMemorial_FarmPrefix[];
 #endif
 extern char const gText_AnimalMemorial_FarmSuffix[];
@@ -18,7 +18,7 @@ extern char const gText_AnimalMemorial_NamesIntro[];
 extern char const gText_AnimalMemorial_PrayerIntro[];
 extern char const gText_AnimalMemorial_PrayerEnding[];
 extern char const gText_AnimalMemorial_PassedNaturalLife[];
-#if defined(REGION_DE) && !defined(BUGFIX)
+#if defined(LANGUAGE_DE) && !defined(BUGFIX)
 extern char const gText_AnimalMemorial_Header_2[];
 extern char const gText_AnimalMemorial_FarmPrefix_2[];
 #endif
@@ -40,7 +40,7 @@ struct GameSceneResumeRequest {
     enum Kind {
         NEW_GAME = 0,
         RESUME_FIELD = 1,
-#if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#if defined(ROM_REGION_US) || defined(ROM_REGION_EU) || defined(ROM_REGION_DE)
         DEFAULT_SCENE_ENTRY,
 #endif
         RESUME_DIARY_MENU,
@@ -130,7 +130,7 @@ enum RandomMealSlot {
 
 struct GameScene : AScene {
     GameScene(GameStateSaveImage * image, GameSceneResumeRequest const & request);
-#if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#if defined(ROM_REGION_US) || defined(ROM_REGION_EU) || defined(ROM_REGION_DE)
     explicit GameScene(GameStateSaveImage * image);
 #endif
     virtual ~GameScene();

@@ -12,7 +12,7 @@ const char gText_FamilyEvent_HarvestGoddess_EveningDateChoice_DateQuestion[] =
     "Do you know what day it \r\n"
     "is today? {Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FamilyEvent_HarvestGoddess_EveningDateChoice_ChoiceHarvestGoddessBirthday[] =
     "Your birthday";
 #endif
@@ -23,7 +23,7 @@ const char gText_FamilyEvent_HarvestGoddess_EveningDateChoice_ChoiceWeddingAnniv
 const char gText_FamilyEvent_HarvestGoddess_EveningDateChoice_ChoicePlayerBirthday[] =
     "My birthday";
 
-#if defined(UNIFY_REGIONS)
+#if defined(I18N)
 const char gText_FamilyEvent_HarvestGoddess_EveningDateChoice_ChoiceHarvestGoddessBirthday[] =
     "Your birthday";
 #endif

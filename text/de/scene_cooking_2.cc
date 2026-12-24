@@ -92,7 +92,7 @@ char const gText_Cooking_Recipe_MakeThis[] =
 char const gText_Cooking_Recipe_LeaveAsIs[] =
     "Rezept lassen wie gehabt.";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 char const gText_Cooking_Recipe_LeaveAsIs_2[] =
     "Rezept lassen wie gehabt.";
 #endif
@@ -125,7 +125,7 @@ char const gText_Cooking_Recipe_UseIngredients[] =
 char const gText_Cooking_Recipe_Empty[] =
     "";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 char const gText_Cooking_Recipe_StorageItems[] =
     "Dinge";
 
@@ -136,7 +136,7 @@ char const gText_Cooking_Recipe_StorageHeader[] =
     "KühlschrankDinge";
 #endif
 
-char const gText_Cooking_Recipe_SelectionNames[13][11] = {
+char const gText_Cooking_Recipe_SelectionNames[13][COOKING_SELECTION_NAME_WIDTH] = {
     "          ",
     "Messer    ",
     "Bratpfanne",

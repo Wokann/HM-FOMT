@@ -17,7 +17,7 @@ void InitializeJoyBusContext(JoyBusContext * context)
 
 void ResetJoyBusLinkRegisters(void)
 {
-#if defined(REGION_EU) || defined(REGION_DE)
+#if defined(ROM_REGION_EU) || defined(ROM_REGION_DE)
     REG_SIOCNT = SIO_MULTI_MODE | SIO_INTR_ENABLE;
     REG_RCNT = 0;
 #endif
@@ -188,7 +188,7 @@ void QueueJoyBusTransfer(void const * outgoing, u32 outgoing_size,
     gJoyBusContext->transferred_halfwords = 0;
 }
 
-#if defined(REGION_JP)
+#if defined(ROM_REGION_JP)
 
 void QueueJoyBusWordExchange(void)
 {
@@ -256,7 +256,7 @@ static u32 GetJoyBusTransferPercent(void)
     return gJoyBusContext->reported_halfwords * 100 / gJoyBusContext->total_halfwords;
 }
 
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(ROM_REGION_US) || defined(ROM_REGION_EU) || defined(ROM_REGION_DE)
 
 void QueueJoyBusWordExchange(void)
 {
@@ -566,7 +566,7 @@ void ResetJoyBusCommandResult(void)
     gJoyBusContext->result = JOY_BUS_RESULT_OK;
 }
 
-#if defined(REGION_JP)
+#if defined(ROM_REGION_JP)
 
 void InterruptJoyBusCommand(u32 result)
 {
@@ -575,7 +575,7 @@ void InterruptJoyBusCommand(u32 result)
     gJoyBusContext->handling_suspended = 0;
 }
 
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(ROM_REGION_US) || defined(ROM_REGION_EU) || defined(ROM_REGION_DE)
 
 void InterruptJoyBusCommand(u32 result)
 {
@@ -608,9 +608,9 @@ void ConfigureJoyBusRegisters(u32 reset_serial, u32 set_status_flags)
     u16 enabled = REG_IME;
     REG_IME = 0;
     if (reset_serial) {
-#if defined(REGION_JP) || defined(REGION_US)
+#if defined(ROM_REGION_JP) || defined(ROM_REGION_US)
         REG_RCNT = 0x8000;
-#elif defined(REGION_EU) || defined(REGION_DE)
+#elif defined(ROM_REGION_EU) || defined(ROM_REGION_DE)
         REG_SIOCNT = SIO_MULTI_MODE | SIO_INTR_ENABLE;
         REG_RCNT = 0;
 #endif

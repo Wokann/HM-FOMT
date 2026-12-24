@@ -195,7 +195,7 @@ const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_NorthSideTownGoingToInn[
     "besuchen. Er gibt\r\n"
     "gute Ratschläge.{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_SupermarketBackRoomAfterClosing_2[] =
     "Uff...Endlich ist der\r\n"
     "Tag vorbei! Aber morgen\r\n"

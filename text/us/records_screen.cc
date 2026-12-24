@@ -6,7 +6,7 @@ char const gText_Records_NumberShipped[] =
 char const gText_Records_ShippedCountSuffix[] =
     "  ";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 char const gText_Records_MoleCountSuffix[] =
     "  ";
 #endif
@@ -32,7 +32,7 @@ char const gText_Records_MeterUnit[] =
 char const gText_Records_CentimeterUnit[] =
     "cm  ";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 char const gText_Records_Separator[] =
     " ";
 #endif
@@ -98,7 +98,7 @@ char const gText_Records_MineDepth[] =
     "Lowest Level in Mine■■■";
 
 char const gText_Records_BelowGround[] =
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "";
 #else
     "    ";

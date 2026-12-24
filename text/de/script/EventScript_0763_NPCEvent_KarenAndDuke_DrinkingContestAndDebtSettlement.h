@@ -31,7 +31,7 @@ const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_KarenObj
     "Du kannst immer noch\r\n"
     "zusehen, wenn du willst.{Press}";
 
-#if defined(UNIFY_REGIONS)
+#if defined(I18N)
 const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_KarenStartsContestAfterRefusal[] =
     "Lass uns anfangen! {Press}";
 #else
@@ -39,7 +39,7 @@ const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_SharedKa
     "Lass uns anfangen! {Press}";
 #endif
 
-#if defined(UNIFY_REGIONS)
+#if defined(I18N)
 const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_DukeAcceptsContestAfterRefusal[] =
     "Los geht's!{Press}";
 #else
@@ -52,12 +52,12 @@ const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_KarenTha
     "auf dich zählen,\r\n"
     "{PlayerName}. Danke!{Press}";
 
-#if defined(UNIFY_REGIONS)
+#if defined(I18N)
 const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_KarenStartsContestAfterAcceptance[] =
     "Lass uns anfangen! {Press}";
 #endif
 
-#if defined(UNIFY_REGIONS)
+#if defined(I18N)
 const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_DukeAcceptsContestAfterAcceptance[] =
     "Los geht's!{Press}";
 #endif

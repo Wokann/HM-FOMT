@@ -29,11 +29,11 @@ void GiftWrappingSceneCore::DrawTools(u32 count)
         ToolStack stack = rucksack->GetToolAt(index);
         if (!stack.IsEmpty())
         {
-#if defined(REGION_EU) || defined(REGION_DE) || defined(BUGFIX)
+#if defined(ROM_REGION_EU) || defined(ROM_REGION_DE) || defined(BUGFIX)
             // Upgrade levels are stored by Farmer, not by the inventory slot.
             Tool base_tool = stack.GetTool();
             Tool tool = save->farmer.GetUpgradedTool(base_tool);
-#elif defined(REGION_JP) || defined(REGION_US)
+#elif defined(ROM_REGION_JP) || defined(ROM_REGION_US)
             Tool tool = stack.GetTool();
 #endif
             u16 icon = tool.GetIconId();
@@ -43,10 +43,10 @@ void GiftWrappingSceneCore::DrawTools(u32 count)
     }
     if (!held_tool->IsEmpty())
     {
-#if defined(REGION_EU) || defined(REGION_DE) || defined(BUGFIX)
+#if defined(ROM_REGION_EU) || defined(ROM_REGION_DE) || defined(BUGFIX)
         Tool base_tool = held_tool->GetTool();
         Tool tool = save->farmer.GetUpgradedTool(base_tool);
-#elif defined(REGION_JP) || defined(REGION_US)
+#elif defined(ROM_REGION_JP) || defined(ROM_REGION_US)
         Tool tool = held_tool->GetTool();
 #endif
         u16 icon = tool.GetIconId();

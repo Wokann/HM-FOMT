@@ -370,7 +370,7 @@ void InitializeHorseRacePrizeGraphics(HorseRaceMedalExchangeCore * core)
     OBJ_PLTT_BANKS[core->glyph_palette.GetIndex()][0] = RGB(0, 31, 0);
     OBJ_PLTT_BANKS[core->glyph_palette.GetIndex()][1] = RGB(0, 0, 0);
     OBJ_PLTT_BANKS[core->glyph_palette.GetIndex()][2] = RGB(24, 16, 16);
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     LoadHorseRaceGlyphs(core->glyph_tiles.GetTileIndex());
 #else
     UiSpriteGlyphBuffer glyph;
@@ -433,7 +433,7 @@ void BuildHorseRacePrizeGlyphs(HorseRaceMedalExchangeCore * core)
         AppendHorseRacePrizeNumber(core, 144, y, 3,
             gHorseRacePrizeCatalog[core->menu_prize_ids[row]].medal_cost, 4, HORSE_RACE_MEDAL_UNIT);
     }
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     for (i32 i = 0; i < HORSE_RACE_BALANCE_SPRITES; ++i)
         AppendHorseRacePrizeGlyph(core, HORSE_RACE_BALANCE_X + 16 * i, 4, HORSE_RACE_BALANCE_TITLE + i, 1);
 #else
@@ -554,17 +554,17 @@ void RenderHorseRacePrizeSprites(HorseRaceMedalExchangeCore * core)
     attributes.object_mode = ST_OAM_OBJ_NORMAL;
     attributes.mosaic = 1;
     attributes.color_mode = ST_OAM_4BPP;
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
     attributes.shape = ST_OAM_SQUARE;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     attributes.shape = ST_OAM_V_RECTANGLE;
 #endif
     attributes.affine_index_low = 0;
     attributes.horizontal_flip = 0;
     attributes.vertical_flip = 0;
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
     attributes.size = ST_OAM_SIZE_1;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     attributes.size = ST_OAM_SIZE_0;
 #endif
     attributes.palette_bank = static_cast<u16>(core->glyph_palette.GetIndex());

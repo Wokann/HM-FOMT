@@ -142,7 +142,7 @@ const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMarriedToMaryFirstCo
     "Mary's father alll the time. {Press}";
 #endif
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Gray_DialogueAndGiftResponses_MarriedToMaryTownRepeatBlacksmithCommitment[] =
 #else
 const char gText_NPCEvent_Gray_DialogueAndGiftResponses_SharedMarriedToMaryTownOrLibraryRepeatBlacksmithCommitment[] =
@@ -194,7 +194,7 @@ const char gText_NPCEvent_Gray_DialogueAndGiftResponses_LibraryMarriedToMaryFirs
     "from Mary's father \r\n"
     "all the time.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Gray_DialogueAndGiftResponses_MarriedToMaryLibraryRepeatBlacksmithCommitment[] =
     "I like books, too, but\r\n"
     "I'm never to give up \r\n"

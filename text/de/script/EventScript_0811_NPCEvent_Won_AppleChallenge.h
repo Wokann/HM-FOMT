@@ -38,7 +38,7 @@ const char gText_NPCEvent_Won_AppleChallenge_WonExpandsHMSGBName[] =
     "Magischer-Süßer-Guter-\r\n"
     "Galaktischer-Bombiger Apfel!{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_Won_AppleChallenge_ReactsToLongAppleName_2[] =
 #if defined(BUGFIX)
 // He is panting after the long name, not forgetting it.
@@ -59,7 +59,7 @@ const char gText_NPCEvent_Won_AppleChallenge_WonExpandsAEPFEName[] =
     "Himmlisch-Knackig-Ewig-\r\n"
     "Frischer-Geschmackvoller.{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_Won_AppleChallenge_ReactsToLongAppleName_3[] =
 #if defined(BUGFIX)
 // He is panting after the long name, not forgetting it.

@@ -114,7 +114,7 @@ make
 
 The default build produces the Japanese ROM, `fomt_jp.gba`.
 Select a version with `make jp`, `make us`, `make eu`, or `make de`.
-The `REGION` option still works, for example `make REGION=us`.
+You can also select the cartridge with `make ROM_REGION=us`.
 
 # Building guidance
 
@@ -133,19 +133,35 @@ A matching default build prints `fomt_jp.gba: OK`. You can also run
 Add `-j` to parallelize any build needed for the check, for example
 `make -j8 compare_us`.
 
+## Build modes and display languages
+
+Run these commands from the repository root with both optional switches
+commented out in [include/config.h](include/config.h).
+
+| Command | Output | Mode |
+| --- | --- | --- |
+| `make -j4` | `fomt_jp.gba` | Original Japanese build |
+| `make -j4 us` | `fomt_us.gba` | Original US build |
+| `make -j4 us BUGFIX=1` | `fomt_us_bugfix.gba` | [Bug fixes](BUGFIX.md) only |
+| `make -j4 us I18N=1` | `fomt_us_i18n.gba` | [Unified scripts](REGIONAL_DIFFERENCES.md#unify-regions-scripts) and fixes, US English |
+| `make -j4 us_jp` | `fomt_us_jp.gba` | US cartridge with Japanese text |
+
+A single target selects both the cartridge and its default language.
+A pair uses `<cartridge>_<language>` and enables `I18N`, even for `us_us`.
+The cartridge can be `jp`, `us`, `eu` or `de`. The [text guide](text/README.md)
+covers language files and artwork.
+
+`I18N=1` automatically enables `BUGFIX`. Both `make us I18N=1` and
+`make I18N=1 us` select the same build. Use uppercase variable names.
+Adding `BUGFIX=1` to `make us I18N=1` produces the same build.
+Command-line options select separate output directories. Editing the header
+alone keeps the original filenames. Only compare original builds.
+
 ## Clean build outputs
 
-`make clean` removes the selected version's ROM and build outputs.
-Use `make clean_jp`, `make clean_us`, `make clean_eu`, or `make clean_de`
-to select a version. Use `make clean_all` to also remove shared generated
-graphics and audio alongside all four versions' outputs.
-To clean and rebuild in order, run `make clean_us && make -j8 us`.
-
-## Optional bug fixes and regional unification
-
-For optional fixes, see [BUGFIX.md](BUGFIX.md). After changing the setting,
-clean the region you plan to rebuild, for example with `make clean_jp`. Use the
-normal build command without `compare` when `BUGFIX` or `UNIFY_REGIONS` is enabled.
-For optional [script unification](REGIONAL_DIFFERENCES.md#unify-regions-scripts),
-uncomment only `UNIFY_REGIONS` in [include/config.h](include/config.h); it automatically
-enables `BUGFIX`. Leave both user switches commented for the original matching build.
+Use `make clean_us` for the original US build, `make clean_us BUGFIX=1` for
+fixes only, `make clean_us I18N=1` for US English in unified mode, and
+`make clean_us DISPLAY_LANGUAGE=jp` for the `us_jp` pair.
+`make clean` defaults to JP. `make clean_all` without options cleans the four
+original builds and shared generated graphics and audio. Clean other variants
+separately.

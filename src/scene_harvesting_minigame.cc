@@ -19,7 +19,7 @@
 #include "decimal_text.hh"
 #include "hardware_dma_queue.hh"
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 #include FOMT_TEXT_INCLUDE(scene_harvesting_minigame_2.cc)
 #endif
 
@@ -651,7 +651,7 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
 
 extern "C" void ShowHarvestingMinigameTargetScore(HarvestSpriteHarvestingCore * core)
 {
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     char digits[3 * MENU_DIGIT_WIDTH + 1];
     char score_message[sizeof(gText_HarvestSpriteMiniGame_Harvest_ScorePrefix) - 1
         + 3 * MENU_DIGIT_WIDTH + sizeof(gText_HarvestSpriteMiniGame_Harvest_ScoreResultSuffix)];
@@ -663,7 +663,7 @@ extern "C" void ShowHarvestingMinigameTargetScore(HarvestSpriteHarvestingCore * 
 #else
     char digits[HARVESTING_TARGET_DIGIT_CAPACITY];
     char prefix_copy[HARVESTING_TARGET_PREFIX_CAPACITY];
-#if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#if defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     char lead_copy[HARVESTING_TARGET_LEAD_CAPACITY];
 #endif
     char suffix_copy[HARVESTING_TARGET_SUFFIX_CAPACITY];
@@ -675,7 +675,7 @@ extern "C" void ShowHarvestingMinigameTargetScore(HarvestSpriteHarvestingCore * 
     char * const prefix_copy_buffer = prefix_copy;
     char const * const & prefix = gText_HarvestSpriteMiniGame_Harvest_ScorePrefix;
     memcpy(prefix_copy_buffer, prefix, HARVESTING_TARGET_PREFIX_BYTES);
-#if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#if defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     char * const lead_copy_buffer = lead_copy;
     char const * lead = gText_HarvestSpriteMiniGame_Harvest_ScoreResultPrefix;
     memcpy(lead_copy_buffer, lead, HARVESTING_TARGET_LEAD_BYTES);
@@ -689,7 +689,7 @@ extern "C" void ShowHarvestingMinigameTargetScore(HarvestSpriteHarvestingCore * 
     AlignedChar const * const control = prefix;
     memcpy(score_message, control, HARVESTING_TARGET_PREFIX_BYTES);
     memcpy(score_message, control, HARVESTING_TARGET_PREFIX_BYTES);
-#if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#if defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     strcat(score_message, lead);
 #endif
     strcat(score_message, digits);
@@ -1286,7 +1286,7 @@ HarvestSpriteInstructionPortraitOrder const gHarvestingInstructionPortraitOrder 
     { 4, 0, 1, 6, 3, 2, 5 },
 };
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 #include FOMT_TEXT_INCLUDE(scene_harvesting_minigame_2.cc)
 #endif
 

@@ -19,7 +19,7 @@
 #include "hardware_context.hh"
 #include "thumb_register_scope.h"
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 #include FOMT_TEXT_INCLUDE(scene_watering_minigame_2.cc)
 #endif
 
@@ -1204,9 +1204,9 @@ extern "C" void RunWateringMinigameInstructions(HarvestSpriteWateringCore * core
 
 extern "C" void ShowWateringMinigameTargetScore(HarvestSpriteWateringCore * core)
 {
-#if defined(UNIFY_REGIONS) || (defined(BUGFIX) && defined(REGION_DE))
+#if defined(I18N) || (defined(BUGFIX) && defined(LANGUAGE_DE))
     char digits[3 * MENU_DIGIT_WIDTH + 1];
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     char message[sizeof(gText_HarvestSpriteMiniGame_Watering_ScorePrefix) - 1
         + 3 * MENU_DIGIT_WIDTH + sizeof(gText_HarvestSpriteMiniGame_Watering_ScoreResultSuffix)];
 #else
@@ -1221,7 +1221,7 @@ extern "C" void ShowWateringMinigameTargetScore(HarvestSpriteWateringCore * core
 #else
     char digits[WATERING_TARGET_DIGIT_CAPACITY];
     char prefix_copy[WATERING_TARGET_PREFIX_CAPACITY];
-#if defined(REGION_US) || defined(REGION_EU)
+#if defined(LANGUAGE_US) || defined(LANGUAGE_EU)
     char lead_copy[WATERING_TARGET_LEAD_CAPACITY];
 #endif
     char suffix_copy[WATERING_TARGET_SUFFIX_CAPACITY];
@@ -1230,7 +1230,7 @@ extern "C" void ShowWateringMinigameTargetScore(HarvestSpriteWateringCore * core
 
     FormatMenuDecimal(core->target_score, digits, 0);
 
-#if defined(REGION_JP) || defined(REGION_DE)
+#if defined(LANGUAGE_JP) || defined(LANGUAGE_DE)
     // The score follows the translated prefix directly in JP and DE.
     {
         // Form the stack-buffer arguments before loading the text symbols.
@@ -1248,7 +1248,7 @@ extern "C" void ShowWateringMinigameTargetScore(HarvestSpriteWateringCore * core
         strcat(buffer, digits);
         strcat(buffer, suffix);
     }
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
     // The original copies the six-byte command prefix through the library.
     memcpy(prefix_copy, gText_HarvestSpriteMiniGame_Watering_ScorePrefix, WATERING_TARGET_PREFIX_BYTES);
     memcpy(lead_copy, gText_HarvestSpriteMiniGame_Watering_ScoreResultPrefix, WATERING_TARGET_LEAD_BYTES);
@@ -2193,7 +2193,7 @@ HarvestSpriteInstructionPortraitOrder const gWateringInstructionPortraitOrder = 
     { 4, 0, 1, 6, 3, 2, 5 },
 };
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 #include FOMT_TEXT_INCLUDE(scene_watering_minigame_2.cc)
 #endif
 

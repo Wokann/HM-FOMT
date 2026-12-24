@@ -36,7 +36,7 @@ char const gText_ToolStatus_DescriptionQuoteClose[] =
 char const gText_ToolStatus_RemainingSquaresSuffix[] =
     " übrige Quadrate";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 char const gText_ToolStatus_RemainingSquaresPrefix[] =
     "";
 #endif

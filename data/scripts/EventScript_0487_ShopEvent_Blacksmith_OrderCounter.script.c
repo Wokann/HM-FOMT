@@ -124,9 +124,9 @@ void EventScript_0487_ShopEvent_Blacksmith_OrderCounter(void)
                         var_0 = BLACKSMITH_PRODUCT_CATEGORY_TOOL;
                         break;
                     case BLACKSMITH_ORDER_HAMMER_MYTHIC:
-#if defined(BUGFIX) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(BUGFIX) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                         SetTextVariableToString(TEXT_VARIABLE_1, gText_ShopEvent_Blacksmith_OrderCounter_MythicHammer);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                         SetTextVariableToString(TEXT_VARIABLE_1, gText_ShopEvent_Blacksmith_OrderCounter_MystrileHammer);
 #endif
                         var_1 = ITEM_TOOL_HAMMER_MYTHIC;
@@ -245,9 +245,9 @@ void EventScript_0487_ShopEvent_Blacksmith_OrderCounter(void)
                         switch (var_0)
                         {
                             case BLACKSMITH_PRODUCT_CATEGORY_TOOL:
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                                 ShowTalkMessage(gText_ShopEvent_Blacksmith_OrderCounter_CompletedToolOrAccessoryCollected);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                                 ShowTalkMessage(gText_ShopEvent_Blacksmith_OrderCounter_CompletedToolOrAccessoryCollected_2);
 #endif
                                 CloseTalkWindow();
@@ -258,9 +258,9 @@ void EventScript_0487_ShopEvent_Blacksmith_OrderCounter(void)
                                 }
                                 break;
                             case BLACKSMITH_PRODUCT_CATEGORY_ACCESSORY:
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                                 ShowTalkMessage(gText_ShopEvent_Blacksmith_OrderCounter_CompletedToolOrAccessoryCollected);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                                 ShowTalkMessage(gText_ShopEvent_Blacksmith_OrderCounter_CompletedToolOrAccessoryCollected_2);
 #endif
                                 break;
@@ -281,9 +281,9 @@ void EventScript_0487_ShopEvent_Blacksmith_OrderCounter(void)
                                 ShowTalkMessage(gText_ShopEvent_Blacksmith_OrderCounter_CompletedAccessoryScheduledForDeliveryBecauseRucksackFull);
                                 break;
                             case BLACKSMITH_PRODUCT_CATEGORY_MAKER:
-#if defined(BUGFIX) || defined(REGION_JP)
+#if defined(BUGFIX) || defined(LANGUAGE_JP)
                                 ShowTalkMessage(gText_ShopEvent_Blacksmith_OrderCounter_CompletedMakerReady);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                 ShowTalkMessage(gText_ShopEvent_Blacksmith_OrderCounter_GrayWillDeliverCompletedMaker);
 #endif
                                 SetTalkPortrait(TALK_PORTRAIT_SAIBARA_HAPPY);
@@ -321,9 +321,9 @@ void EventScript_0487_ShopEvent_Blacksmith_OrderCounter(void)
         else
         {
             OpenTalkWindow();
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_DE)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_DE)
             ShowTalkMessage(gText_ShopEvent_Blacksmith_OrderCounter_Counter);
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
             ShowTalkMessage(gText_ShopEvent_Blacksmith_OrderCounter_Counter_2);
 #endif
         }
@@ -331,9 +331,9 @@ void EventScript_0487_ShopEvent_Blacksmith_OrderCounter(void)
     else
     {
         OpenTalkWindow();
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_DE)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_DE)
         ShowTalkMessage(gText_ShopEvent_Blacksmith_OrderCounter_Counter);
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
         ShowTalkMessage(gText_ShopEvent_Blacksmith_OrderCounter_Counter_2);
 #endif
     }

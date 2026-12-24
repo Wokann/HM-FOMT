@@ -67,7 +67,7 @@ char const gText_LinkCommunication_ExchangeRestriction[] =
 char const gText_LinkCommunication_ActionQuestion[] =
     "Kommunikation starten?";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 char const gText_LinkCommunication_Yes_2[] =
 // Use the existing German Ja/Nein choice wording.
 #ifdef BUGFIX
@@ -77,7 +77,7 @@ char const gText_LinkCommunication_Yes_2[] =
 #endif
 #endif
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 char const gText_LinkCommunication_No_2[] =
 // Use the existing German Ja/Nein choice wording.
 #ifdef BUGFIX

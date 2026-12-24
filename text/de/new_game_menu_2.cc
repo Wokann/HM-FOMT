@@ -56,7 +56,7 @@ extern char const gText_NewGameSave_LoadFailed[] =
 extern char const gText_NewGameSave_LoadPrompt[] =
     "Laden?";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 extern char const gText_NewGameMenu_Yes_2[] =
     "Ja";
 

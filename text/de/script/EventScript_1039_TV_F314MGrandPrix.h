@@ -661,7 +661,7 @@ const char gText_TV_F314MGrandPrix_Race05_ResultsPart01[] =
     "würden. Diesen Rat schlug \r\n"
     "Daisy natürlich in den \r\n"
     "Wind und nahm wie vorgesehen\r\n"
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "am Rennen teil. Dann, in der\r\n"
 #else
     "am Rennen teil. Dann, in der \r\n"
@@ -1297,7 +1297,7 @@ const char gText_TV_F314MGrandPrix_Race09_ResultsPart01[] =
     "              \r\n"
 #endif
     "Hier die drei besten\r\n"
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "Teilnehmer. Wir\r\n"
     "veröffentlichen die\r\n"
 #else
@@ -1306,7 +1306,7 @@ const char gText_TV_F314MGrandPrix_Race09_ResultsPart01[] =
 #endif
     "vollständigen Ergebnisse\r\n"
     "morgen.\r\n"
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "\r\n"
 #else
     "              \r\n"
@@ -1325,7 +1325,7 @@ const char gText_TV_F314MGrandPrix_Race09_ResultsPart01[] =
 const char gText_TV_F314MGrandPrix_Race09_ResultsPart02[] =
     "Die Ergebnisse des 9.\r\n"
     "F-3.14 MGP Rennens sind:\r\n"
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "\r\n"
     "\r\n"
 #else
@@ -1436,7 +1436,7 @@ const char gText_TV_F314MGrandPrix_Race10_PreviewPart02[] =
     "Ich habe sie nie etwas\r\n"
     "beschwören sehen, also\r\n"
     "weiß ich nicht genau, was\r\n"
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "das bedeuten soll.  \r\n"
 #else
     "das bedeuten soll.           \r\n"
@@ -1474,7 +1474,7 @@ const char gText_TV_F314MGrandPrix_Race10_PreviewPart02[] =
     "Der letzte Wettkampf findet\r\n"
     "morgen statt.{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_TV_F314MGrandPrix_Race20_ResultsPart01[] =
     "Die Ergebnisse des letzten\r\n"
     "F-3.14 MGP Rennens sind:\r\n"
@@ -1544,7 +1544,7 @@ const char gText_TV_F314MGrandPrix_Race10_ResultsPart01[] =
 const char gText_TV_F314MGrandPrix_Race10_ResultsPart02[] =
     "Die Ergebnisse des letzten\r\n"
     "F-3.14 MGP Rennens sind:\r\n"
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "\r\n"
     "\r\n"
 #else
@@ -1602,7 +1602,7 @@ const char gText_TV_F314MGrandPrix_Race10_ResultsPart02[] =
 #endif
     "Und das sind sie.{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_TV_F314MGrandPrix_Race21_PreviewPart01[] =
     "Teilnehmer im F-3.14 MGP\r\n"
     "sind die Folgenden:\r\n"
@@ -1775,7 +1775,7 @@ const char gText_TV_F314MGrandPrix_Race11_ResultsPart01[] =
     "              \r\n"
 #endif
     "Hier die drei besten\r\n"
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "Teilnehmer. Wir\r\n"
     "veröffentlichen die\r\n"
 #else
@@ -1797,7 +1797,7 @@ const char gText_TV_F314MGrandPrix_Race11_ResultsPart01[] =
     "3. Platz:  Cosmos{Press}";
 #endif
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_TV_F314MGrandPrix_Race21_ResultsPart02[] =
     "Die Ergebnisse des 1.\r\n"
     "F-3.14 MGP Rennens sind:\r\n"
@@ -1893,7 +1893,7 @@ const char gText_TV_F314MGrandPrix_Race12_PreviewPart01[] =
     "Der zweite Wettkampf findet\r\n"
     "übermorgen statt.{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_TV_F314MGrandPrix_Race22_PreviewPart02_2[] =
     "Teilnehmer im F-3.14 MGP\r\n"
     "sind die Folgenden:\r\n"
@@ -1934,7 +1934,7 @@ const char gText_TV_F314MGrandPrix_Race22_PreviewPart02_2[] =
     "morgen statt.{Press}";
 #endif
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_TV_F314MGrandPrix_Race22_ResultsPart01[] =
     "Die Ergebnisse des 2.\r\n"
     "F-3.14 MGP Rennens sind:\r\n"
@@ -2011,7 +2011,7 @@ const char gText_TV_F314MGrandPrix_Race12_ResultsPart01[] =
 const char gText_TV_F314MGrandPrix_Race12_ResultsPart02[] =
     "Die Ergebnisse des 2.\r\n"
     "F-3.14 MGP Rennens sind:\r\n"
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "\r\n"
     "\r\n"
 #else
@@ -2066,7 +2066,7 @@ const char gText_TV_F314MGrandPrix_Race12_ResultsPart02[] =
 #endif
     "Und das sind sie.{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_TV_F314MGrandPrix_Race22_ResultsPart02_2[] =
     "Die Ergebnisse des 2.\r\n"
     "F-3.14 MGP Rennens sind:\r\n"
@@ -2095,7 +2095,7 @@ const char gText_TV_F314MGrandPrix_Race22_ResultsPart02_2[] =
     "Und das sind sie.{Press}";
 #endif
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_TV_F314MGrandPrix_Race23_PreviewPart02[] =
     "Teilnehmer im F-3.14 MGP\r\n"
     "sind die Folgenden:\r\n"
@@ -2135,7 +2135,7 @@ const char gText_TV_F314MGrandPrix_Race23_PreviewPart02[] =
     "morgen statt.{Press}";
 #endif
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_TV_F314MGrandPrix_Race23_ResultsPart01[] =
     "Die Ergebnisse des 3.\r\n"
     "F-3.14 MGP Rennens sind:\r\n"
@@ -2257,7 +2257,7 @@ const char gText_TV_F314MGrandPrix_Race13_ResultsPart01[] =
 const char gText_TV_F314MGrandPrix_Race13_ResultsPart02[] =
     "Die Ergebnisse des 3.\r\n"
     "F-3.14 MGP Rennens sind:\r\n"
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "\r\n"
     "\r\n"
 #else
@@ -2351,7 +2351,7 @@ const char gText_TV_F314MGrandPrix_Race14_PreviewPart01[] =
     "Der vierte Wettkampf findet\r\n"
     "übermorgen statt.{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_TV_F314MGrandPrix_Race24_ResultsPart01[] =
     "Die Ergebnisse des 4.\r\n"
     "F-3.14 MGP Rennens sind:\r\n"
@@ -2430,7 +2430,7 @@ const char gText_TV_F314MGrandPrix_Race14_ResultsPart02[] =
     "Die Ergebnisse des 3.\r\n"
 #endif
     "F-3.14 MGP Rennens sind:\r\n"
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "\r\n"
     "\r\n"
 #else
@@ -2486,7 +2486,7 @@ const char gText_TV_F314MGrandPrix_Race14_ResultsPart02[] =
 #endif
     "Und das sind sie.{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_TV_F314MGrandPrix_Race25_PreviewPart01_2[] =
     "Teilnehmer im F-3.14 MGP\r\n"
     "sind die Folgenden:\r\n"
@@ -2527,7 +2527,7 @@ const char gText_TV_F314MGrandPrix_Race25_PreviewPart01_2[] =
     "übermorgen statt.{Press}";
 #endif
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_TV_F314MGrandPrix_Race25_PreviewPart02[] =
     "Teilnehmer im F-3.14 MGP\r\n"
     "sind die Folgenden:\r\n"
@@ -2541,7 +2541,7 @@ const char gText_TV_F314MGrandPrix_Race25_PreviewPart02[] =
     "Ich habe sie nie etwas\r\n"
     "beschwören sehen, also\r\n"
     "weiß ich nicht genau, was\r\n"
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "das bedeuten soll.\r\n"
 #else
     "das bedeuten soll.           \r\n"
@@ -2626,7 +2626,7 @@ const char gText_TV_F314MGrandPrix_Race15_ResultsPart01[] =
     "              \r\n"
 #endif
     "Hier die drei besten\r\n"
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "Teilnehmer. Wir\r\n"
     "veröffentlichen die\r\n"
 #else
@@ -2635,7 +2635,7 @@ const char gText_TV_F314MGrandPrix_Race15_ResultsPart01[] =
 #endif
     "vollständigen Ergebnisse\r\n"
     "morgen.\r\n"
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "\r\n"
 #else
     "              \r\n"
@@ -2654,7 +2654,7 @@ const char gText_TV_F314MGrandPrix_Race15_ResultsPart01[] =
 const char gText_TV_F314MGrandPrix_Race15_ResultsPart02[] =
     "Die Ergebnisse des 5.\r\n"
     "F-3.14 MGP Rennens sind:\r\n"
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "\r\n"
     "\r\n"
 #else
@@ -2716,7 +2716,7 @@ const char gText_TV_F314MGrandPrix_Race15_ResultsPart02[] =
 #endif
     "Und das sind sie.{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_TV_F314MGrandPrix_Race26_PreviewPart01[] =
     "Teilnehmer im F-3.14 MGP\r\n"
     "sind die Folgenden:\r\n"
@@ -2876,7 +2876,7 @@ const char gText_TV_F314MGrandPrix_Race16_ResultsPart01[] =
     "              \r\n"
 #endif
     "Hier die drei besten\r\n"
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "Teilnehmer. Wir\r\n"
     "veröffentlichen die\r\n"
 #else
@@ -2885,7 +2885,7 @@ const char gText_TV_F314MGrandPrix_Race16_ResultsPart01[] =
 #endif
     "vollständigen Ergebnisse\r\n"
     "morgen.\r\n"
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "\r\n"
 #else
     "              \r\n"
@@ -2904,7 +2904,7 @@ const char gText_TV_F314MGrandPrix_Race16_ResultsPart01[] =
 const char gText_TV_F314MGrandPrix_Race16_ResultsPart02[] =
     "Die Ergebnisse des 6.\r\n"
     "F-3.14 MGP Rennens sind:\r\n"
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "\r\n"
     "\r\n"
 #else
@@ -2963,7 +2963,7 @@ const char gText_TV_F314MGrandPrix_Race16_ResultsPart02[] =
 #endif
     "Und das sind sie.{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_TV_F314MGrandPrix_Race27_PreviewPart02_2[] =
     "Teilnehmer im F-3.14 MGP\r\n"
     "sind die Folgenden:\r\n"
@@ -3054,7 +3054,7 @@ const char gText_TV_F314MGrandPrix_Race17_ResultsPart01[] =
     "              \r\n"
 #endif
     "Hier die drei besten\r\n"
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "Teilnehmer. Wir\r\n"
     "veröffentlichen die\r\n"
 #else
@@ -3063,7 +3063,7 @@ const char gText_TV_F314MGrandPrix_Race17_ResultsPart01[] =
 #endif
     "vollständigen Ergebnisse\r\n"
     "morgen.\r\n"
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "\r\n"
 #else
     "              \r\n"
@@ -3086,7 +3086,7 @@ const char gText_TV_F314MGrandPrix_Race17_ResultsPart02[] =
     "Die Ergebnisse des\r\n"
 #endif
     "F-3.14 MGP Rennens sind:\r\n"
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "\r\n"
     "\r\n"
 #else
@@ -3158,7 +3158,7 @@ const char gText_TV_F314MGrandPrix_Race18_PreviewPart01[] =
     "Ich habe sie nie etwas\r\n"
     "beschwören sehen, also\r\n"
     "weiß ich nicht genau, was\r\n"
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "das bedeuten soll.\r\n"
 #else
     "das bedeuten soll.           \r\n"
@@ -3185,7 +3185,7 @@ const char gText_TV_F314MGrandPrix_Race18_PreviewPart01[] =
     "Der achte Wettkampf findet\r\n"
     "übermorgen statt.{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_TV_F314MGrandPrix_Race28_PreviewPart02[] =
     "Teilnehmer im F-3.14 MGP\r\n"
     "sind die Folgenden:\r\n"
@@ -3320,7 +3320,7 @@ const char gText_TV_F314MGrandPrix_Race18_ResultsPart01[] =
     "              \r\n"
 #endif
     "Hier die drei besten\r\n"
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "Teilnehmer. Wir\r\n"
     "veröffentlichen die\r\n"
 #else
@@ -3329,7 +3329,7 @@ const char gText_TV_F314MGrandPrix_Race18_ResultsPart01[] =
 #endif
     "vollständigen Ergebnisse\r\n"
     "morgen.\r\n"
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "\r\n"
 #else
     "              \r\n"
@@ -3351,7 +3351,7 @@ const char gText_TV_F314MGrandPrix_Race18_ResultsPart02[] =
     "Die Ergebnisse des 8.\r\n"
 #endif
     "F-3.14 MGP Rennens sind:\r\n"
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "\r\n"
     "\r\n"
 #else
@@ -3564,7 +3564,7 @@ const char gText_TV_F314MGrandPrix_Race20_PreviewPart02[] =
     "Der letzte Wettkampf findet\r\n"
     "morgen statt.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_TV_F314MGrandPrix_Race20_ResultsPart01[] =
     "Die Ergebnisse des letzten\r\n"
     "F-3.14 MGP Rennens sind:\r\n"
@@ -3638,7 +3638,7 @@ const char gText_TV_F314MGrandPrix_Race20_ResultsPart02[] =
     "              \r\n"
     "Und das sind sie.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_TV_F314MGrandPrix_Race21_PreviewPart01[] =
     "Teilnehmer im F-3.14 MGP\r\n"
     "sind die Folgenden:\r\n"
@@ -3720,7 +3720,7 @@ const char gText_TV_F314MGrandPrix_Race21_ResultsPart01[] =
     "2. Platz:    Daisy\r\n"
     "3. Platz:  Cosmos{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_TV_F314MGrandPrix_Race21_ResultsPart02[] =
     "Die Ergebnisse des 1.\r\n"
     "F-3.14 MGP Rennens sind:\r\n"
@@ -3780,7 +3780,7 @@ const char gText_TV_F314MGrandPrix_Race22_PreviewPart02[] =
     "              \r\n"
     "              \r\n"
     "Als Schüler hat Lilac\r\n"
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "noch keine magischen Kräfte.\r\n"
 #else
     "noch keine magischen Kräfte. \r\n"
@@ -3793,7 +3793,7 @@ const char gText_TV_F314MGrandPrix_Race22_PreviewPart02[] =
     "Der zweite Wettkampf findet\r\n"
     "morgen statt.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_TV_F314MGrandPrix_Race22_ResultsPart01[] =
     "Die Ergebnisse des 2.\r\n"
     "F-3.14 MGP Rennens sind:\r\n"
@@ -3874,7 +3874,7 @@ const char gText_TV_F314MGrandPrix_Race23_PreviewPart01[] =
     "Ich habe sie nie etwas\r\n"
     "beschwören sehen, also\r\n"
     "weiß ich nicht genau, was\r\n"
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "das bedeuten soll.\r\n"
 #else
     "das bedeuten soll.         \r\n"
@@ -3912,7 +3912,7 @@ const char gText_TV_F314MGrandPrix_Race23_PreviewPart01[] =
     "Der dritte Wettkampf findet\r\n"
     "übermorgen statt.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_TV_F314MGrandPrix_Race23_PreviewPart02[] =
     "Teilnehmer im F-3.14 MGP\r\n"
     "sind die Folgenden:\r\n"
@@ -3952,7 +3952,7 @@ const char gText_TV_F314MGrandPrix_Race23_PreviewPart02[] =
     "morgen statt.{Press}";
 #endif
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_TV_F314MGrandPrix_Race23_ResultsPart01[] =
     "Die Ergebnisse des 3.\r\n"
     "F-3.14 MGP Rennens sind:\r\n"
@@ -4022,7 +4022,7 @@ const char gText_TV_F314MGrandPrix_Race23_ResultsPart02[] =
     "              \r\n"
     "Und das sind sie.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_TV_F314MGrandPrix_Race24_ResultsPart01[] =
     "Die Ergebnisse des 4.\r\n"
     "F-3.14 MGP Rennens sind:\r\n"
@@ -4128,7 +4128,7 @@ const char gText_TV_F314MGrandPrix_Race25_PreviewPart01[] =
     "Der fünfte Wettkampf findet\r\n"
     "übermorgen statt.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_TV_F314MGrandPrix_Race25_PreviewPart02[] =
     "Teilnehmer im F-3.14 MGP\r\n"
     "sind die Folgenden:\r\n"
@@ -4249,7 +4249,7 @@ const char gText_TV_F314MGrandPrix_Race25_ResultsPart02[] =
     "              \r\n"
     "Und das sind sie.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_TV_F314MGrandPrix_Race26_PreviewPart01[] =
     "Teilnehmer im F-3.14 MGP\r\n"
     "sind die Folgenden:\r\n"
@@ -4453,7 +4453,7 @@ const char gText_TV_F314MGrandPrix_Race27_ResultsPart01[] =
     "2. Platz:       Licorice\r\n"
     "3. Platz:       Lupinus{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_TV_F314MGrandPrix_Race18_PreviewPart01_2[] =
     "Teilnehmer im F-3.14 MGP\r\n"
     "sind die Folgenden:\r\n"
@@ -4521,7 +4521,7 @@ const char gText_TV_F314MGrandPrix_Race27_ResultsPart02[] =
     "Und das sind sie.{Press}";
 #endif
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_TV_F314MGrandPrix_Race28_PreviewPart02[] =
     "Teilnehmer im F-3.14 MGP\r\n"
     "sind die Folgenden:\r\n"
@@ -4651,7 +4651,7 @@ const char gText_TV_F314MGrandPrix_Race28_ResultsPart02[] =
     "              \r\n"
     "Und das sind sie.{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_TV_F314MGrandPrix_Race09_PreviewPart02_2[] =
     "Teilnehmer im F-3.14 MGP\r\n"
     "sind die Folgenden:\r\n"

@@ -21,7 +21,7 @@ char const gText_Records_Results[] =
 char const gText_Records_FishUnit[] =
     "匹";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 char const gText_Records_MoleCountSuffix[] =
     "匹";
 #endif
@@ -32,7 +32,7 @@ char const gText_Records_MeterUnit[] =
 char const gText_Records_CentimeterUnit[] =
     "ｃｍ";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 char const gText_Records_Separator[] =
     " ";
 #endif

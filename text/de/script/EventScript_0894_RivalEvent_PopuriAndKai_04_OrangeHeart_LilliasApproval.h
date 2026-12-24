@@ -53,7 +53,7 @@ const char gText_RivalEvent_PopuriAndKai_04_OrangeHeart_LilliasApproval_LilliaRe
     "Kai, du musst Popuri \r\n"
     "glücklich machen-sonst-{Press}";
 
-#if defined(UNIFY_REGIONS)
+#if defined(I18N)
 const char gText_RivalEvent_PopuriAndKai_04_OrangeHeart_LilliasApproval_PopuriReactsToLilliasMarriageCondition[] =
     "Mama!...{Press}";
 #else
@@ -65,7 +65,7 @@ const char gText_RivalEvent_PopuriAndKai_04_OrangeHeart_LilliasApproval_KaiIsSur
     "Was... Was soll\r\n"
     "das auf einmal?{Press}";
 
-#if defined(UNIFY_REGIONS)
+#if defined(I18N)
 const char gText_RivalEvent_PopuriAndKai_04_OrangeHeart_LilliasApproval_RickReactsToLilliasMarriageCondition[] =
     "Mama!...{Press}";
 #endif

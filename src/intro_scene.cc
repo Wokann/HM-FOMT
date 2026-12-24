@@ -685,7 +685,7 @@ void InitializeIntroSceneSequenceResources(IntroSceneCore * core)
     core->resource9_tile_index = group.tiles.GetByteCount() / TILE_SIZE_4BPP;
     core->resources[INTRO_RESOURCE_LOGO].x = TITLE_CENTER_X * 65536;
     core->resources[INTRO_RESOURCE_LOGO].y = TITLE_LOGO_START_Y * 65536;
-#if TITLE_HAS_SUBTITLE || !defined(UNIFY_REGIONS)
+#if TITLE_HAS_SUBTITLE || !defined(I18N)
     group = core->resources[INTRO_RESOURCE_SUBTITLE].handle.GetGroupData();
     CopyHardwareDma3(group.tiles.GetData(),
         OBJ_VRAM_TILES[core->resource9_tile_index],
@@ -901,7 +901,7 @@ void RenderIntroSceneFrame(IntroSceneCore * core)
         sprites[1].words.affine_coefficient = matrix.pb;
         sprites[2].words.affine_coefficient = matrix.pc;
         sprites[3].words.affine_coefficient = matrix.pd;
-#if TITLE_HAS_SUBTITLE || !defined(UNIFY_REGIONS)
+#if TITLE_HAS_SUBTITLE || !defined(I18N)
         group = core->resources[INTRO_RESOURCE_SUBTITLE].handle.GetGroupData();
         parameters.x = GetIntroScenePixelX(core->resources[INTRO_RESOURCE_SUBTITLE]);
         parameters.y = GetIntroScenePixelY(core->resources[INTRO_RESOURCE_SUBTITLE]);

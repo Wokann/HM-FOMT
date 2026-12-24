@@ -18,7 +18,7 @@
 #include "hardware_dma_queue.hh"
 #include "hardware_dma.hh"
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 #include FOMT_TEXT_INCLUDE(scene_animal_care_minigame_2.cc)
 #endif
 
@@ -1206,7 +1206,7 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
 
 extern "C" void ShowAnimalCareMinigameTargetScore(HarvestSpriteAnimalCareCore * core)
 {
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     char digits[3 * MENU_DIGIT_WIDTH + 1];
     char score_message[sizeof(gText_HarvestSpriteMiniGame_AnimalHusbandry_ScorePrefix) - 1
         + 3 * MENU_DIGIT_WIDTH + sizeof(gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreResultSuffix)];
@@ -1218,7 +1218,7 @@ extern "C" void ShowAnimalCareMinigameTargetScore(HarvestSpriteAnimalCareCore * 
 #else
     char digits[ANIMAL_CARE_TARGET_DIGIT_CAPACITY];
     char prefix_copy[ANIMAL_CARE_TARGET_PREFIX_CAPACITY];
-#if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#if defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     char lead_copy[ANIMAL_CARE_TARGET_LEAD_CAPACITY];
 #endif
     char suffix_copy[ANIMAL_CARE_TARGET_SUFFIX_CAPACITY];
@@ -1230,7 +1230,7 @@ extern "C" void ShowAnimalCareMinigameTargetScore(HarvestSpriteAnimalCareCore * 
     char * const prefix_copy_buffer = prefix_copy;
     char const * const & prefix = gText_HarvestSpriteMiniGame_AnimalHusbandry_ScorePrefix;
     memcpy(prefix_copy_buffer, prefix, ANIMAL_CARE_TARGET_PREFIX_BYTES);
-#if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#if defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     char * const lead_copy_buffer = lead_copy;
     char const * lead = gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreResultPrefix;
     memcpy(lead_copy_buffer, lead, ANIMAL_CARE_TARGET_LEAD_BYTES);
@@ -1244,7 +1244,7 @@ extern "C" void ShowAnimalCareMinigameTargetScore(HarvestSpriteAnimalCareCore * 
     AlignedChar const * const control = prefix;
     memcpy(score_message, control, ANIMAL_CARE_TARGET_PREFIX_BYTES);
     memcpy(score_message, control, ANIMAL_CARE_TARGET_PREFIX_BYTES);
-#if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#if defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     strcat(score_message, lead);
 #endif
     strcat(score_message, digits);
@@ -2009,7 +2009,7 @@ i32 const gAnimalCareTutorialFeedingOrder[ANIMAL_CARE_SLOT_COUNT] = {
     4, 0, 2, 1, 3,
 };
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 #include FOMT_TEXT_INCLUDE(scene_animal_care_minigame_2.cc)
 #endif
 

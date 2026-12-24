@@ -144,13 +144,13 @@ const char gText_NPCEvent_Harris_DialogueAndGiftResponses_GotzHouseFriendship0To
     "And, on Saturdays, \r\n"
     "Gotz comes to my house.{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_Harris_DialogueAndGiftResponses_SharedOutdoorBefore18SunnyOrGotzHouseFriendshipAbove100FirstConversation_2[] =
     "Is there trouble anywhere!?\r\n"
     "Ha! Of course there isn't!{Press}";
 #endif
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorAfter18RepeatConversation_2[] =
 // Replace the untranslated line-break marker with the actual CR/LF control.
 #ifdef BUGFIX

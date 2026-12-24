@@ -230,7 +230,7 @@ void YodelRanchShopSceneCore::UpdateDescription(u32 selection)
                 if (value < 10)
                     animal_descriptions[index].text += gText_LivestockShop_StatusSpacer;
                 FormatMenuDecimal(value, number, 0);
-#if defined(UNIFY_REGIONS) || (defined(BUGFIX) && !defined(REGION_JP))
+#if defined(I18N) || (defined(BUGFIX) && !defined(LANGUAGE_JP))
                 char const * const age_unit = (value == 1
                     ? gText_LivestockShop_AgeSingular : gText_LivestockShop_Age);
 #else
@@ -256,9 +256,9 @@ void YodelRanchShopSceneCore::UpdateDescription(u32 selection)
             }
             else {
                 Sheep * animal = save->farm.barn.GetSheep(animals[selected_row].animal_index);
-#if defined(BUGFIX) || defined(REGION_JP)
+#if defined(BUGFIX) || defined(LANGUAGE_JP)
                 char const * const sick_label = gText_LivestockShop_StatusSick;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                 char const * const sick_label = gText_LivestockShop_SecondaryStatusSick;
 #endif
                 if (animal->IsSick())
@@ -271,10 +271,10 @@ void YodelRanchShopSceneCore::UpdateDescription(u32 selection)
                 if (value < 10)
                     animal_descriptions[index].text += gText_LivestockShop_StatusSpacer;
                 FormatMenuDecimal(value, number, 0);
-#if defined(UNIFY_REGIONS) || (defined(BUGFIX) && !defined(REGION_JP))
+#if defined(I18N) || (defined(BUGFIX) && !defined(LANGUAGE_JP))
                 char const * const age_unit = (value == 1
                     ? gText_LivestockShop_AgeSingular : gText_LivestockShop_Age);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                 char const * const age_unit = gText_LivestockShop_SecondaryAge;
 #else
                 char const * const age_unit = gText_LivestockShop_Age;
@@ -315,11 +315,11 @@ u32 YodelRanchShopSceneCore::GetAnimalSalePrice(u32 index, u32 species) const
         case Livestock::PRODUCT_RANK_S: price = 3000; break;
         case Livestock::PRODUCT_RANK_M: price = 4000; break;
         case Livestock::PRODUCT_RANK_L: price = 5000; break;
-#if defined(REGION_JP) && !defined(BUGFIX)
+#if defined(ROM_REGION_JP) && !defined(BUGFIX)
         // JP swaps the gold and platinum sale-price tiers.
         case Livestock::PRODUCT_RANK_P: price = 6000; break;
         case Livestock::PRODUCT_RANK_G: price = 7000; break;
-#elif defined(BUGFIX) || defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(BUGFIX) || defined(ROM_REGION_US) || defined(ROM_REGION_EU) || defined(ROM_REGION_DE)
         case Livestock::PRODUCT_RANK_G: price = 6000; break;
         case Livestock::PRODUCT_RANK_P: price = 7000; break;
 #endif
@@ -332,10 +332,10 @@ u32 YodelRanchShopSceneCore::GetAnimalSalePrice(u32 index, u32 species) const
         case Livestock::PRODUCT_RANK_S: price = 2000; break;
         case Livestock::PRODUCT_RANK_M: price = 2500; break;
         case Livestock::PRODUCT_RANK_L: price = 3000; break;
-#if defined(REGION_JP) && !defined(BUGFIX)
+#if defined(ROM_REGION_JP) && !defined(BUGFIX)
         case Livestock::PRODUCT_RANK_P: price = 4000; break;
         case Livestock::PRODUCT_RANK_G: price = 5000; break;
-#elif defined(BUGFIX) || defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(BUGFIX) || defined(ROM_REGION_US) || defined(ROM_REGION_EU) || defined(ROM_REGION_DE)
         case Livestock::PRODUCT_RANK_G: price = 4000; break;
         case Livestock::PRODUCT_RANK_P: price = 5000; break;
 #endif
@@ -696,7 +696,7 @@ i32 YodelRanchShopSceneCore::Run()
                     description.Clear();
                     FormatMenuDecimal(animals[selected_row].price, price, 0);
                     FixedStr<127> & prompt = description;
-#if defined(UNIFY_REGIONS) || defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#if defined(I18N) || defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                     prompt += gText_LivestockShop_PricePromptPrefix;
 #endif
                     prompt += price;
@@ -926,7 +926,7 @@ i32 YodelRanchShopSceneCore::Run()
                         char const * const & name = save->farm.GetName();
                         FixedStr<127> & line = description;
                         AppendLivestockName(line, name);
-#if defined(REGION_DE) && !defined(BUGFIX) && !defined(UNIFY_REGIONS)
+#if defined(LANGUAGE_DE) && !defined(BUGFIX) && !defined(I18N)
                         line += gText_LivestockShop_AnimalDeliveryLineBreak;
 #endif
                         description += gText_LivestockShop_AnimalDelivery;
@@ -992,9 +992,9 @@ SceneTransitionOwner YodelRanchShopScene::Run()
 
 LivestockShopCatalogEntry const gLivestockShopCatalog[LIVESTOCK_PRODUCT_COUNT] = {
     { ITEM_ARTICLE_ANIMAL_FODDER      , gText_LivestockShop_Empty    , 20  , gText_LivestockShop_Empty    , LIVESTOCK_ENTRY_ARTICLE },
-#if defined(REGION_DE) && !defined(BUGFIX)
+#if defined(LANGUAGE_DE) && !defined(BUGFIX)
     { LIVESTOCK_PRODUCT_BUY_COW       , gText_LivestockShop_BuyCow_2 , 5000, gText_LivestockShop_BuyCow   , LIVESTOCK_ENTRY_BUY_ANIMAL },
-#elif defined(BUGFIX) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#elif defined(BUGFIX) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
     { LIVESTOCK_PRODUCT_BUY_COW       , gText_LivestockShop_BuyCow   , 5000, gText_LivestockShop_BuyCow   , LIVESTOCK_ENTRY_BUY_ANIMAL },
 #endif
     { LIVESTOCK_PRODUCT_BUY_SHEEP     , gText_LivestockShop_BuySheep , 4000, gText_LivestockShop_BuySheep , LIVESTOCK_ENTRY_BUY_ANIMAL },

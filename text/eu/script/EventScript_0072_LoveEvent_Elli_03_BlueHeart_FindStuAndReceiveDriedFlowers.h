@@ -54,7 +54,7 @@ const char gText_LoveEvent_Elli_03_BlueHeart_StuReturnsAndApologizesToElli[] =
     "I'm sorry, Sis...{Press}";
 
 const char gText_LoveEvent_Elli_03_BlueHeart_ElliForgivesStu[] =
-#if defined(UNIFY_REGIONS)
+#if defined(I18N)
     "That's OK, Stu. {Press}";
 #else
     "I forgive you, Stu. {Press}";
@@ -84,7 +84,7 @@ const char gText_LoveEvent_Elli_03_BlueHeart_StuRegretsHurtingElli[] =
 const char gText_LoveEvent_Elli_03_BlueHeart_StuApologizesAfterReturning[] =
     "I'm sorry, Sis. {Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_LoveEvent_Elli_03_BlueHeart_ElliForgivesStu_2[] =
     "That's OK, Stu. {Press}";
 #endif

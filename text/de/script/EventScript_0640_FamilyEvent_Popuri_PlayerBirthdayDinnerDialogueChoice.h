@@ -38,7 +38,7 @@ const char gText_FamilyEvent_Popuri_PlayerBirthdayDinnerDialogueChoice_HappyBirt
     "Ich habe das hier schon\r\n"
     "lange Zeit geplant!{Press}";
 
-#if defined(UNIFY_REGIONS)
+#if defined(I18N)
 const char gText_FamilyEvent_Popuri_PlayerBirthdayDinnerDialogueChoice_LetsAlwaysBeTogether[] =
     "Lass uns für immer\r\n"
     "zusammenbleiben, OK? \r\n"
@@ -52,7 +52,7 @@ const char gText_FamilyEvent_Popuri_PlayerBirthdayDinnerDialogueChoice_IHadSoMuc
     "wie ein Stein...{Press}";
 
 const char gText_FamilyEvent_Popuri_PlayerBirthdayDinnerDialogueChoice_HowCanYouConfuseMyBirthday[] =
-#if defined(UNIFY_REGIONS)
+#if defined(I18N)
     "Wie kannst du meinen\r\n"
     "Geburtstag mit deinem\r\n"
     "verwechseln?! Unglaublich!{Press}";
@@ -65,7 +65,7 @@ const char gText_FamilyEvent_Popuri_PlayerBirthdayDinnerDialogueChoice_HowCanYou
 const char gText_FamilyEvent_Popuri_PlayerBirthdayDinnerDialogueChoice_BabySBirthday[] =
     "{ChildName}s Geburtstag";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FamilyEvent_Popuri_PlayerBirthdayDinnerDialogueChoice_LetsAlwaysBeTogether[] =
     "Lass uns für immer\r\n"
     "zusammenbleiben, OK? \r\n"
@@ -73,7 +73,7 @@ const char gText_FamilyEvent_Popuri_PlayerBirthdayDinnerDialogueChoice_LetsAlway
     "werden...{Press}";
 #endif
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FamilyEvent_Popuri_PlayerBirthdayDinnerDialogueChoice_HowCanYouConfuseMyBirthday_2[] =
     "Wie kannst du meinen\r\n"
     "Geburtstag mit deinem\r\n"

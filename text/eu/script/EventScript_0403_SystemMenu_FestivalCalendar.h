@@ -91,7 +91,7 @@ const char gText_SystemMenu_FestivalCalendar_SheepFestivalListing[] =
     "Sheep!               Mayor\r\n"
     "{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_SystemMenu_FestivalCalendar_YearEndEventsFallOrWinterPreview[] =
     "☆Year End Festival and\r\n"
     "Year End Noodles{Press}\p"
@@ -110,7 +110,7 @@ const char gText_SystemMenu_FestivalCalendar_YearEndEventsFallOrWinterPreview[] 
     "{Press}";
 #endif
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_SystemMenu_FestivalCalendar_YearEndEventsFallPreview[] =
     "☆Year End Festival and\r\n"
     "Year End Noodles{Press}\p"

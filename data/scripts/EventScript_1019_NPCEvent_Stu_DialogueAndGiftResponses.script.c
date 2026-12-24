@@ -368,17 +368,17 @@ void EventScript_1019_NPCEvent_Stu_DialogueAndGiftResponses(void)
                         break;
                     case NPC_INTERACTION_LIKED_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_STU_HAPPY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                         ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_LikedGiftResponse);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                         ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_LikedOrNeutralGiftResponse);
 #endif
                         break;
                     case NPC_INTERACTION_NEUTRAL_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                         ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_NeutralGiftResponse);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                         ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_LikedOrNeutralGiftResponse);
 #endif
                         break;
@@ -524,9 +524,9 @@ void EventScript_1019_NPCEvent_Stu_DialogueAndGiftResponses(void)
                                 if (WasNpcSpokenToJustNow(ENTITY_STU) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                                     ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseMorningFriendship0To100FirstConversation);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                                     ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_Shared_EllenHouseMorningOrOutsideGreeting);
 #endif
                                 }
@@ -618,9 +618,9 @@ void EventScript_1019_NPCEvent_Stu_DialogueAndGiftResponses(void)
                                 if (WasNpcSpokenToJustNow(ENTITY_STU) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                                     ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseEveningOrNightFirstConversation);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                                     ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_Shared_EllenHouseMorningOrOutsideGreeting);
 #endif
                                 }

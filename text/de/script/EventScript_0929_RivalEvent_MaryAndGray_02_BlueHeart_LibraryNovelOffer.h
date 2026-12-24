@@ -1,4 +1,4 @@
-#if defined(UNIFY_REGIONS)
+#if defined(I18N)
 const char gText_RivalEvent_MaryAndGray_02_BlueHeart_LibraryNovelOffer_MaryGreetsGrayAtLibrary[] =
     "Hallo. {Press}";
 #else
@@ -6,7 +6,7 @@ const char gText_RivalEvent_MaryAndGray_02_BlueHeart_LibraryNovelOffer_Shared_Ma
     "Hallo. {Press}";
 #endif
 
-#if defined(UNIFY_REGIONS)
+#if defined(I18N)
 const char gText_RivalEvent_MaryAndGray_02_BlueHeart_LibraryNovelOffer_GrayGreetsMary[] =
     "Hallo. {Press}";
 #endif

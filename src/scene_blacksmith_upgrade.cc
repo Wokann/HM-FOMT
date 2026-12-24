@@ -543,24 +543,24 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
             *start = terminator;
             work_order_description += gText_BlacksmithUpgrade_WorkOrderPrefix;
             FormatMenuDecimal(price, number, 0);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
             (work_order_description += number) += gText_BlacksmithUpgrade_WorkOrderGoldSuffix;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
             ((work_order_description += number) += gText_BlacksmithUpgrade_WorkOrderGoldSuffix)
                 += gText_BlacksmithUpgrade_WorkOrderDaysPrefix;
 #endif
             days = GetUpgradeWorkDays(tool_id, ore_id);
             FormatMenuDecimal(days, number, 0);
-#if defined(UNIFY_REGIONS) || (defined(BUGFIX) && !defined(REGION_JP))
+#if defined(I18N) || (defined(BUGFIX) && !defined(LANGUAGE_JP))
             // A single upgrade step can take just one day.
             char const * const days_suffix = days == 1
                 ? gText_BlacksmithUpgrade_WorkOrderDaySuffix : gText_BlacksmithUpgrade_WorkOrderDaysSuffix;
 #else
             char const * const days_suffix = gText_BlacksmithUpgrade_WorkOrderDaysSuffix;
 #endif
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
             (work_order_description += number) += days_suffix;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
             ((work_order_description += number) += days_suffix) += gText_BlacksmithUpgrade_WorkOrderConfirmation;
 #endif
             u32 const balance = save->money_account.GetBalance();

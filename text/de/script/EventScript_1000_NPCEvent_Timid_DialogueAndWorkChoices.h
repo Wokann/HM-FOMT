@@ -133,7 +133,7 @@ const char gText_NPCEvent_Timid_DialogueAndWorkChoices_NonSpringFriendship151Plu
     "Ich möchte dir gern \r\n"
     "einen Gefallen tun, budum.{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_LowFriendshipRepeatConversationSilentPause_2[] =
     "............................{Press}";
 #endif
@@ -272,7 +272,7 @@ const char gText_NPCEvent_Timid_DialogueAndWorkChoices_WateringMinigameIntroduct
     "Spielen wir das\r\n"
     "Gießen-Spiel, budum!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_WateringMinigameWinImprovement[] =
 #else
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_AllMinigamesWinImprovement[] =
@@ -280,7 +280,7 @@ const char gText_NPCEvent_Timid_DialogueAndWorkChoices_AllMinigamesWinImprovemen
     "Ich glaube, ich habe \r\n"
     "mich verbessert, budum!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_WateringMinigameLossConcern[] =
 #else
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_AllMinigamesLossConcern[] =
@@ -292,7 +292,7 @@ const char gText_NPCEvent_Timid_DialogueAndWorkChoices_HarvestingMinigameIntrodu
     "Spielen wir das\r\n"
     "Erntespiel, budum!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_HarvestingMinigameWinImprovement[] =
     "Ich glaube, ich habe \r\n"
     "mich verbessert, budum!{Press}";
@@ -307,7 +307,7 @@ const char gText_NPCEvent_Timid_DialogueAndWorkChoices_AnimalCareMinigameIntrodu
     "Tierhaltungsspiel,\r\n"
     "budum!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_AnimalCareMinigameWinImprovement[] =
     "Ich glaube, ich habe \r\n"
     "mich verbessert, budum!{Press}";

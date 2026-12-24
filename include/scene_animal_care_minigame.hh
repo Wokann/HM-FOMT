@@ -14,13 +14,13 @@
 #include "sprite_oam.h"
 
 enum {
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     ANIMAL_CARE_TARGET_DIGIT_CAPACITY = 8,
     ANIMAL_CARE_TARGET_PREFIX_BYTES = 10,
     ANIMAL_CARE_TARGET_PREFIX_CAPACITY = 12,
     ANIMAL_CARE_TARGET_SUFFIX_BYTES = 18,
     ANIMAL_CARE_TARGET_SUFFIX_CAPACITY = 20,
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
     ANIMAL_CARE_TARGET_DIGIT_CAPACITY = 4,
     ANIMAL_CARE_TARGET_PREFIX_BYTES = 6,
     ANIMAL_CARE_TARGET_PREFIX_CAPACITY = 8,
@@ -28,7 +28,7 @@ enum {
     ANIMAL_CARE_TARGET_LEAD_CAPACITY = 16,
     ANIMAL_CARE_TARGET_SUFFIX_BYTES = 10,
     ANIMAL_CARE_TARGET_SUFFIX_CAPACITY = 12,
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
     ANIMAL_CARE_TARGET_DIGIT_CAPACITY = 4,
     ANIMAL_CARE_TARGET_PREFIX_BYTES = 6,
     ANIMAL_CARE_TARGET_PREFIX_CAPACITY = 8,
@@ -258,7 +258,7 @@ extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_UnderstandYes[];
 extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_UnderstandAgain[];
 extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_Start[];
 extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_ScorePrefix[];
-#if (defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)) && !defined(UNIFY_REGIONS)
+#if (defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)) && !defined(I18N)
 extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreResultPrefix[];
 #endif
 extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreResultSuffix[];

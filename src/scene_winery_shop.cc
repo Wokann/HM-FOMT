@@ -207,9 +207,9 @@ void WineryShopSceneCore::Run()
                             if (carried)
                                 SetShopMessageText(this, gText_WineryShop_Delivery);
                             else
-#if defined(BUGFIX) || defined(REGION_JP) || defined(REGION_DE)
+#if defined(BUGFIX) || defined(LANGUAGE_JP) || defined(LANGUAGE_DE)
                                 SetShopMessageText(this, gText_WineryShop_Delivery_2);
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                                 SetShopMessageText(this, gText_WineryShop_Delivery);
 #endif
                             // Share one portrait update without moving the delivery branch past the message pool.

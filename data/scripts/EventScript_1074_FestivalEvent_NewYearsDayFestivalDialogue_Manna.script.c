@@ -14,9 +14,9 @@ void EventScript_1074_FestivalEvent_NewYearsDayFestivalDialogue_Manna(void)
     OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
     SetTalkNameplateCharacter(ENTITY_MANNA);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
     ShowSlowTalkMessage(gText_FestivalEvent_NewYearsDayFestivalDialogue_Manna);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     ShowTalkMessage(gText_FestivalEvent_NewYearsDayFestivalDialogue_Manna);
 #endif
     ClearTalkPortrait();

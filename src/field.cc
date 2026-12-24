@@ -652,9 +652,9 @@ void FieldPlot::DayUpdate(int weather, GameDate const & date)
                 break;
 
             case FIELD_PLOT_PASTURE_GRASS:
-#if defined(REGION_JP) && !defined(BUGFIX)
+#if defined(ROM_REGION_JP) && !defined(BUGFIX)
                 if (GetContentsStage() != FIELD_STAGE_MATURE)
-#elif defined(BUGFIX) || defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(BUGFIX) || defined(ROM_REGION_US) || defined(ROM_REGION_EU) || defined(ROM_REGION_DE)
                 if (date.season != SEASON_WINTER && GetContentsStage() != FIELD_STAGE_MATURE)
 #endif
                 {
@@ -977,7 +977,7 @@ void FieldPlot::OnSeasonChange(Season season)
                 switch (contents_type)
                 {
                     case FIELD_PLOT_PASTURE_GRASS:
-#if defined(BUGFIX) || defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#if defined(BUGFIX) || defined(ROM_REGION_US) || defined(ROM_REGION_EU) || defined(ROM_REGION_DE)
                         contents_stage = FIELD_STAGE_CUT_GRASS;
                         growth_days = 0;
 #endif

@@ -35,14 +35,14 @@ const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildBa
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_KarenInvitesFamilyToEatSweets[] =
     "Try them!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_PopuriInvitesFamilyToEatSweets[] =
 #else
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_PopuriAndAnnInviteFamilyToEatSweets[] =
 #endif
     "Let's eat!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_AnnInvitesFamilyToEatSweets[] =
     "Let's eat!{Press}";
 #endif
@@ -79,7 +79,7 @@ const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_AnnIntr
     "you two! Let's all eat up!{Press}";
 
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_MaryIntroduction[] =
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "Today is the Pumpkin\r\n"
     "Festival, so I tried making\r\n"
     "some treats. Give them {Press}\r\n"
@@ -98,7 +98,7 @@ const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ElliInt
     "Don't worry, she already \r\n"
     "tested them. Eat up!{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_MaryIntroduction_2[] =
     "Today is the Pumpkin\r\n"
     "Festival, so I tried making\r\n"

@@ -15,9 +15,9 @@ void EventScript_0272_NPCEvent_AnnAndDoug_BlockInnUpstairsAccess(void)
             SetTalkPortrait(TALK_PORTRAIT_ANN_NORMAL);
             SetTalkNameplateCharacter(ENTITY_ANN);
             ShowTalkHeartIndicator(ENTITY_ANN);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_DE)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_DE)
             ShowTalkMessage(gText_NPCEvent_AnnAndDoug_BlockInnUpstairsAccess_AnnSaysUpstairsIsNotCleaned);
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
             ShowTalkMessage(gText_NPCEvent_AnnAndDoug_BlockInnUpstairsAccess_Shared_AnnAndDougSayUpstairsIsNotCleaned);
 #endif
             CloseTalkWindow();
@@ -33,9 +33,9 @@ void EventScript_0272_NPCEvent_AnnAndDoug_BlockInnUpstairsAccess(void)
                 OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_DOUG_NORMAL);
                 SetTalkNameplateCharacter(ENTITY_DOUG);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_DE)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_DE)
                 ShowTalkMessage(gText_NPCEvent_AnnAndDoug_BlockInnUpstairsAccess_DougSaysUpstairsIsNotCleaned);
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                 ShowTalkMessage(gText_NPCEvent_AnnAndDoug_BlockInnUpstairsAccess_Shared_AnnAndDougSayUpstairsIsNotCleaned);
 #endif
                 CloseTalkWindow();

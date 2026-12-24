@@ -279,7 +279,7 @@ const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_WateringMinigameIntroduct
     "Spielen wir das\r\n"
     "Gießen-Spiel, budum!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_WateringMinigameWinImprovement[] =
 #else
 const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_AllMinigamesWinImprovement[] =
@@ -287,7 +287,7 @@ const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_AllMinigamesWinImprovemen
     "Ich glaube, ich habe \r\n"
     "mich verbessert, budum!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_WateringMinigameLossConcern[] =
 #else
 const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_AllMinigamesLossConcern[] =
@@ -299,7 +299,7 @@ const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_HarvestingMinigameIntrodu
     "Spielen wir das\r\n"
     "Erntespiel, budum!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_HarvestingMinigameWinImprovement[] =
     "Ich glaube, ich habe \r\n"
     "mich verbessert, budum!{Press}";
@@ -314,7 +314,7 @@ const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_AnimalCareMinigameIntrodu
     "Tierhaltungsspiel,\r\n"
     "dieser Farbe, budum!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_AnimalCareMinigameWinImprovement[] =
     "Ich glaube, ich habe \r\n"
     "mich verbessert, budum!{Press}";

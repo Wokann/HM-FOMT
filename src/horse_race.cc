@@ -81,7 +81,7 @@ extern u8 const gHorseRaceContestantBoostProbabilities[][HORSE_RACE_BOOST_PROBAB
 
 #include FOMT_TEXT_INCLUDE(horse_race_2.cc)
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 void LoadHorseRaceGlyphs(u32 first_tile)
 {
     LoadUiSpriteGlyphs(first_tile, gHorseRaceTicketCharacterCodes, HORSE_RACE_BALANCE_TITLE);
@@ -95,13 +95,13 @@ char const * const gHorseRaceTicketControls[] = {
     gText_HorseRace_TicketControls_DPadUpDown,
     gText_HorseRace_TicketControls_SelectHorse,
     gText_HorseRace_TicketControls_DPadLeftRight,
-#if defined(UNIFY_REGIONS) || defined(REGION_DE)
+#if defined(I18N) || defined(LANGUAGE_DE)
     gText_HorseRace_TicketControls_DPadLeftRight_2,
 #endif
     gText_HorseRace_TicketControls_ChangeQuantity,
     gText_HorseRace_TicketControls_LRButtons,
     gText_HorseRace_TicketControls_ChangeQuantityByTen,
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
     gText_HorseRace_TicketControls_ChangeQuantityByTen_2,
 #endif
     gText_HorseRace_TicketControls_MoveCursorToConfirm,
@@ -840,9 +840,9 @@ extern "C" void UpdateHorseRaceDialogue(HorseRaceCore * core)
                 if (!core->player_competes_this_round)
                     SetUiWindowTextWithVariables(core->ui_state.Get(), gText_HorseRace_TicketPurchaseApproval, &core->text_variables);
                 else
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                     SetUiWindowTextWithVariables(core->ui_state.Get(), gText_HorseRace_TicketPurchaseApproval_2, &core->text_variables);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                     SetUiWindowTextWithVariables(core->ui_state.Get(), gText_HorseRace_TicketPurchaseApproval, &core->text_variables);
 #endif
                 break;
@@ -960,7 +960,7 @@ extern "C" void InitializeHorseRaceTicketGraphics(HorseRaceCore * core)
     OBJ_PLTT_BANKS[core->ticket_glyph_palette.GetIndex()][0] = RGB(0, 31, 0);
     OBJ_PLTT_BANKS[core->ticket_glyph_palette.GetIndex()][1] = RGB(0, 0, 0);
     OBJ_PLTT_BANKS[core->ticket_glyph_palette.GetIndex()][2] = RGB(24, 16, 16);
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     LoadHorseRaceGlyphs(core->ticket_glyph_tiles.GetTileIndex());
 #else
     UiSpriteGlyphBuffer glyph;
@@ -1021,7 +1021,7 @@ extern "C" void RenderHorseRaceTicketPurchaseScreen(HorseRaceCore * core, i32 pa
     UiTextTileBuffer<32> label;
     label.Clear();
     label.DrawStringExt(0, 0, gText_HorseRace_TicketPurchaseTitle, 0, 1);
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     // Leave one digit between the two parts of the title for the round sprite.
     u32 const suffix_column = strlen(gText_HorseRace_TicketPurchaseTitle) + MENU_DIGIT_WIDTH;
     label.DrawStringExt(suffix_column * 8, 0, gText_HorseRace_TicketPurchaseTitleSuffix, 0, 1);
@@ -1063,7 +1063,7 @@ extern "C" void LoadHorseRaceTicketControls(HorseRaceCore * core)
         for (u32 column = 0; column < 32; ++column)
             tilemap[row][column] = 0x2000 + row * 32 + column;
     UiTextTileBuffer<32> line;
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     u32 row = 0;
     for (i32 index = 0; gHorseRaceTicketControls[index]; ++index)
     {
@@ -1097,7 +1097,7 @@ extern "C" void BuildHorseRaceTicketGlyphs(HorseRaceCore * core, i32 payout)
     }
     else
     {
-#ifdef UNIFY_REGIONS
+#ifdef I18N
         for (i32 i = 0; i < HORSE_RACE_BALANCE_SPRITES; ++i)
             AppendHorseRaceGlyph(core, HORSE_RACE_BALANCE_X + 16 * i, 4, HORSE_RACE_BALANCE_TITLE + i, 1);
 #else
@@ -1110,13 +1110,13 @@ extern "C" void BuildHorseRaceTicketGlyphs(HorseRaceCore * core, i32 payout)
         AppendHorseRaceGlyph(core, 0, 48 + core->finishing_order[0] * 16,
             HORSE_RACE_TICKET_ICON_INDEX, 2);
     }
-#if defined(UNIFY_REGIONS)
+#if defined(I18N)
     AppendHorseRaceNumber(core, strlen(gText_HorseRace_TicketPurchaseTitle) * 8, 32, 2, core->round + 1, 1, 0);
-#elif defined(REGION_JP)
+#elif defined(LANGUAGE_JP)
     AppendHorseRaceNumber(core, 16, 32, 2, core->round + 1, 1, 0);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
     AppendHorseRaceNumber(core, 136, 32, 2, core->round + 1, 1, 0);
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
     AppendHorseRaceNumber(core, 32, 32, 2, core->round + 1, 1, 0);
 #endif
     HorseRaceRunner * runner = core->runners;
@@ -1127,7 +1127,7 @@ extern "C" void BuildHorseRaceTicketGlyphs(HorseRaceCore * core, i32 payout)
         AppendHorseRaceNumber(core, 136, y, 2, runner->odds, 2, HORSE_RACE_ODDS_UNIT);
 #elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
         AppendHorseRaceGlyph(core, 136, y, HORSE_RACE_ODDS_UNIT, 2);
-#ifdef UNIFY_REGIONS
+#ifdef I18N
         i32 const unit_width = gHorseRaceTicketCharacterCodes[HORSE_RACE_ODDS_UNIT] > 0xFF ? 16 : 8;
         AppendHorseRaceNumber(core, 136 + unit_width, y, 2, runner->odds, 2, HORSE_RACE_MEDAL_UNIT);
 #else
@@ -1237,7 +1237,7 @@ extern "C" void RenderHorseRaceTicketSprites(HorseRaceCore * core)
         if (core->glyphs[core->glyph_count].glyph_index != HORSE_RACE_TICKET_ICON_INDEX)
         {
             attributes.palette_bank = core->ticket_glyph_palette.GetIndex();
-#if !defined(UNIFY_REGIONS) && (defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE))
+#if !defined(I18N) && (defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE))
             attributes.shape = ST_OAM_V_RECTANGLE;
             attributes.size = ST_OAM_SIZE_0;
 #endif
@@ -1245,7 +1245,7 @@ extern "C" void RenderHorseRaceTicketSprites(HorseRaceCore * core)
         else
         {
             attributes.palette_bank = core->ticket_icon_palette.GetIndex();
-#if !defined(UNIFY_REGIONS) && (defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE))
+#if !defined(I18N) && (defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE))
             attributes.shape = ST_OAM_SQUARE;
             attributes.size = ST_OAM_SIZE_1;
 #endif

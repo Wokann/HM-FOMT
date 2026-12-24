@@ -102,10 +102,10 @@ void GameCubeLinkUiCore::Run()
                 SetPhase(LINK_PHASE_ASK_TO_EXCHANGE);
             break;
         case LINK_PHASE_ASK_TO_EXCHANGE:
-#if defined(REGION_DE) && !defined(UNIFY_REGIONS)
+#if defined(LANGUAGE_DE) && !defined(I18N)
             SetUiWindowPromptChoices(&ui, gText_LinkCommunication_ActionQuestion,
                 gText_LinkCommunication_Yes_2, gText_LinkCommunication_No_2, nullptr, nullptr, nullptr);
-#elif defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#elif defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
             SetUiWindowPromptChoices(&ui, gText_LinkCommunication_ActionQuestion,
                 gText_LinkCommunication_Yes, gText_LinkCommunication_No, nullptr, nullptr, nullptr);
 #endif

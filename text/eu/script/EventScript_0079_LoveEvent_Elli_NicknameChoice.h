@@ -26,7 +26,7 @@ const char gText_LoveEvent_Elli_Nickname_ElliRequestsAnotherNickname[] =
     "I wonder what’s\r\n"
     "a good name for you...?{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_LoveEvent_Elli_Nickname_ElliConfirmsNickname_2[] =
     "OK, it's \r\n"
     "{PlayerNickname}, then. {Press}";

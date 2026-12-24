@@ -327,12 +327,12 @@ const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_OhISeeYo
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ComeAgainAnyTime[] =
     "Komm jederzeit wieder.{Press}\p";
 
-#if defined(UNIFY_REGIONS)
+#if defined(I18N)
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ChoiceHasRomanticInterest[] =
     "Ja";
 #endif
 
-#if defined(UNIFY_REGIONS)
+#if defined(I18N)
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ChoiceHasNoRomanticInterest[] =
     "Nein";
 #endif
@@ -389,7 +389,7 @@ const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_MarysAlr
     "stattdessen. Mach bloß \r\n"
     "keinen Ärger! {Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ComeAgainAnyTime_2[] =
     "Komm jederzeit wieder.{Press}";
 #endif
@@ -467,12 +467,12 @@ const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LaterTen
     "Weißes Gras als Zeichen\r\n"
     "meiner Dankbarkeit.{Press}";
 
-#if defined(UNIFY_REGIONS)
+#if defined(I18N)
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_WhiteGrassRewardFarewell[] =
     "Komm jederzeit wieder.{Press}\p";
 #endif
 
-#if defined(UNIFY_REGIONS)
+#if defined(I18N)
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LovedLastOffering[] =
     "Übrigens, das letzte  \r\n"
     "Geschenk war toll.\r\n"

@@ -46,14 +46,14 @@ const char gText_TV_ChannelDispatcher_LateNightRareSignalInterference[] =
     "----------------------------\r\n"
     "---------------for----------{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_TV_ChannelDispatcher_Shared_LateNightCommonSignalInterferenceAAndB[] =
     "----------------------------\r\n"
     "----------------------------\r\n"
     "----------------------------{Press}";
 #endif
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_TV_ChannelDispatcher_LateNightCommonSignalInterferenceA[] =
     "----------------------------\r\n"
     "----------------------------\r\n"

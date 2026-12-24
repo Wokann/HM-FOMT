@@ -240,7 +240,7 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PermanentWineryJobAfter
     "was a sign I belonged \r\n"
     "in this town!{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_FirstAutumnBeforeGrapeInvitationFirstConversationSilentPause_2[] =
     ".........................{Press}";
 #endif

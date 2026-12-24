@@ -3,20 +3,20 @@
 GAME_REGION ?= JP
 GAME_REVISION ?= 0
 
-# Accept the short REGION option with either lower- or upper-case codes.
-ifneq ($(origin REGION),undefined)
-  ifeq ($(REGION),us)
+# Accept the short ROM_REGION option with either lower- or upper-case codes.
+ifneq ($(origin ROM_REGION),undefined)
+  ifeq ($(ROM_REGION),us)
     override GAME_REGION := US
-  else ifeq ($(REGION),jp)
+  else ifeq ($(ROM_REGION),jp)
     override GAME_REGION := JP
-  else ifeq ($(REGION),eu)
+  else ifeq ($(ROM_REGION),eu)
     override GAME_REGION := EU
-  else ifeq ($(REGION),de)
+  else ifeq ($(ROM_REGION),de)
     override GAME_REGION := DE
-  else ifneq (,$(filter JP US EU DE,$(REGION)))
-    override GAME_REGION := $(REGION)
+  else ifneq (,$(filter JP US EU DE,$(ROM_REGION)))
+    override GAME_REGION := $(ROM_REGION)
   else
-    $(error Unsupported REGION '$(REGION)'; expected us, jp, eu, or de)
+    $(error Unsupported ROM_REGION '$(ROM_REGION)'; expected us, jp, eu, or de)
   endif
 endif
 
@@ -27,7 +27,7 @@ endif
 ifeq ($(GAME_REGION),US)
   BUILD_NAME := fomt_us
   REGION_DIR := us
-  REGION_DEFINE := REGION_US
+  REGION_DEFINE := ROM_REGION_US
   TITLE := HARVESTMOGBA
   GAME_CODE := A4NE
   MAKER_CODE := E9
@@ -35,7 +35,7 @@ ifeq ($(GAME_REGION),US)
 else ifeq ($(GAME_REGION),JP)
   BUILD_NAME := fomt_jp
   REGION_DIR := jp
-  REGION_DEFINE := REGION_JP
+  REGION_DEFINE := ROM_REGION_JP
   TITLE := BOKUMONOGBA
   GAME_CODE := A4NJ
   MAKER_CODE := 99
@@ -43,7 +43,7 @@ else ifeq ($(GAME_REGION),JP)
 else ifeq ($(GAME_REGION),EU)
   BUILD_NAME := fomt_eu
   REGION_DIR := eu
-  REGION_DEFINE := REGION_EU
+  REGION_DEFINE := ROM_REGION_EU
   TITLE := HARVESTMOGBA
   GAME_CODE := A4NP
   MAKER_CODE := E9
@@ -51,7 +51,7 @@ else ifeq ($(GAME_REGION),EU)
 else ifeq ($(GAME_REGION),DE)
   BUILD_NAME := fomt_de
   REGION_DIR := de
-  REGION_DEFINE := REGION_DE
+  REGION_DEFINE := ROM_REGION_DE
   TITLE := HARVESTMOGER
   GAME_CODE := A4ND
   MAKER_CODE := E9
@@ -60,33 +60,26 @@ else
   $(error Unsupported GAME_REGION '$(GAME_REGION)'; expected US, JP, EU, or DE)
 endif
 
-# An explicit language selects the shared UI even for a same-language build.
-LANGUAGE_DIR := $(REGION_DIR)
-LANGUAGE_CODE := $(GAME_REGION)
+# A single target uses the cartridge language. A pair enables I18N even when both codes match.
+LANGUAGES := $(notdir $(patsubst %/script,%,$(wildcard text/*/script)))
+LANGUAGE_DIR := $(or $(DISPLAY_LANGUAGE),$(REGION_DIR))
+LANGUAGE_CODE := $(shell echo $(LANGUAGE_DIR) | tr 'a-z-' 'A-Z_')
 BUILD_VARIANT := $(REGION_DIR)
-ifneq ($(origin LOCALIZATION),undefined)
-  ifneq ($(words $(LOCALIZATION)),1)
-    $(error Select one LOCALIZATION from text/)
+
+ifneq ($(DISPLAY_LANGUAGE),)
+  ifeq ($(filter $(DISPLAY_LANGUAGE),$(LANGUAGES)),)
+    $(error Unsupported display language '$(DISPLAY_LANGUAGE)')
   endif
-  # A translation supplies its UI profile and optional display settings.
-  language_jp := JP
-  language_us := US
-  language_eu := EU
-  language_de := DE
-  LANGUAGE_CODE := $(or $(language_$(LOCALIZATION)),$(filter JP US EU DE,$(LOCALIZATION)))
-  ifeq ($(LANGUAGE_CODE),)
-    ifeq ($(filter text/$(LOCALIZATION)/localization.mk,$(wildcard text/*/localization.mk)),)
-      $(error Unknown localization '$(LOCALIZATION)')
-    endif
-    include text/$(LOCALIZATION)/localization.mk
-    LANGUAGE_DIR := $(LOCALIZATION)
-    LOCALIZATION_FLAGS += -DFOMT_BASE_DIR=$(LANGUAGE_DIR)
-  else
-    LANGUAGE_DIR := $(shell echo $(LANGUAGE_CODE) | tr A-Z a-z)
-  endif
-  BUILD_VARIANT := $(REGION_DIR)-$(LANGUAGE_DIR)
+  BUILD_VARIANT := $(REGION_DIR)_$(LANGUAGE_DIR)
   BUILD_NAME := $(BUILD_NAME)_$(LANGUAGE_DIR)
-  LOCALIZATION_FLAGS += -DUNIFY_REGIONS -DLOCALIZED_BUILD -DFOMT_LANGUAGE_DIR=$(LANGUAGE_DIR)
+  override I18N := 1
+else ifeq ($(I18N),1)
+  BUILD_VARIANT := $(REGION_DIR)_i18n
+  BUILD_NAME := $(BUILD_NAME)_i18n
+else ifeq ($(BUGFIX),1)
+  BUILD_VARIANT := $(REGION_DIR)_bugfix
+  BUILD_NAME := $(BUILD_NAME)_bugfix
 endif
 
+CONFIG_FLAGS := $(if $(filter 1,$(I18N)),-DI18N,$(if $(filter 1,$(BUGFIX)),-DBUGFIX))
 LDS_LINK_PATH := ../../$(LDS)

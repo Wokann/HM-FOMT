@@ -231,8 +231,8 @@ void EventScript_0751_NPCEvent_Jeff_WonOffersToBuyPainting(void)
     SetTalkPortrait(TALK_PORTRAIT_JEFF_AFRAID);
     SetTalkNameplateCharacter(ENTITY_JEFF);
     ShowTalkMessage(gText_NPCEvent_Jeff_WonOffersToBuyPainting_JeffExplainsPaintingsComeFromHeartAndCannotBeSold);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#if defined(I18N) || defined(LANGUAGE_JP)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     ShowTalkMessage(gText_NPCEvent_Jeff_WonOffersToBuyPainting_SilentReactionToJeffsConviction);
 #endif
     CloseTalkWindow();

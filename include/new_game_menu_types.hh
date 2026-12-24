@@ -173,12 +173,12 @@ extern char const gText_NewGameSave_LoadPrompt[];
 extern char const gText_NewGameSave_OverwritePrompt[];
 extern char const gCppRuntimeError_NewGameSave[];
 
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
 extern char const gText_NewGameMenu_Yes_2[];
 extern char const gText_NewGameMenu_No_2[];
 #endif
 
-#if defined(UNIFY_REGIONS) || defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#if defined(I18N) || defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
 extern char const gText_NewGameMenu_ControlOption1[];
 extern char const gText_NewGameMenu_ControlOption2[];
 #endif

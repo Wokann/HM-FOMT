@@ -7,7 +7,7 @@ const char gText_LoveEvent_Popuri_03_BlueHeart_May_EnjoysPlayingHouse[] =
     "Es macht Spaß!{Press}";
 
 const char gText_LoveEvent_Popuri_03_BlueHeart_ReluctantResponse[] =
-#if defined(UNIFY_REGIONS)
+#if defined(I18N)
     "Aww...{Press}";
 #else
     "Wirklich...?{Press}";
@@ -35,7 +35,7 @@ const char gText_LoveEvent_Popuri_03_BlueHeart_Stu_SuggestsAnotherGame[] =
     "Wenn das so ist, \r\n"
     "spielen wir was anderes!{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_LoveEvent_Popuri_03_BlueHeart_ReluctantResponse_2[] =
     "Aww...{Press}";
 #endif

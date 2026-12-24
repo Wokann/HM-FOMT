@@ -100,7 +100,7 @@ char const gText_PoultryShop_PricePromptPrefix[] =
     "I'll buy it for";
 #endif
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 char const gText_PoultryShop_PricePromptSuffix[] =
     "G";
 #endif

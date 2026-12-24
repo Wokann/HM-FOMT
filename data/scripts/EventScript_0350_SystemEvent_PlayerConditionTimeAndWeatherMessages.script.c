@@ -80,9 +80,9 @@ void EventScript_0350_SystemEvent_PlayerConditionTimeAndWeatherMessages(void)
                                 }
                                 else
                                 {
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || (defined(BUGFIX) && defined(REGION_DE))
+#if defined(I18N) || defined(LANGUAGE_JP) || (defined(BUGFIX) && defined(LANGUAGE_DE))
                                     ShowTalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_LateNightBedtimeAdvice);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                     ShowTalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_LateNightBedtimeAdvice_2);
 #endif
                                 }

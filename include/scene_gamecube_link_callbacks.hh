@@ -53,7 +53,7 @@ inline void GameCubeLinkUiCore::EnterRetry()
     dialogue_phase = LINK_DIALOGUE_WAIT_FOR_MESSAGE;
     SetUiWindowText(&ui, gText_LinkCommunication_DataExchangeFailed);
     ui.ShowPortrait(TALK_PORTRAIT_HARVEST_GODDESS_ANGRY);
-#if defined(BUGFIX) || defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#if defined(BUGFIX) || defined(ROM_REGION_US) || defined(ROM_REGION_EU) || defined(ROM_REGION_DE)
     // PollRetry runs before Run refreshes this cached window state.
     ui_state = 4;
 #endif

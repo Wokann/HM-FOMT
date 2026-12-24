@@ -16,9 +16,9 @@ void EventScript_1093_FestivalEvent_SpringHorseRace_SpectatorDialogue_Manna(void
         OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_MANNA_NORMAL);
         SetTalkNameplateCharacter(ENTITY_MANNA);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
         ShowSlowTalkMessage(gText_FestivalEvent_SpringHorseRace_SpectatorDialogue_Manna_IAlwaysLoseAtTheseRaces);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
         ShowTalkMessage(gText_FestivalEvent_SpringHorseRace_SpectatorDialogue_Manna_IAlwaysLoseAtTheseRaces);
 #endif
     }
@@ -27,9 +27,9 @@ void EventScript_1093_FestivalEvent_SpringHorseRace_SpectatorDialogue_Manna(void
         OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
         SetTalkNameplateCharacter(ENTITY_MANNA);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
         ShowSlowTalkMessage(gText_FestivalEvent_SpringHorseRace_SpectatorDialogue_Manna_ImGoingToBetOnYou);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
         ShowTalkMessage(gText_FestivalEvent_SpringHorseRace_SpectatorDialogue_Manna_ImGoingToBetOnYou);
 #endif
     }

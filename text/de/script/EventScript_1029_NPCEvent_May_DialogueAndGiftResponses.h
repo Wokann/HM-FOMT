@@ -76,7 +76,7 @@ const char gText_NPCEvent_May_DialogueAndGiftResponses_GameCubeLinkJoannaPhoneUp
     "sprechen, ich hoffe, \r\n"
     "sie kommt bald...{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_May_DialogueAndGiftResponses_SunnySouthTownOrYodelHouseLowFriendshipFirstConversationGreeting[] =
 #else
 const char gText_NPCEvent_May_DialogueAndGiftResponses_Shared_SouthTownYodelHouseOrMothersHillGreeting[] =
@@ -137,7 +137,7 @@ const char gText_NPCEvent_May_DialogueAndGiftResponses_MothersHillMiddleLowFrien
     "Ich hasse die heiße Quelle!\r\n"
     "Sie ist zu heiß!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_May_DialogueAndGiftResponses_MothersHillMiddleHighFriendshipFirstConversationGreeting[] =
     "Hi!{Press}";
 #endif

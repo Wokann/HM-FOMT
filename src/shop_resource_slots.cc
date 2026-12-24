@@ -1,6 +1,6 @@
 #include "shop_resource_slots.hh"
 
-#if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#if defined(ROM_REGION_US) || defined(ROM_REGION_EU) || defined(ROM_REGION_DE)
 #include <new>
 #include <stdlib.h>
 

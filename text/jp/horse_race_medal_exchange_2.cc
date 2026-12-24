@@ -29,7 +29,7 @@ char const gText_HorseRace_PrizeExchangeInsufficientMedals[] =
     "\p"
     "これだとメダルが足りないね。{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 // The native renderer reads this preloaded glyph-code sequence directly.
 u16 const gHorseRacePrizeExchangeCharacterCodes[] = {
     "０１２３４５６７８９枚倍Ｇ現在のメダル数",

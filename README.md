@@ -23,11 +23,9 @@ checksums:
 | European English | `fomt_eu.gba` | `7ba1ec1e46ce424e3c6fd72e4e8d5e9eb5ede247` |
 | German | `fomt_de.gba` | `60f2a30b55c0e32754897b4d5df6ce06f8b71a37` |
 
-Optional fixes are controlled by `BUGFIX` in [include/config.h](include/config.h).
-The [bug-fix documentation](BUGFIX.md) describes the affected versions, original
-behavior, evidence, and fixes. Optional `UNIFY_REGIONS` automatically enables
-`BUGFIX` and adds the selected [regional script unification](REGIONAL_DIFFERENCES.md#unify-regions-scripts).
-Both switches are off by default; build enabled modes without `compare`.
+Build with `make us BUGFIX=1` to apply [optional fixes](BUGFIX.md).
+`make us I18N=1` also enables [regional unification](REGIONAL_DIFFERENCES.md#unify-regions-scripts).
+See [build modes](INSTALL.md#build-modes-and-display-languages) for other combinations.
 
 ## Installation
 
@@ -41,7 +39,7 @@ For Linux/WSL, Windows/MSYS2, and macOS setup and build instructions, see
 - `asm/` holds assembler macros and constants. Standalone startup, platform,
   and sound-driver assembly lives in `src/`. Modules awaiting high-level
   recovery keep their assembly in the owning C/C++ files.
-- `text/<region>/` contains regional game text. Reference Guide pages live in
+- `text/<language>/` contains text for each display language. Reference Guide pages live in
   `reference_guide/` and fomtscript script text tables live in `script/`.
   Scripts in `data/scripts/` select their text headers through `#include`.
   Make passes the regional search directory with `-I`. Native code includes
@@ -56,7 +54,7 @@ For Linux/WSL, Windows/MSYS2, and macOS setup and build instructions, see
   can reference the same terrain.
 - `tools/` contains the host tools. The bundled C++17 fomtscript compiler and other
   project tools are built automatically by the [host tool rules](make_tools.mk).
-- `build/<region>/` holds compiled objects and generated code. Each region's
+- `build/<variant>/` holds compiled objects and generated code. Each region's
   LDS file lists the object sections to link. When adding a source file with
   game code or data, add the corresponding object sections to each affected
   region's LDS file. The ROM, ELF, map, and debugger `.sym` file are written

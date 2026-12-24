@@ -1321,7 +1321,7 @@ char const gText_Item_Food_FailedDrink_Name[] =
     "Failed Drink";
 #endif
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 char const gText_Item_Food_FailedRecipe_Description[] =
     "Failure\r\n"
     "Too bad the recipe didn't\r\n"

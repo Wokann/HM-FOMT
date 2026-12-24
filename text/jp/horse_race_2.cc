@@ -120,7 +120,7 @@ u16 const gHorseRaceTicketCharacterCodes[] = {
 };
 
 char const gText_HorseRace_TicketPurchaseTitle[] =
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "第";
 
 char const gText_HorseRace_TicketPurchaseTitleSuffix[] =
@@ -144,7 +144,7 @@ char const gText_HorseRace_TicketControls_SelectHorse[] =
 char const gText_HorseRace_TicketControls_DPadLeftRight[] =
     " 十字ボタン左右";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 char const gText_HorseRace_TicketControls_DPadLeftRight_2[] =
     "";
 #endif

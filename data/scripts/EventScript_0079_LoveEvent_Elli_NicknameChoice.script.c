@@ -45,7 +45,7 @@ void EventScript_0079_LoveEvent_Elli_NicknameChoice(void)
             SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
             SetTalkNameplateCharacter(ENTITY_ELLI);
             ShowTalkHeartIndicator(ENTITY_ELLI);
-#if defined(BUGFIX) || defined(REGION_JP) || defined(REGION_DE)
+#if defined(BUGFIX) || defined(LANGUAGE_JP) || defined(LANGUAGE_DE)
             // Store the selected nickname before confirming it, as in JP and DE.
             SetPlayerNicknameForSpouse(gText_LoveEvent_Elli_Nickname_ChoiceHoney);
 #endif
@@ -84,9 +84,9 @@ void EventScript_0079_LoveEvent_Elli_NicknameChoice(void)
             SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
             SetTalkNameplateCharacter(ENTITY_ELLI);
             ShowTalkHeartIndicator(ENTITY_ELLI);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
             ShowTalkMessage(gText_LoveEvent_Elli_Nickname_ElliConfirmsNickname_2);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
             ShowTalkMessage(gText_LoveEvent_Elli_Nickname_ElliConfirmsNickname);
 #endif
             CloseTalkWindow();

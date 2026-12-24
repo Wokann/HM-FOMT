@@ -5,12 +5,12 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_SorryIDontFeelLikeTalking[] =
 const char gText_NPCEvent_Spouse_BedtimeDialogue_PleaseLeaveMeAlone[] =
     "Please leave me alone!{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_Spouse_BedtimeDialogue_Shared_Karen30000To39999_Ann40000To49999_PopuriAtLeast60000_FirstConversation[] =
     "Good night!{Press}";
 #endif
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Spouse_BedtimeDialogue_Karen30000To39999_FirstConversation[] =
     "Good night!{Press}";
 #endif
@@ -19,12 +19,12 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_IAlwaysWantToGoPlay[] =
     "I always want to go play\r\n"
     "at night...{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_Spouse_BedtimeDialogue_Shared_KarenAndElli40000To49999_FirstConversation[] =
     "Good night.{Press}";
 #endif
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Spouse_BedtimeDialogue_Shared_Karen40000To49999_Mary30000To39999_FirstConversation[] =
     "Good night.{Press}";
 
@@ -84,7 +84,7 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_TheBestThingForAHard[] =
     "day's work is a good \r\n"
     "night's sleep!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Spouse_BedtimeDialogue_PopuriAtLeast60000_FirstConversation[] =
     "Good night!{Press}";
 #endif
@@ -110,7 +110,7 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_YouShouldGetToSleepNow[] =
     "so you're not tired in the\r\n"
     "morning. {Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Spouse_BedtimeDialogue_Ann40000To49999_FirstConversation[] =
     "Good night!{Press}";
 #endif
@@ -146,7 +146,7 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_IKnowYouNeedToWork[] =
     "put aside some time for\r\n"
     "me, too!{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_Spouse_BedtimeDialogue_Mary30000To49999_FirstConversation[] =
     "Good night. {Press}";
 #endif
@@ -155,7 +155,7 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_IllGoToBedLaterIm[] =
     "I'll go to bed later. I'm\r\n"
     "not tired now. {Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Spouse_BedtimeDialogue_Shared_MaryAndElli40000To49999_FirstConversation[] =
     "Good night.{Press}";
 

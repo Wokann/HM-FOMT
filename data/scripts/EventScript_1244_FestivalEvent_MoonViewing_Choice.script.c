@@ -155,9 +155,9 @@ void EventScript_1244_FestivalEvent_MoonViewing_Choice(void)
                     {
                         ShowTalkHeartIndicator(ENTITY_KAREN);
                     }
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                     ShowTalkMessage(gText_FestivalEvent_MoonViewing_Choice_KarenAgreesToWatchTogether);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                     ShowTalkMessage(gText_FestivalEvent_MoonViewing_Choice_Shared_KarenAndPopuriAgreeToWatchTogether);
 #endif
                     break;
@@ -166,9 +166,9 @@ void EventScript_1244_FestivalEvent_MoonViewing_Choice(void)
                     {
                         ShowTalkHeartIndicator(ENTITY_POPURI);
                     }
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                     ShowTalkMessage(gText_FestivalEvent_MoonViewing_Choice_PopuriAgreesToWatchTogether);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                     ShowTalkMessage(gText_FestivalEvent_MoonViewing_Choice_Shared_KarenAndPopuriAgreeToWatchTogether);
 #endif
                     break;
@@ -184,9 +184,9 @@ void EventScript_1244_FestivalEvent_MoonViewing_Choice(void)
                     {
                         ShowTalkHeartIndicator(ENTITY_MARY);
                     }
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                     ShowTalkMessage(gText_FestivalEvent_MoonViewing_Choice_MaryAgreesToWatchTogether);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                     ShowTalkMessage(gText_FestivalEvent_MoonViewing_Choice_AnnOrMaryAgreesToWatchTogether);
 #endif
                     break;

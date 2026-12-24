@@ -134,9 +134,9 @@ void EventScript_0045_LoveEvent_Popuri_NicknameChoice(void)
             VarSet(VAR_POPURI_NICKNAME_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             OpenTalkWindow();
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_DE)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_DE)
             ShowTalkMessage(gText_LoveEvent_Popuri_Nickname_AnticipatesNewLife);
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
             ShowTalkMessage(gText_LoveEvent_Popuri_Nickname_AnticipatesNewLife_2);
 #endif
             CloseTalkWindow();

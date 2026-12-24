@@ -121,7 +121,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseCosmeticGi
     "dir tausend Mal!{Press}\p"
     "Du bist super, {PlayerNickname}.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpouseCosmeticGiftResponse[] =
     "Du gibst mir das?\r\n"
     "Wie süß!{Press}\p"
@@ -424,7 +424,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseVisitsPoul
     "Pass gut auf  \r\n"
     "{ChildName} auf!{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseBelowGreenHeartFirstConversationAngrySilence_2[] =
     ".........................{Press}";
 #endif
@@ -526,7 +526,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarm
     "anderen Mädchen retten!{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedFarmProgressFirstConversation[] =
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "Was macht die Farm,\r\n"
     "{PlayerName}?\r\n"
     "Ist alles wie immer?{Press}";
@@ -577,7 +577,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarm
     "wenn ich zurückkomme, {Press}\r\n"
     "aber er ist es nie...{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedGeneralGreetingFirstConversation_2[] =
     "Hi, {PlayerName}.\r\n"
     "Wie geht es dir?{Press}";
@@ -597,7 +597,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerMarriedOtherCand
     "Warum gehst du nicht \r\n"
     "heim zu deiner süßen Frau?{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedFarmProgressFirstConversation_2[] =
     "Wie bekommt dir das\r\n"
     "Farmleben, {PlayerName}?{Press}";

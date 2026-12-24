@@ -7,7 +7,7 @@ const char gText_SystemMenu_RecipeBook_MenuPage1[] =
 const char gText_SystemMenu_RecipeBook_Exit[] =
     "Exit";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_SystemMenu_RecipeBook_MenuPage1_2[] =
     "Recipe Book1";
 
@@ -19,14 +19,14 @@ const char gText_SystemMenu_RecipeBook_MenuPage3_2[] =
 #endif
 
 const char gText_SystemMenu_RecipeBook_MenuPage2[] =
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "Recipe Book2";
 #else
     "Recipe Book 2";
 #endif
 
 const char gText_SystemMenu_RecipeBook_MenuPage3[] =
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "Recipe Book3";
 #else
     "Recipe Book 3";

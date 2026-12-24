@@ -7,9 +7,9 @@
 void EventScript_0286_LocationInteraction_InspectBasilHouse1FChair(void)
 {
     OpenTalkWindow();
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
     ShowInstantTalkMessage(gText_LocationInteraction_InspectBasilHouse1FChair);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
     ShowTalkMessage(gText_LocationInteraction_InspectBasilHouse1FChair);
 #endif
     CloseTalkWindow();

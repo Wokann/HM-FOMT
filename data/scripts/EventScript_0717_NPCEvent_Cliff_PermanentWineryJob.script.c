@@ -23,9 +23,9 @@ void EventScript_0717_NPCEvent_Cliff_PermanentWineryJob(void)
     OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_MANNA_NORMAL);
     SetTalkNameplateCharacter(ENTITY_MANNA);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
     ShowSlowTalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_AskToHelpAtWineryUntilFive);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
     ShowTalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_AskToHelpAtWineryUntilFive);
 #endif
     CloseTalkWindow();
@@ -54,9 +54,9 @@ void EventScript_0717_NPCEvent_Cliff_PermanentWineryJob(void)
                 OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
                 SetTalkNameplateCharacter(ENTITY_MANNA);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                 ShowSlowTalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_GoodLuckWithWineryWork);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                 ShowSlowTalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_KeepUpTheGoodWork);
 #endif
                 CloseTalkWindow();
@@ -85,18 +85,18 @@ void EventScript_0717_NPCEvent_Cliff_PermanentWineryJob(void)
                 SetTalkNameplateCharacter(ENTITY_DUKE);
                 if (VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == FALSE)
                 {
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                     ShowTalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_KeepUpTheGoodWork);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                     ShowSlowTalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_KeepUpTheGoodWork);
 #endif
                     CloseTalkWindow();
                 }
                 else
                 {
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                     ShowTalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_BothOfYouKeepUpTheGoodWork);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                     ShowSlowTalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_BothOfYouKeepUpTheGoodWork);
 #endif
                     CloseTalkWindow();

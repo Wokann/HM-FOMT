@@ -381,10 +381,10 @@ extern u16 const gChickenFestivalParticipantAnimations[4][6];
 extern u8 const gChickenFestivalDirectionOffsets[4];
 extern char const gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandQuestion[];
 extern char const gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandYes[];
-#if defined(UNIFY_REGIONS) || defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#if defined(I18N) || defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
 extern char const gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandAgain[];
 #endif
-#if defined(REGION_DE) && !defined(UNIFY_REGIONS)
+#if defined(LANGUAGE_DE) && !defined(I18N)
 extern char const gText_HarvestSpriteMiniGame_ChickenFestival_RoundOneStart_2[];
 extern char const gText_HarvestSpriteMiniGame_ChickenFestival_SemiFinalsStart_2[];
 extern char const gText_HarvestSpriteMiniGame_ChickenFestival_FinalsStart_2[];

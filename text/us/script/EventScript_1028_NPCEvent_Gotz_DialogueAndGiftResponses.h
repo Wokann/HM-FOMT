@@ -158,7 +158,7 @@ const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_NorthTownMayorVisitHours
     "Gotta keep good relations,\r\n"
     "you know!{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_ForestSaturdayEveningOrNorthTownOutsideMayorVisitCommentsOnPlayersWork_2[] =
     "Keep up the good work!{Press}";
 #endif

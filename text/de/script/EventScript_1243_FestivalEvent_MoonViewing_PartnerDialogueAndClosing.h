@@ -42,7 +42,7 @@ const char gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_ElliMoonRef
     "Ist das nicht schön?{Press}";
 
 const char gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_KarenClosingReflection[] =
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "Warum sehen wir den\r\n"
     "Mond heute so klar?{Press}\p"
     "Warum nur\r\n"
@@ -54,7 +54,7 @@ const char gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_KarenClosin
 #endif
 
 const char gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_PopuriClosingReflection[] =
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "Sein Licht lässt alles\r\n"
     "wie auf einem anderen\r\n"
     "Planeten aussehen. {Press}";
@@ -112,7 +112,7 @@ const char gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_MaryReceive
     "Sie sind himmlisch! {Press}";
 
 const char gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_ElliReceivesMoonDumplings[] =
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "Mondklöße! \r\n"
     "Ich habe heute selber ver-\r\n"
     "sucht, welche zu machen, {Press}\r\n"
@@ -129,21 +129,21 @@ const char gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_ElliReceive
     "Mmmm... Die sind himmlisch!{Press}";
 #endif
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_KarenAdditionalReflection[] =
     "Der Mond sieht heute \r\n"
     "ganz besonders schön\r\n"
     "aus, oder?{Press}";
 #endif
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_PopuriAdditionalReflection[] =
     "Im Mondschein sieht alles\r\n"
     "so bleich und geheimnis-\r\n"
     "voll aus!{Press}";
 #endif
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_MaryAdditionalReflection[] =
     "Papa sagte, er würde mit\r\n"
     "Mama kommen, aber vielleicht\r\n"
@@ -154,14 +154,14 @@ const char gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_MaryAdditio
     "hasst den Berg bei Nacht.{Press}";
 #endif
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_PopuriReceivesMoonDumplingsAlternative[] =
     "Du hast sie für uns\r\n"
     "gemacht? Danke!{Press}\p"
     "Mmmm... Sie sind gut!{Press}";
 #endif
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_ElliReceivesMoonDumplingsAlternative[] =
     "Mondklöße! \r\n"
     "Ich habe heute selber ver-\r\n"
@@ -171,7 +171,7 @@ const char gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_ElliReceive
     "Mmmm... Die sind himmlisch!{Press}";
 #endif
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_KarenQuestionAboutMoon[] =
     "Warum sehen wir den\r\n"
     "Mond heute so klar?{Press}\p"
@@ -179,7 +179,7 @@ const char gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_KarenQuesti
     "heute Nacht?{Press}";
 #endif
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_MaryParentsReflectionAfterMoonDumplings[] =
     "Papa sagte, er würde mit\r\n"
     "Mama kommen, aber vielleicht\r\n"
@@ -190,7 +190,7 @@ const char gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_MaryParents
     "hasst den Berg bei Nacht. {Press}";
 #endif
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_KarenClosingReflectionWithoutMoonDumplings[] =
     "Finde das nur ich oder\r\n"
     "sieht der Mond heute noch \r\n"
@@ -198,7 +198,7 @@ const char gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_KarenClosin
     "sonst?{Press}";
 #endif
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_MaryParentsReflectionWithoutMoonDumplings[] =
     "Papa sagte, er würde mit\r\n"
     "Mama kommen, aber vielleicht\r\n"
@@ -209,14 +209,14 @@ const char gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_MaryParents
     "hasst den Berg bei Nacht. {Press}";
 #endif
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_ElliClosingReflectionWithoutMoonDumplings[] =
     "Der Mond ist so hell, \r\n"
     "ich kann alles so gut \r\n"
     "sehen wie am Tag! {Press}";
 #endif
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_KarenLateNightReflection[] =
     "Ich liebe es, die ganze \r\n"
     "Nacht den Mond anzusehen.{Press}";

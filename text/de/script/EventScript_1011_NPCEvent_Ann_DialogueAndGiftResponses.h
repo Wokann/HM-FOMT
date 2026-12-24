@@ -60,7 +60,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_NonPlayerSpouseLikedGiftR
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_NeutralGiftResponse[] =
     "Danke!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_NeutralGiftResponse_2[] =
     "Danke!{Press}";
 #endif
@@ -84,7 +84,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_NonPlayerSpouseHatedGiftR
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_FavorableAnimalResponse[] =
     "Ohhh...Wie süüüß!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_FavorableAnimalResponse_2[] =
     "Ohhh...Wie süüüß!{Press}";
 #endif
@@ -555,7 +555,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnFriendship2
     "Ich denke, dass er nicht\r\n"
     "gerne irgendwo festsitzt...{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnMothersDeathAnniversaryFirstConversation[] =
     "Ohne meinen Vater komme\r\n"
     "ich hier kaum zurecht!\r\n"
@@ -625,7 +625,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_InnBlackHeartRepeatConver
     "Wenn du etwas bestellen \r\n"
     "möchtest, sprich mit Vater.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_InnFirstConversationGreeting_2[] =
     "Willkommen.{Press}";
 #endif
@@ -663,7 +663,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_InnYellowHeartRepeatConve
     "sich \"niedlich\" {Press}\r\n"
     "anziehen sollten?{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_InnFirstConversationGreeting_3[] =
     "Willkommen.{Press}";
 #endif
@@ -673,7 +673,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_InnOrangeHeartRepeatConve
     "Das ist gut... aber ich\r\n"
     "zerbreche viel Geschirr!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_InnFirstConversationSilence_2[] =
     "............{Press}";
 #endif
@@ -704,7 +704,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnBackRoom
     "an dir nehmen und \r\n"
     "selber früher aufstehen!{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInnMothersDeathAnniversaryFirstConversation_2[] =
     "Willkommen.\r\n"
     "Wir schließen um 17 Uhr, \r\n"
@@ -724,7 +724,7 @@ const char gText_NPCEvent_Ann_DialogueAndGiftResponses_RivalSpouseInn2FRegularRe
     "Ja, Cliff ist immer\r\n"
     "noch im Gasthof.{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_Ann_DialogueAndGiftResponses_NotRivalSpouseInnMothersDeathAnniversaryFirstConversation[] =
     "Ohne meinen Vater komme\r\n"
     "ich hier kaum zurecht!\r\n"

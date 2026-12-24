@@ -7,15 +7,14 @@
 
 struct GameCalendar;
 
-enum {
-#if defined(REGION_JP) && !defined(UNIFY_REGIONS)
-    CALENDAR_SEASON_NAME_WIDTH = 3,
-    CALENDAR_WEEKDAY_NAME_WIDTH = 3,
-#elif defined(UNIFY_REGIONS) || defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    CALENDAR_SEASON_NAME_WIDTH = 7,
-    CALENDAR_WEEKDAY_NAME_WIDTH = 5,
+#if defined(LANGUAGE_JP) && !defined(I18N)
+#define CALENDAR_SEASON_NAME_WIDTH 3
+#define CALENDAR_WEEKDAY_NAME_WIDTH 3
+#else
+#define CALENDAR_SEASON_NAME_WIDTH 7
+#define CALENDAR_WEEKDAY_NAME_WIDTH 5
 #endif
-};
+
 extern char const gText_Calendar_SeasonNames[4][CALENDAR_SEASON_NAME_WIDTH];
 extern char const gText_Calendar_WeekdayNames[7][CALENDAR_WEEKDAY_NAME_WIDTH];
 extern char const gText_Calendar_None[];

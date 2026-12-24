@@ -37,14 +37,14 @@ const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildBa
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_KarenInvitesFamilyToEatSweets[] =
     "Probier sie mal!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_PopuriInvitesFamilyToEatSweets[] =
 #else
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_Shared_PopuriAnnAndMaryInviteFamilyToEatSweets[] =
 #endif
     "Essen wir!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_AnnInvitesFamilyToEatSweets[] =
     "Essen wir!{Press}";
 
@@ -84,7 +84,7 @@ const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_AnnIntr
     "Esst alles auf!{Press}";
 
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_MaryIntroduction[] =
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "Heute ist das Kürbis-\r\n"
     "festival, ich habe versucht,\r\n"
     "Süßigkeiten zu machen.{Press}\r\n"
@@ -105,7 +105,7 @@ const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ElliInt
     "schon probiert. \r\n"
     "Iss auf!{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_PlayerOvereatsPumpkinSweets_2[] =
     "Mir ist schlecht von den\r\n"
     "vielen Süßigkeiten...ich \r\n"
@@ -113,7 +113,7 @@ const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_PlayerO
     "Zahnlöcher.{Press}";
 #endif
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_MaryIntroduction_2[] =
     "Heute ist das Kürbis-\r\n"
     "festival, ich habe versucht,\r\n"
@@ -121,7 +121,7 @@ const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_MaryInt
     "Koste sie mal. {Press}";
 #endif
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_PlayerOvereatsPumpkinSweets_3[] =
     "Mir ist schlecht von den \r\n"
     "vielen Süßigkeiten...ich\r\n"

@@ -11,12 +11,12 @@ const char gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_RickSaysUpstair
     "upstairs yet.\r\n"
     "Please don't go up yet.{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_Shared_RickLilliaAndPopuriSayDoNotGoUpstairs[] =
     "Please don't go upstairs.{Press}";
 #endif
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_RickSaysDoNotGoUpstairs[] =
     "Please don't go upstairs.{Press}";
 

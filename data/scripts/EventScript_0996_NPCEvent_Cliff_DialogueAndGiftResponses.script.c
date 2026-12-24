@@ -737,9 +737,9 @@ void EventScript_0996_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                                             if (WasNpcSpokenToJustNow(ENTITY_CLIFF) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_CLIFF_AFRAID);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                 ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_FirstAutumnBeforeGrapeInvitationFirstConversationSilentPause);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                                 ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_FirstAutumnBeforeGrapeInvitationFirstConversationSilentPause_2);
 #endif
                                             }
@@ -754,9 +754,9 @@ void EventScript_0996_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                                             if (WasNpcSpokenToJustNow(ENTITY_CLIFF) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_CLIFF_AFRAID);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                 ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_FirstAutumnBeforeGrapeInvitationFirstConversationSilentPause);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                                 ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_FirstAutumnBeforeGrapeInvitationFirstConversationSilentPause_2);
 #endif
                                             }

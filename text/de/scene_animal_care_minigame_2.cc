@@ -57,7 +57,7 @@ char const gText_HarvestSpriteMiniGame_AnimalHusbandry_Start[] =
     "OK, fangen wir an!{Press}";
 
 char const gText_HarvestSpriteMiniGame_AnimalHusbandry_ScorePrefix[] =
-#ifdef UNIFY_REGIONS
+#ifdef I18N
     "\p"
     "\r\n"
     "   Beendet mit ";

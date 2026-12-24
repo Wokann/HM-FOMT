@@ -76,7 +76,7 @@ extern char const gText_HorseRace_ComeAgain[];
 extern char const gText_HorseRace_TakeYourTime[];
 extern char const gText_HorseRace_TicketPurchaseConfirmation[];
 extern char const gText_HorseRace_TicketPurchaseApproval[];
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
 extern char const gText_HorseRace_TicketPurchaseApproval_2[];
 #endif
 extern char const gText_HorseRace_ChangeMind[];
@@ -104,14 +104,14 @@ enum HorseRaceTicketLayout {
 };
 
 // The icon follows the digit, unit and balance glyphs in OBJ tile memory.
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 #define HORSE_RACE_TICKET_ICON_INDEX (HORSE_RACE_BALANCE_TITLE + HORSE_RACE_BALANCE_SPRITES)
 #else
 #define HORSE_RACE_TICKET_ICON_INDEX (static_cast<i32>(ARRAY_COUNT(gHorseRaceTicketCharacterCodes)))
 #endif
 
 extern char const gText_HorseRace_TicketPurchaseTitle[];
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 extern char const gText_HorseRace_TicketPurchaseTitleSuffix[];
 #endif
 extern char const gText_HorseRace_TicketPurchaseConfirm[];
@@ -119,13 +119,13 @@ extern char const gText_HorseRace_TicketPurchaseMedalsToWin[];
 extern char const gText_HorseRace_TicketControls_DPadUpDown[];
 extern char const gText_HorseRace_TicketControls_SelectHorse[];
 extern char const gText_HorseRace_TicketControls_DPadLeftRight[];
-#if defined(UNIFY_REGIONS) || defined(REGION_DE)
+#if defined(I18N) || defined(LANGUAGE_DE)
 extern char const gText_HorseRace_TicketControls_DPadLeftRight_2[];
 #endif
 extern char const gText_HorseRace_TicketControls_ChangeQuantity[];
 extern char const gText_HorseRace_TicketControls_LRButtons[];
 extern char const gText_HorseRace_TicketControls_ChangeQuantityByTen[];
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
 extern char const gText_HorseRace_TicketControls_ChangeQuantityByTen_2[];
 #endif
 extern char const gText_HorseRace_TicketControls_MoveCursorToConfirm[];

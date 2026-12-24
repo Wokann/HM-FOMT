@@ -766,14 +766,10 @@ void EventScript_1001_NPCEvent_Nappy_DialogueAndWorkChoices(void)
                                                 case CHOICE_OPTION_1:
                                                     SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
                                                     SetTalkNameplateCharacter(ENTITY_NAPPY);
-#if defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(BUGFIX) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                                                     ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AcceptHarvestingFor1Day);
-#elif defined(REGION_DE)
-#ifdef BUGFIX
-                                                    ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AcceptHarvestingFor1Day);
-#else
+#elif defined(LANGUAGE_DE)
                                                     ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AcceptHarvestingFor1Week);
-#endif
 #endif
                                                     StartHarvestSpriteTask(ENTITY_NAPPY, HARVEST_SPRITE_TASK_HARVEST, HARVEST_SPRITE_WORK_ONE_DAY);
                                                     break;
@@ -786,11 +782,7 @@ void EventScript_1001_NPCEvent_Nappy_DialogueAndWorkChoices(void)
                                                 case CHOICE_OPTION_3:
                                                     SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
                                                     SetTalkNameplateCharacter(ENTITY_NAPPY);
-#if defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
                                                     ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AcceptHarvestingFor1Week);
-#elif defined(REGION_DE)
-                                                    ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AcceptHarvestingFor1Week);
-#endif
                                                     StartHarvestSpriteTask(ENTITY_NAPPY, HARVEST_SPRITE_TASK_HARVEST, HARVEST_SPRITE_WORK_ONE_WEEK);
                                                     break;
                                             }
@@ -877,18 +869,18 @@ void EventScript_1001_NPCEvent_Nappy_DialogueAndWorkChoices(void)
                                             if (var_4)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                 ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_WateringMinigameWinImprovement);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                                 ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AllMinigamesWinImprovement);
 #endif
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_NAPPY_SCARED);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                 ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_WateringMinigameLossConcern);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                                 ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AllMinigamesLossConcern);
 #endif
                                             }
@@ -909,18 +901,18 @@ void EventScript_1001_NPCEvent_Nappy_DialogueAndWorkChoices(void)
                                             if (var_4)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                 ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_HarvestingMinigameWinImprovement);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                                 ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AllMinigamesWinImprovement);
 #endif
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_NAPPY_SCARED);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                 ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_HarvestingMinigameLossConcern);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                                 ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AllMinigamesLossConcern);
 #endif
                                             }
@@ -941,18 +933,18 @@ void EventScript_1001_NPCEvent_Nappy_DialogueAndWorkChoices(void)
                                             if (var_4)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                 ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AnimalCareMinigameWinImprovement);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                                 ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AllMinigamesWinImprovement);
 #endif
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_NAPPY_SCARED);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                                 ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AnimalCareMinigameLossConcern);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                                 ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AllMinigamesLossConcern);
 #endif
                                             }

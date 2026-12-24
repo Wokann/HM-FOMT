@@ -68,9 +68,9 @@ void EventScript_1041_TV_HarvestGoddessNumberGuessing(void)
                 SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
                 var_4 = var_1;
                 SetTextVariableToNumber(TEXT_VARIABLE_2, var_4);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                 var_0 = ShowTalkPromptWith2Choices(gText_TV_HarvestGoddessNumberGuessing_SubsequentComparisonPrompt, gText_TV_HarvestGoddessNumberGuessing_ChoiceHigher, gText_TV_HarvestGoddessNumberGuessing_ChoiceLower);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                 var_0 = ShowTalkPromptWith2Choices(gText_TV_HarvestGoddessNumberGuessing_InitialOrSharedComparisonPrompt, gText_TV_HarvestGoddessNumberGuessing_ChoiceHigher, gText_TV_HarvestGoddessNumberGuessing_ChoiceLower);
 #endif
             }
@@ -740,9 +740,9 @@ void EventScript_1041_TV_HarvestGoddessNumberGuessing(void)
                 OpenTalkWindow();
                 SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                 SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                 ShowTalkMessage(gText_TV_HarvestGoddessNumberGuessing_SessionEndedAfterReward);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                 ShowTalkMessage(gText_TV_HarvestGoddessNumberGuessing_SessionEnded);
 #endif
             }

@@ -556,11 +556,7 @@ void EventScript_1023_NPCEvent_Harris_DialogueAndGiftResponses(void)
                                     if (WasNpcSpokenToJustNow(ENTITY_HARRIS) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_HARRIS_NORMAL);
-#if defined(REGION_JP)
                                         ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_SharedOutdoorBefore18SunnyOrGotzHouseFriendshipAbove100FirstConversation);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                                        ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_SharedOutdoorBefore18SunnyOrGotzHouseFriendshipAbove100FirstConversation);
-#endif
                                     }
                                     else
                                     {
@@ -614,18 +610,18 @@ void EventScript_1023_NPCEvent_Harris_DialogueAndGiftResponses(void)
                             if (WasNpcSpokenToJustNow(ENTITY_HARRIS) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_HARRIS_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                 ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_SharedOutdoorBefore18SunnyOrGotzHouseFriendshipAbove100FirstConversation);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                 ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_SharedOutdoorBefore18SunnyOrGotzHouseFriendshipAbove100FirstConversation_2);
 #endif
                             }
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_HARRIS_NORMAL);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                                 ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorAfter18RepeatConversation);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                                 ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorAfter18RepeatConversation_2);
 #endif
                             }

@@ -13,7 +13,7 @@ extern char const gText_NewGameMenu_Blank[] =
 extern char const gText_NewGameMenu_ChoiceNumber1[] =
     "その１";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 extern char const gText_NewGameMenu_ControlOption1[] =
     "その１";
 #endif
@@ -21,7 +21,7 @@ extern char const gText_NewGameMenu_ControlOption1[] =
 extern char const gText_NewGameMenu_ChoiceNumber2[] =
     "その２";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 extern char const gText_NewGameMenu_ControlOption2[] =
     "その２";
 #endif

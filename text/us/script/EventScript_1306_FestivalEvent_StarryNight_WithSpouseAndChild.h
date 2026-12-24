@@ -15,7 +15,7 @@ const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_AnnDinnerWithoutCh
     "Let's start our \r\n"
     "Starry Night Festival.{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_MaryDinnerWithoutChild[] =
 #else
 const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_SharedMaryDinnerWithOrWithoutChild[] =
@@ -36,7 +36,7 @@ const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_SharedMaryDinnerWi
     "everything!{Press}";
 #endif
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_ElliDinnerWithoutChild[] =
 #else
 const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_SharedElliDinnerWithOrWithoutChild[] =
@@ -47,7 +47,7 @@ const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_SharedElliDinnerWi
     "Starry Night Festival. {Press}\p"
     "Let's eat!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_HarvestGoddessDinnerWithoutChild[] =
 #else
 const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_SharedHarvestGoddessDinnerWithOrWithoutChild[] =
@@ -75,7 +75,7 @@ const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_AnnDinnerWithChild
     "Night Festival. {Press}\p"
     "Let's us 3 enjoy it!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_MaryDinnerWithChild[] =
 // Correct the cook and tense: Mary cooked today using her mother's recipes.
     "My mom used to make some\r\n"

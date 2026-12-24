@@ -17,12 +17,12 @@ const char gText_LoveEvent_Elli_03_BlueHeart_EllenExplainsStuRanAwayAfterDinner[
     "es nicht und ist weggerannt!{Press}\r\n"
     "...............{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_LoveEvent_Elli_03_BlueHeart_ElliWorriesBeforeAndAfterSearch[] =
     "...............{Press}";
 #endif
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_LoveEvent_Elli_03_BlueHeart_ElliWorriesInSilence[] =
     "...............{Press}";
 #endif
@@ -54,7 +54,7 @@ const char gText_LoveEvent_Elli_03_BlueHeart_EllenReassuresElliAboutStu[] =
     "Ich bin sicher, dass Stu\r\n"
     "bald zurückkommt!{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_LoveEvent_Elli_03_BlueHeart_ElliRemainsWorried[] =
     "...............{Press}";
 #endif
@@ -64,7 +64,7 @@ const char gText_LoveEvent_Elli_03_BlueHeart_StuReturnsAndApologizesToElli[] =
     "Tut mir Leid...{Press}";
 
 const char gText_LoveEvent_Elli_03_BlueHeart_ElliForgivesStu[] =
-#if defined(UNIFY_REGIONS)
+#if defined(I18N)
     "Schon gut, Stu. {Press}";
 #else
     "Ich verzeihe dir, Stu.{Press}";
@@ -96,7 +96,7 @@ const char gText_LoveEvent_Elli_03_BlueHeart_StuRegretsHurtingElli[] =
 const char gText_LoveEvent_Elli_03_BlueHeart_StuApologizesAfterReturning[] =
     "Tut mir Leid, Schwester.{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_LoveEvent_Elli_03_BlueHeart_ElliForgivesStu_2[] =
     "Schon gut, Stu. {Press}";
 #endif

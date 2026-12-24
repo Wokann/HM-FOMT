@@ -147,9 +147,9 @@ void EventScript_0625_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice(void
                         SetTalkNameplateCharacter(ENTITY_POPURI);
                         SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                         ShowTalkHeartIndicator(ENTITY_POPURI);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                         ShowTalkMessage(gText_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice_ThanksPlayerForRememberingBirthday);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                         ShowTalkMessage(gText_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice_ThanksPlayerForRememberingBirthday_2);
 #endif
                         CloseTalkWindow();
@@ -168,9 +168,9 @@ void EventScript_0625_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice(void
                         SetTalkNameplateCharacter(ENTITY_POPURI);
                         SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
                         ShowTalkHeartIndicator(ENTITY_POPURI);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                         ShowTalkMessage(gText_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice_ILookMoreMatureToYou);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                         ShowTalkMessage(gText_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice_ILookMoreMatureToYou_2);
 #endif
                         CloseTalkWindow();

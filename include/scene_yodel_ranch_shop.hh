@@ -130,7 +130,7 @@ struct LivestockShopCatalogEntry
 
 extern char const gText_LivestockShop_Empty[];
 extern char const gText_LivestockShop_BuyCow[];
-#if defined(REGION_DE) && !defined(BUGFIX)
+#if defined(LANGUAGE_DE) && !defined(BUGFIX)
 extern char const gText_LivestockShop_BuyCow_2[];
 #endif
 extern char const gText_LivestockShop_BuySheep[];
@@ -144,7 +144,7 @@ extern char const gText_LivestockShop_StatusUnhappy[];
 extern char const gText_LivestockShop_StatusHealthy[];
 extern char const gText_LivestockShop_StatusSpacer[];
 extern char const gText_LivestockShop_Age[];
-#if defined(UNIFY_REGIONS) || (defined(BUGFIX) && !defined(REGION_JP))
+#if defined(I18N) || (defined(BUGFIX) && !defined(LANGUAGE_JP))
 extern char const gText_LivestockShop_AgeSingular[];
 #endif
 extern char const gText_LivestockShop_Spring[];
@@ -155,7 +155,7 @@ extern char const gText_LivestockShop_DailySellingPrice[];
 extern char const gText_LivestockShop_Currency[];
 extern char const gText_LivestockShop_SecondaryDailySellingPrice[];
 
-#if !defined(BUGFIX) && (defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE))
+#if !defined(BUGFIX) && (defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE))
 extern char const gText_LivestockShop_SecondaryStatusSick[];
 extern char const gText_LivestockShop_SecondaryAge[];
 #endif
@@ -179,12 +179,12 @@ extern char const gText_LivestockShop_PurchaseComplete[];
 extern char const gText_LivestockShop_AnimalPurchaseComplete[];
 extern char const gText_LivestockShop_PurchaseMorePrompt[];
 extern char const gText_LivestockShop_AnimalSalePrefix[];
-#if defined(REGION_DE) && !defined(BUGFIX)
+#if defined(LANGUAGE_DE) && !defined(BUGFIX)
 extern char const gText_LivestockShop_AnimalDeliveryLineBreak[];
 #endif
 extern char const gText_LivestockShop_AnimalDelivery[];
 
-#if defined(UNIFY_REGIONS) || defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#if defined(I18N) || defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
 extern char const gText_LivestockShop_PricePromptPrefix[];
 #endif
 extern char const gText_LivestockShop_PricePromptSuffix[];

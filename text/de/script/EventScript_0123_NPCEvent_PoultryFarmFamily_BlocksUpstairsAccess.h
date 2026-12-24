@@ -11,12 +11,12 @@ const char gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_RickSaysUpstair
     "nicht aufgeräumt.\r\n"
     "Bitte geh noch nicht hoch.{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 const char gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_Shared_RickLilliaAndPopuriSayDoNotGoUpstairs[] =
     "Bitte geh nicht nach oben.{Press}";
 #endif
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_RickSaysDoNotGoUpstairs[] =
     "Bitte geh nicht nach oben.{Press}";
 

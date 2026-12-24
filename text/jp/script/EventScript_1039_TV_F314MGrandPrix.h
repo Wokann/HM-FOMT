@@ -1372,7 +1372,7 @@ const char gText_TV_F314MGrandPrix_Race11_ResultsPart02[] =
     "\r\n"
     "となっております。{Press}";
 
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_TV_F314MGrandPrix_Race12_PreviewPart01[] =
     "Ｆ－３．１４　ＭＧＰの　　　\r\n"
     "出場人物を紹介します。　　　\r\n"
@@ -2859,7 +2859,7 @@ const char gText_TV_F314MGrandPrix_Race27_ResultsPart01[] =
     "３位　ルピナスさん{Press}";
 
 // Restore seventh-race results before the two previews; Sylvia has 7 + 2 = 9.
-#ifdef UNIFY_REGIONS
+#ifdef I18N
 const char gText_TV_F314MGrandPrix_Race27_ResultsPart02[] =
     "Ｆ－３．１４　ＭＧＰ　　　　\r\n"
     "第７戦の結果をお伝えします。\r\n"
@@ -2920,7 +2920,7 @@ const char gText_TV_F314MGrandPrix_Race28_PreviewPart02[] =
     "今日はここまで、　　　　　　\r\n"
     "第８戦はあしたです。{Press}";
 
-#ifndef UNIFY_REGIONS
+#ifndef I18N
 // Restore seventh-race results before the two previews; Sylvia has 7 + 2 = 9.
 const char gText_TV_F314MGrandPrix_Race27_ResultsPart02[] =
     "Ｆ－３．１４　ＭＧＰ　　　　\r\n"

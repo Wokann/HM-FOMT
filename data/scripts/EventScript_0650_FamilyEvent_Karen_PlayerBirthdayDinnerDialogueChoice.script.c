@@ -125,9 +125,9 @@ void EventScript_0650_FamilyEvent_Karen_PlayerBirthdayDinnerDialogueChoice(void)
                         SetTalkNameplateCharacter(ENTITY_KAREN);
                         SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
                         ShowTalkHeartIndicator(ENTITY_KAREN);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+#if defined(I18N) || defined(LANGUAGE_JP)
                         ShowTalkMessage(gText_FamilyEvent_Karen_PlayerBirthdayDinnerDialogueChoice_HappyBirthdayLetsHaveAGlass);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                         ShowTalkMessage(gText_FamilyEvent_Karen_PlayerBirthdayDinnerDialogueChoice_HappyBirthdayLetsHaveAGlass_2);
 #endif
                         CloseTalkWindow();
@@ -168,9 +168,9 @@ void EventScript_0650_FamilyEvent_Karen_PlayerBirthdayDinnerDialogueChoice(void)
                         SetTalkNameplateCharacter(ENTITY_KAREN);
                         SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
                         ShowTalkHeartIndicator(ENTITY_KAREN);
-#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(I18N) || defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
                         ShowTalkMessage(gText_FamilyEvent_Karen_PlayerBirthdayDinnerDialogueChoice_TeasesPlayerForConfusingSpousesBirthdays);
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
                         ShowTalkMessage(gText_FamilyEvent_Karen_PlayerBirthdayDinnerDialogueChoice_TeasesPlayerForConfusingSpousesBirthdays_2);
 #endif
                         CloseTalkWindow();
